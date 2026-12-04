@@ -1,0 +1,1293 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Конструктор электрощитов</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:"PT Sans","Segoe UI",Arial,sans-serif}
+:root{
+ --green:#51C05A;--green-h:#45A34D;--green-dark:#18A624;
+ --side:#303944;--side-h:#404A55;--side-a:#242C35;--side-band:#54A78A;--side-mut:#8D949D;
+ --ink:#262633;--mut:#9AA8B2;--line:#E7EDEE;
+ --blue:#26A3ED;--orange:#FF823E;--red:#F02C1B;
+}
+html{font-size:15px}
+body{background:#ECF0F4;color:var(--ink);line-height:1.4}
+button{font:inherit;cursor:pointer;border:none;background:none}
+a{color:#1E8EDF}
+:focus{outline:none}
+
+/* ── верхняя зелёная полоса ── */
+.top-block{position:fixed;top:0;left:0;width:100%;height:60px;background:var(--green);z-index:500;display:flex;align-items:center;gap:12px;padding:0 12px 0 16px}
+.logo{font-size:20px;font-weight:bold;color:#fff;white-space:nowrap;cursor:pointer;user-select:none}
+.pname{background:#fff;border:1px solid rgba(255,255,255,.45);border-radius:6px;height:37px;padding:0 10px;font-weight:bold;font-size:15px;color:#040115;min-width:190px}
+.pname:focus{border-color:#fff;box-shadow:0 0 0 2px rgba(255,255,255,.4)}
+.top-btns{margin-left:auto;display:flex;gap:10px;align-items:center}
+.tbtn{height:40px;padding:0 14px;background:#fff;border-radius:9px;border-bottom:1px solid #F5F5F5;box-shadow:rgba(15,50,76,.4) 0 2px 4px -2px;font-weight:bold;font-size:14px;color:#222233;white-space:nowrap;transition:transform .1s}
+.tbtn:hover{transform:scale(1.05)}
+.tbtn:active{transform:scale(.97);background:#EEE;box-shadow:none}
+
+/* ── тёмный сайдбар ── */
+#navi-panel{position:fixed;left:0;top:0;width:230px;height:100vh;background:var(--side);z-index:400}
+.navi-box{margin-top:60px;height:calc(100vh - 60px);overflow-y:auto;color:#DFE4EA;font-size:15px;padding-bottom:30px}
+.navi-box::-webkit-scrollbar{width:8px}
+.navi-box::-webkit-scrollbar-thumb{background-color:rgba(207,207,207,.26);border-radius:8px}
+.navi-block{padding:0 15px;margin-top:26px}
+.navi-block-header{color:var(--side-mut);font-size:12px;text-transform:uppercase;letter-spacing:1.2px;font-weight:600;margin:0}
+.side-menu{list-style:none;margin:4px 0 0;padding:0}
+.side-menu a{display:block;padding:7px 14px 7px 24px;font-weight:bold;color:#DFE4EA;cursor:pointer;border-left:4px solid transparent}
+.side-menu a:hover{background:var(--side-h)}
+.side-menu a.active{background:var(--side-a);color:#fff;border-left-color:var(--side-band)}
+.navi-note{color:var(--side-mut);font-size:12px;line-height:1.5;padding:0 16px;margin-top:26px}
+.lib{list-style:none;padding:0;margin:4px 0 0;max-height:230px;overflow-y:auto}
+.lib::-webkit-scrollbar{width:6px}
+.lib::-webkit-scrollbar-thumb{background-color:rgba(207,207,207,.26);border-radius:6px}
+.lib li{display:flex;align-items:stretch}
+.lib li a{flex:1;min-width:0;display:block;padding:6px 8px 6px 24px;cursor:pointer;border-left:4px solid transparent}
+.lib li a:hover{background:var(--side-h);border-left-color:var(--side-band)}
+.lib li a .t{display:block;font-weight:bold;color:#DFE4EA;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lib li a .d{display:block;font-size:11px;color:var(--side-mut);font-weight:normal}
+.lib li .ibtn{margin:auto 8px auto 4px;color:#8D949D;flex-shrink:0}
+.lib .lib-empty{padding:8px 15px;color:var(--side-mut);font-size:12px}
+
+/* ── контент ── */
+main{margin-left:230px;padding:76px 26px 44px}
+.tabs{display:flex;gap:3px;margin:14px 0 10px;overflow-x:auto}
+.tabs button{height:44px;padding:0 20px;background:var(--green-h);color:#FAFAFA;font-weight:bold;font-size:15px;border-radius:8px 8px 0 0;white-space:nowrap;flex-shrink:0}
+.tabs button:hover{background:#4CAF55}
+.tabs button.on{background:#fff;color:#334040}
+.panel{display:none}
+.panel.on{display:block}
+
+/* ── карточки с зелёной плашкой-заголовком ── */
+.card{position:relative;background:#fff;border-radius:8px;padding:36px 22px 20px;margin:26px 0;box-shadow:rgba(85,85,85,.3) 0 0 8px -5px}
+.card h2{position:absolute;top:-4px;left:20px;z-index:2;display:flex;align-items:center;height:28px;margin:0;font-size:13px;font-weight:bold;letter-spacing:.3px;background:var(--green);color:#fff;padding:0 12px;border-radius:3px 3px 8px 8px}
+.card h2 .hint{color:rgba(255,255,255,.9);font-size:11px;font-weight:400;margin-left:8px}
+.card h3{font-size:15px;color:#444455;margin:14px 0 8px}
+.hint{font-size:13px;color:var(--mut)}
+.grid{display:grid;gap:14px}
+.g4{grid-template-columns:repeat(auto-fill,minmax(200px,1fr))}
+.row{display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap}
+.fld{display:flex;flex-direction:column;gap:5px}
+label{font-size:12px;color:var(--mut);text-transform:uppercase;letter-spacing:1px}
+
+/* поля ввода */
+input,select{height:37px;padding:0 8px;border:1px solid #687381;border-radius:4px;background:#fff;color:#040115;font-size:15px;font-weight:bold}
+input:focus,select:focus{border-color:var(--green);box-shadow:0 0 0 2px rgba(81,192,90,.18)}
+td input,td select{height:31px;font-size:14px;padding:0 6px;min-width:60px;font-weight:bold}
+input[type=checkbox]{height:auto;min-width:0;width:auto;accent-color:var(--green)}
+
+/* кнопки */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;height:40px;padding:0 16px;font-size:15px;font-weight:bold;color:#222233;background:#fff;border-radius:9px;box-shadow:rgba(15,50,76,.4) 0 2px 4px -2px;border-bottom:1px solid #F5F5F5;white-space:nowrap;transition:transform .1s}
+.btn:hover{transform:scale(1.04)}
+.btn:active{transform:scale(.98);background:#EEE;box-shadow:none}
+.btn.pri{background:var(--green);color:#fff;border-bottom-color:#3F9E48}
+.btn.pri:active{background:#E7EDEE}
+.btn.danger,.del{background:var(--red);color:#fff;border-bottom-color:#C42417}
+.ibtn{width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#9A9A9A;font-size:11px;transition:.2s}
+.ibtn:hover{transform:scale(1.2);color:#334455;border:1px solid #CCCCCD}
+.ibtn.add{color:var(--green-dark)}
+
+/* таблицы */
+table{width:100%;border-collapse:collapse;font-size:14px}
+th{text-align:left;padding:6px 10px;font-size:12px;color:var(--mut);font-weight:bold;text-transform:uppercase;letter-spacing:1px;border-bottom:2px solid var(--line)}
+td{padding:6px 10px;border-bottom:1px solid #EEF1F4;vertical-align:top}
+tbody tr:hover td{background:#F7FAF8}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+
+/* чипы и статусы */
+.chip{display:inline-block;padding:2px 9px;border-radius:4px;font-size:11px;font-weight:bold;color:#fff;background:#83CE8A;white-space:nowrap}
+.chip.wet{background:var(--blue)}
+.chip.dry{background:#83CE8A}
+.chip.e{background:#FE213B}
+.chip.w{background:var(--orange)}
+.chip.i{background:var(--blue)}
+.empty{color:var(--mut);background:#F5F6F7;padding:22px;text-align:center;border-radius:8px;font-size:14px}
+
+/* схема щита */
+.shield-wrap{overflow:auto;max-height:80vh;background:#FBFCFE;border:1px solid var(--line);border-radius:10px;padding:16px}
+.wire{transition:opacity .15s,stroke-width .15s}
+.wire.w-dim{opacity:.12}
+.wire.w-hot{stroke-width:3.2;opacity:1}
+.term-hit{cursor:pointer}
+.term.t-hot{stroke:#F0A30A;stroke-width:2.6}
+svg text{font-family:"PT Sans",Arial,sans-serif}
+.mod{cursor:grab}
+.mod:active{cursor:grabbing}
+.mod.drag{opacity:.45}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:12px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.l1{background:#E2543F}.l2{background:#F0B429}.l3{background:#2F8FD6}.lp{background:#8A93A5}
+.lb{height:5px;border-radius:2.5px;background:#8A93A5;width:16px}
+.lpe{background:#7aa428}
+.lw{height:2px;border-radius:1px;background:#8A93A5;width:16px}
+
+/* проверка */
+.ck{display:flex;gap:10px;padding:9px 12px;border-radius:8px;margin-bottom:8px;font-size:14px;align-items:flex-start}
+.ck.e{background:#FCE3E8;border:1px solid #FE213B;color:#8F1F2C}
+.ck.w{background:#FFF3EA;border:1px solid var(--orange);color:#7C4A10}
+.ck.i{background:#E4F5FF;border:1px solid var(--blue);color:#1B5E7E}
+.ck b{white-space:nowrap}
+
+/* тост-уведомление */
+.toast{position:fixed;top:16px;left:50%;transform:translate(-50%,-12px);background:#111;color:#69DB7C;padding:14px 20px;border-radius:8px;box-shadow:rgba(0,0,0,.35) 0 14px 35px;font-weight:bold;opacity:0;visibility:hidden;transition:opacity .2s,transform .2s;pointer-events:none;z-index:999;max-width:min(620px,90vw);text-align:center}
+.toast.on{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+/* модальное окно */
+.modal-bg{position:fixed;inset:0;background:rgba(74,76,86,.38);backdrop-filter:blur(2px);display:none;align-items:center;justify-content:center;z-index:900;padding:16px}
+.modal-bg.on{display:flex}
+.modal{background:#fff;border-radius:10px;max-width:560px;width:100%;padding:22px 24px;max-height:90vh;overflow:auto;box-shadow:rgba(0,0,0,.25) 0 25px 50px -12px;animation:pop .2s cubic-bezier(.39,.74,.41,1.28)}
+@keyframes pop{from{transform:translateY(30px) scale(.92)}to{transform:none}}
+.modal h3{margin-bottom:12px}
+
+/* панель свойств модуля */
+.props{position:sticky;top:76px;float:right;width:280px;background:#fff;border-radius:8px;padding:16px;font-size:14px;margin:0 0 12px 14px;box-shadow:rgba(85,85,85,.3) 0 0 8px -5px}
+.props h4{margin:0 0 10px;font-size:15px}
+.props .fld{margin-bottom:9px}
+.props .del{width:100%;margin-top:6px;height:36px;border-radius:8px}
+
+@media(max-width:1100px){
+ main{margin-left:0;padding:76px 16px 40px}
+ #navi-panel{display:none}
+}
+@media print{
+ .top-block,#navi-panel,.tabs,.noprint,.toast{display:none!important}
+ main{margin-left:0;padding:8px 0}
+ .panel{display:block!important;page-break-after:always}
+ body{background:#fff}
+ .card{box-shadow:none;padding:30px 0 14px;margin:18px 0}
+ .card h2{position:static;height:auto;padding:0 0 10px;background:none;color:var(--ink);font-size:16px;border-radius:0}
+ .props{position:static;float:right}
+}
+</style>
+</head>
+<body>
+<div class="top-block">
+  <a class="logo" onclick="switchTab('params')">⚡ <span>Shield</span>Builder</a>
+  <input id="pName" class="pname" placeholder="Название проекта">
+  <div class="top-btns">
+    <button class="tbtn" id="btnDemo">Пример: дом</button>
+    <button class="tbtn" id="btnExport">Экспорт JSON</button>
+    <button class="tbtn" id="btnImport">Импорт</button>
+    <input type="file" id="fileImport" accept=".json" hidden>
+    <button class="tbtn" id="btnPrint">Печать / PDF</button>
+  </div>
+</div>
+<nav id="navi-panel">
+  <div class="navi-box">
+    <div class="navi-block"><h4 class="navi-block-header">Конструктор щита</h4></div>
+    <ul class="side-menu">
+      <li><a data-tab="params" class="active">Параметры</a></li>
+      <li><a data-tab="lines">Помещения и линии</a></li>
+      <li><a data-tab="scheme">Схема щита</a></li>
+      <li><a data-tab="phases">Баланс фаз</a></li>
+      <li><a data-tab="bom">Смета</a></li>
+      <li><a data-tab="check">Проверка</a></li>
+    </ul>
+    <div class="navi-block"><h4 class="navi-block-header">Быстрые действия</h4></div>
+    <ul class="side-menu">
+      <li><a onclick="document.getElementById('btnBuild').click()">Собрать щит</a></li>
+      <li><a onclick="document.getElementById('btnAddLine').click()">Добавить линию</a></li>
+      <li><a onclick="document.getElementById('btnRebuild').click()">Пересобрать схему</a></li>
+      <li><a onclick="document.getElementById('btnPrint').click()">Печать / PDF</a></li>
+    </ul>
+    <div class="navi-block"><h4 class="navi-block-header">Проекты</h4></div>
+    <ul class="side-menu">
+      <li><a onclick="saveToLib()">Сохранить проект</a></li>
+    </ul>
+    <ul class="lib" id="libBox"></ul>
+    <div class="navi-note">1 модуль DIN = 17,5 мм. Проект автоматически сохраняется в браузере; экспорт в JSON — для переноса между устройствами.</div>
+  </div>
+</nav>
+<main>
+  <nav class="tabs" id="tabs">
+    <button data-t="params" class="on">Параметры</button>
+    <button data-t="lines">Помещения и линии</button>
+    <button data-t="scheme">Схема щита</button>
+    <button data-t="phases">Баланс фаз</button>
+    <button data-t="bom">Смета</button>
+    <button data-t="check">Проверка</button>
+  </nav>
+  <section class="panel on" data-p="params">
+    <div class="card">
+      <h2>Параметры проекта</h2>
+      <div class="grid g4">
+        <div class="fld"><label>Схема питания</label>
+          <select id="phases"><option value="1">Однофазная (230 В)</option><option value="3">Трёхфазная (400 В)</option></select></div>
+        <div class="fld"><label>Выделенная мощность, кВт</label>
+          <input id="kW" type="number" min="1" max="100" step="0.5" value="15"></div>
+        <div class="fld"><label>Ширина ряда, модулей</label>
+          <select id="rowW"><option>12</option><option>16</option><option>18</option><option selected>24</option></select></div>
+        <div class="fld"><label>Рядов в щите</label>
+          <input id="rows" type="number" min="1" max="20" value="2"></div>
+        <div class="fld"><label>Полюса вводного автомата (для 3ф)</label>
+          <select id="inPoles"><option value="3">3P</option><option value="4">4P</option></select></div>
+        <div class="fld"><label>Кросс-модуль, размер</label>
+          <select id="kmSize"><option value="0">Нет</option><option value="1">1 модуль</option><option value="3" selected>3 модуля</option><option value="5">5 модулей</option></select></div>
+        <div class="fld"><label>Реле напряжения</label>
+          <select id="rn"><option value="0">Нет</option><option value="1" selected>Одно (3ф — общее)</option><option value="3">Три однофазных</option></select></div>
+        <div class="fld"><label>УЗИП (защита от импульсных перенапряжений)</label>
+          <select id="spd"><option value="0">Нет</option><option value="1">Есть</option></select></div>
+        <div class="fld"><label>Противопожарное УЗО 300 мА</label>
+          <select id="pp"><option value="1" selected>Есть (селективное, S)</option><option value="0">Нет</option></select></div>
+      </div>
+      <p class="hint" style="margin-top:12px">Ёмкость щита: <b id="capInfo"></b>. Автосборка распределяет аппаратуру по DIN-рейкам и пересчитывается при любом изменении.</p>
+    </div>
+    <div class="card">
+      <h2>Резервные источники питания</h2>
+      <p class="hint" style="margin-bottom:12px">Для каждого источника в вводную часть добавляются автомат резерва и переключатель: при АВР — контактор (автоматическое переключение), при ручном — реверсивный переключатель. Охват: все фазы или одна конкретная (например, инвертор только на фазу света).</p>
+      <div style="overflow-x:auto"><table id="sourcesTbl"><thead><tr>
+        <th>Название</th><th style="width:160px">Тип</th><th style="width:210px">Переключение</th><th style="width:150px">Охват фаз</th><th style="width:110px">Мощн., кВт</th><th style="width:44px"></th>
+      </tr></thead><tbody></tbody></table></div>
+      <button class="btn" id="btnAddSource" style="margin-top:12px">+ Источник</button>
+    </div>
+  </section>
+
+  <section class="panel" data-p="lines">
+    <div class="card">
+      <h2>Помещения</h2>
+      <div id="roomsBox" class="grid" style="grid-template-columns:repeat(auto-fill,minmax(240px,1fr))"></div>
+      <button class="btn" id="btnAddRoom" style="margin-top:12px">+ Помещение</button>
+    </div>
+    <div class="card">
+      <h2>Потребители (линии)</h2>
+      <p class="hint" style="margin-bottom:12px">Выберите типового потребителя из каталога или задайте свои параметры. Влажные помещения и розеточные группы по умолчанию получают УЗО 10 мА, освещение — 30 мА.</p>
+      <div style="overflow-x:auto"><table id="linesTbl"><thead><tr>
+        <th style="width:170px">Помещение</th><th>Название</th><th style="width:190px">Тип</th><th style="width:110px">Мощн., Вт</th>
+        <th style="width:110px">Кабель, мм²</th><th style="width:90px">Длина, м</th><th style="width:120px">УЗО</th>
+        <th id="thPhase" style="width:110px">Фаза</th><th style="width:44px"></th>
+      </tr></thead><tbody></tbody></table></div>
+      <div class="row" style="margin-top:14px">
+        <button class="btn" id="btnAddLine">+ Линия</button>
+        <div class="sp" style="flex:1"></div>
+        <button class="btn pri" id="btnBuild">Собрать щит автоматически</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" data-p="scheme">
+    <div class="props noprint" id="props"></div>
+    <div class="card">
+      <h2>Схема щита <span class="hint" id="modCount"></span></h2>
+      <div class="row noprint" style="margin-bottom:14px">
+        <select id="addDevSel" style="max-width:230px">
+          <option value="mcb1">Автомат 1P</option><option value="mcb2">Автомат 2P</option>
+          <option value="rcd2">УЗО 2P</option><option value="rcd4">УЗО 4P</option>
+          <option value="rcbo2">Дифавтомат 2P</option><option value="rcbo4">Дифавтомат 4P</option>
+        </select>
+        <button class="btn" id="btnAddDev">+ Добавить аппарат</button>
+        <div class="sp" style="flex:1"></div>
+        <button class="btn pri" id="btnRebuild">Пересобрать автоматически</button>
+      </div>
+      <p class="hint" style="margin-bottom:10px">Перетаскивайте модули мышью. Кликните по модулю — свойства справа; кликните по клемме — подсветится, куда идёт провод (снимается повторным кликом).</p>
+      <div class="shield-wrap" id="shield"></div>
+      <div class="legend">
+        <span><i class="l1"></i>Фаза L1</span><span><i class="l2"></i>Фаза L2</span><span><i class="l3"></i>Фаза L3</span>
+        <span><i class="lp"></i>Пиковая/вводная часть</span>
+        <span><i class="lpe"></i>Шина PE</span><span><i class="lb"></i>Шина</span><span><i class="lw"></i>Провод</span>
+        <span style="margin-left:auto">1 модуль DIN = 17,5 мм</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="panel" data-p="phases"><div class="card" id="phasesBox"></div></section>
+  <section class="panel" data-p="bom"><div class="card" id="bomBox"></div></section>
+  <section class="panel" data-p="check"><div class="card" id="checkBox"></div></section>
+</main>
+<div class="modal-bg" id="modalBg"><div class="modal" id="modal"></div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+'use strict';
+/* ===== Справочники и константы ===== */
+const BREAKERS=[6,10,16,20,25,32,40,50,63,80,100];
+const RCD_ROW=[16,25,40,63,80,100];
+const CABLE_AMP={'1.5':10,'2.5':16,'4':25,'6':32,'10':50,'16':63};
+const COSF=1;
+const CATALOG=[
+ {id:'light',   name:'Освещение',            w:300,  c:'1.5', rcd:30},
+ {id:'sock',    name:'Розетки',              w:2200, c:'2.5', rcd:10},
+ {id:'sock_k',  name:'Розетки кухни',        w:2500, c:'2.5', rcd:10},
+ {id:'hob',     name:'Варочная панель',      w:7000, c:'6',   rcd:10},
+ {id:'oven',    name:'Духовой шкаф',         w:3300, c:'2.5', rcd:10},
+ {id:'boiler',  name:'Водонагреватель',      w:2000, c:'2.5', rcd:10},
+ {id:'washer',  name:'Стиральная машина',    w:2200, c:'2.5', rcd:10},
+ {id:'dish',    name:'Посудомоечная машина', w:2200, c:'2.5', rcd:10},
+ {id:'fridge',  name:'Холодильник',          w:400,  c:'2.5', rcd:30},
+ {id:'ac',      name:'Кондиционер',          w:1500, c:'2.5', rcd:10},
+ {id:'floor',   name:'Тёплый пол',           w:1500, c:'2.5', rcd:10},
+ {id:'bath',    name:'Гидромассажная ванна', w:3000, c:'6',   rcd:10},
+ {id:'sauna',   name:'Электрокамин / сауна', w:6000, c:'6',   rcd:10},
+ {id:'pump',    name:'Насос / котёл',        w:1000, c:'2.5', rcd:30},
+ {id:'garage',  name:'Гараж / мастерская',   w:3000, c:'2.5', rcd:30},
+ {id:'street',  name:'Уличное освещение',    w:300,  c:'1.5', rcd:30},
+ {id:'custom',  name:'Свой потребитель',     w:1500, c:'2.5', rcd:30}
+];
+/* ширины аппаратов в модулях */
+const W={in1:1,in2:2,in3:3,in4:4,rn1:2,rn3:3,km2:2,km4:4,spd2:2,spd4:4,pp2:2,pp4:4,
+ rcd2:2,rcd4:4,rcbo2:2,rcbo4:4,mcb1:1,mcb2:2,mcb3:3,mcb4:4};
+const KM_W={1:1,3:3,5:5};
+
+let P=null; /* текущий проект */
+let selDev=null; /* выбранный модуль */
+let uid=1; const nid=()=> 'x'+(uid++);
+
+function defaultProject(){
+ return {name:'Мой дом',phases:1,kW:15,rowW:24,rows:2,inPoles:4,kmSize:3,rn:1,spd:0,pp:1,
+  sources:[],rooms:[],lines:[],devices:[],built:null,autoBuilt:false};
+}
+function demoProject(){
+ const R=(name,wet)=>({id:nid(),name,wet});
+ const k=R('Кухня',false),b=R('Санузел',true),s=R('Спальни',false),l=R('Гостиная',false),t=R('Технические',false),o=R('Улица/гараж',false);
+ const L=(room,cat,w,c,len,rcd,phase)=>{const c0=CATALOG.find(x=>x.id===cat);
+  return {id:nid(),room:room.id,cat,w:w!=null?w:c0.w,name:c0.name+(room.name?' — '+room.name:''),c:c||c0.c,len:len!=null?len:10,rcd:rcd||c0.rcd,phase:phase||'auto'};};
+ return Object.assign(defaultProject(),{
+  name:'Дом в Раевской',phases:3,kW:15,rowW:24,rows:3,inPoles:4,kmSize:3,rn:1,spd:1,pp:1,
+  sources:[
+   {id:'s1',name:'Генератор',kind:'gen',sw:'manual',scope:'all',kW:6},
+   {id:'s2',name:'Инвертор на батареях',kind:'inv',sw:'avr',scope:0,kW:3}
+  ],
+  rooms:[k,b,s,l,t,o],
+  lines:[
+   L(k,'sock_k'),L(k,'sock_k'),L(k,'hob'),L(k,'oven'),L(k,'dish'),
+   L(b,'boiler'),L(b,'washer'),L(b,'sock'),L(b,'light'),
+   L(s,'sock'),L(s,'light'),L(s,'ac'),L(s,'floor'),
+   L(l,'sock'),L(l,'light'),
+   L(t,'pump',0,'2.5',6,30),L(t,'boiler'),
+   L(o,'garage'),L(o,'street')
+  ]});
+}
+const roomById=id=>P.rooms.find(r=>r.id===id);
+const lineById=id=>P.lines.find(l=>l.id===id);
+
+/* ===== Расчёт автоматики (автосборка) ===== */
+function lineCurrent(l){
+ return P.phases==1? l.w/(230*COSF) : l.w/(Math.sqrt(3)*400*COSF);
+}
+function pickBreaker(i){ for(const b of BREAKERS){ if(b>=i) return b; } return null; }
+function leakOf(l){ return 0.01*lineCurrent(l)+0.001*(l.len||0); } /* мА: ~10 мкА/А + 1 мкА/м */
+function sumLeakOk(leak,ma){ return leak<=ma/3; }
+
+function assemble(){
+ const errs=[],warns=[];
+ const devs=[]; const add=d=>(d.id=nid(),devs.push(d),d);
+ const cap=P.rowW*P.rows;
+ /* --- вводная часть --- */
+ const totW=P.lines.reduce((s,l)=>s+l.w,0);
+ const iIn=P.phases==1? P.kW*1000/230 : P.kW*1000/(Math.sqrt(3)*400);
+ const inA=pickBreaker(iIn)||100;
+ if(iIn>100) errs.push('Выделенная мощность превышает возможности модульной аппаратуры — распределите нагрузку.');
+ add({kind:'in',pole:P.phases==1?2:parseInt(P.inPoles),inA,label:'Вводной автомат',intro:1});
+ /* --- резервные источники: автомат резерва + переключатель --- */
+ for(const src of (P.sources||[])){
+  const all=src.scope==='all'||P.phases==1;
+  const iS=P.phases==1||!all? src.kW*1000/230 : src.kW*1000/(Math.sqrt(3)*400);
+  const srcA=pickBreaker(iS)||63;
+  const pole=all?(P.phases==1?2:parseInt(P.inPoles)):2;
+  const ph=all?null:(clampPhase(src.scope));
+  add({kind:'rin',pole,inA:srcA,ph,label:'Автомат резерва: '+src.name,intro:1});
+  if(src.sw==='manual') add({kind:'rp',pole,ph,srcName:src.name,label:'РП: '+src.name,intro:1});
+  else add({kind:'km',pole,ph,srcName:src.name,label:'АВР: '+src.name,intro:1});
+ }
+ if(P.rn){ if(P.phases==1) add({kind:'rn',pole:2,intro:1});
+  else if(P.rn==1) add({kind:'rn',pole:4,intro:1});
+  else [0,1,2].forEach(ph=>add({kind:'rn',pole:2,intro:1,ph})); }
+ if(P.spd) add({kind:'spd',pole:P.phases==1?2:4,intro:1});
+ if(P.pp){ const ppA=pickBreaker(iIn)||63; add({kind:'pp',pole:P.phases==1?2:4,inA:Math.min(ppA,63),ma:300,label:'Противопожарное УЗО 300 мА (S)',intro:1}); }
+ if(P.kmSize>0) add({kind:'cross',intro:1});
+ /* --- расчёт линий --- */
+ const calcLines=P.lines.map(l=>{
+  const I=lineCurrent(l);
+  let b=pickBreaker(I);
+  const maxB=CABLE_AMP[l.c]||16;
+  if(b==null){ errs.push(`«${l.name}»: мощность ${l.w} Вт превышает максимальный номинал — разделите линию на две.`); b=63; }
+  else if(b>maxB){ errs.push(`«${l.name}»: для кабеля ${l.c} мм² автомат ${b} А недопустим — увеличьте сечение кабеля.`); b=maxB; }
+  return {l,I,b,maxB,leak:leakOf(l)};
+ });
+ /* --- распределение по фазам (auto) --- */
+ if(P.phases==3){
+  const auto=calcLines.filter(x=>x.l.phase==='auto'||x.l.phase==null).sort((a,b)=>b.l.w-a.l.w);
+  const load=[0,0,0];
+  for(const x of auto){ const f=load.indexOf(Math.min(...load)); x.phase=f; load[f]+=x.l.w; }
+  calcLines.forEach(x=>{ if(x.l.phase!=='auto') x.phase=clampPhase(x.l.phase); });
+ }
+ /* --- группировка линий под УЗО --- */
+ const groups=[]; const used=new Set();
+ const sorted=[...calcLines].sort((a,b)=>(b.l.rcd-a.l.rcd)||(b.I-a.I));
+ for(const x of sorted){
+  if(used.has(x.l.id)) continue;
+  used.add(x.l.id);
+  const grp={ma:x.l.rcd,lines:[x]};
+  for(const y of sorted){
+   if(used.has(y.l.id)||y.l.rcd!==grp.ma) continue;
+   const newSum=grp.lines.reduce((s,g2)=>s+g2.b,0)+y.b;
+   const newLeak=grp.lines.reduce((s,g2)=>s+g2.leak,0)+y.leak;
+   const rcdPick=RCD_ROW.find(r=>r>=newSum&&r>=Math.max(...grp.lines.map(g2=>g2.b),y.b)&&r<=(grp.ma===10?63:100));
+   if(rcdPick&&sumLeakOk(newLeak,grp.ma)){ grp.lines.push(y); used.add(y.l.id); }
+  }
+  groups.push(grp);
+ }
+ /* --- создание устройств --- */
+ const pole=P.phases==1?2:4;
+ for(const g of groups){
+  const sumIn=g.lines.reduce((s,x)=>s+x.b,0);
+  const sumLeak=g.lines.reduce((s,x)=>s+x.leak,0);
+  const maxB=Math.max(...g.lines.map(x=>x.b));
+  const rcdA=RCD_ROW.find(r=>r>=sumIn&&r>=maxB&&r<=(g.ma===10?63:100))||63;
+  if(g.lines.length===1){
+   const x=g.lines[0];
+   add({kind:'rcbo',pole,inA:x.b,ma:g.ma,lineId:x.l.id,ph:P.phases==3?x.phase:null});
+   if(sumLeak>g.ma/3) warns.push(`«${x.l.name}»: расчётная утечка ${sumLeak.toFixed(2)} мА близка к порогу УЗО ${g.ma} мА.`);
+  }else{
+   const rcd=add({kind:'rcd',pole,inA:rcdA,ma:g.ma});
+   if(sumLeak>g.ma/3) warns.push(`УЗО ${rcdA} А / ${g.ma} мА: суммарная утечка линий ${sumLeak.toFixed(2)} мА превышает треть номинала — разнесите линии по разным УЗО.`);
+   for(const x of g.lines) add({kind:'mcb',pole:1,inA:x.b,lineId:x.l.id,parent:rcd.id,ph:P.phases==3?x.phase:null});
+  }
+ }
+ /* --- упаковка по рейкам --- */
+ const ordered=devs.slice();
+ let m=0; for(const d of ordered) m+=devW(d);
+ P.built={devices:ordered,used:m,cap};
+ if(m>cap) errs.push(`Занято ${m} модулей из ${cap} — увеличьте число рядов или ширину щита.`);
+ else if(m>cap*0.9) warns.push(`Занято ${m} из ${cap} модулей (${Math.round(m/cap*100)}%) — осталось мало запаса.`);
+ if(totW>P.kW*1500) warns.push(`Суммарная установленная мощность ${(totW/1000).toFixed(1)} кВт заметно превышает выделенные ${P.kW} кВт — при одновременной работе всех потребителей возможен перегруз ввода.`);
+ return {devs:ordered,errs,warns};
+}
+function clampPhase(p){ p=parseInt(p); return [0,1,2].includes(p)?p:0; }
+function devW(d){
+ switch(d.kind){
+  case 'mcb': return d.pole||1;
+  case 'rcbo': case 'rcd': return d.pole>=3?4:2;
+  case 'in': case 'rin': return d.pole||2;
+  case 'rp': return d.pole>=3?4:2;
+  case 'rn': return d.pole>=3?3:2;
+  case 'km': return d.pole>=3?3:2;
+  case 'spd': return d.pole>=3?4:2;
+  case 'pp': return d.pole>=3?4:2;
+  case 'cross': return KM_W[P.kmSize]||1;
+ }
+ return 1;
+}
+
+/* ===== Crosscheck ===== */
+function crosscheck(){
+ const out=[];
+ if(!P.built){ out.push(['i','Щит ещё не собран — задайте линии и нажмите «Собрать щит автоматически».']); return out; }
+ const c=P.built;
+ if(c.used>c.cap) out.push(['e',`Ёмкость щита: занято ${c.used} из ${c.cap} модулей.`]);
+ for(const l of P.lines){
+  const I=lineCurrent(l), b=pickBreaker(I);
+  if(b){ const maxB=CABLE_AMP[l.c]||16;
+   if(b>maxB) out.push(['e',`«${l.name}»: автомат ${b} А превышает допустимый ток кабеля ${l.c} мм² (${maxB} А).`]);
+  } else out.push(['e',`«${l.name}»: ток ${I.toFixed(1)} А — нужен автомат больше 63 А, разделите линию.`]);
+ }
+ for(const d of c.devices){
+  if(d.kind==='rcd'){
+   const kids=c.devices.filter(x=>x.parent===d.id);
+   const sumIn=kids.reduce((s,x)=>s+x.inA,0);
+   if(sumIn>d.inA) out.push(['e',`УЗО ${d.inA} А: сумма номиналов подключённых автоматов ${sumIn} А превышает номинал УЗО.`]);
+   if(!kids.length) out.push(['w',`УЗО ${d.inA} А / ${d.ma} мА: к нему не подключён ни один автомат.`]);
+  }
+  if(d.kind==='rin'&&d.ph!=null) out.push(['i',`Резервный автомат ${d.inA} А питает только фазу L${d.ph+1} — при переключении на резерв остальные фазы останутся без питания.`]);
+ }
+ for(const r of P.rooms){ if(!P.lines.some(l=>l.room===r.id)) out.push(['i',`В помещении «${r.name}» нет ни одной линии.`]); }
+ if(!P.lines.length) out.push(['i','Добавьте помещения и линии, затем соберите щит автоматически.']);
+ return out;
+}
+
+/* ===== Отрисовка схемы щита: пропорции, клеммы, автопрокладка проводов, трассировка ===== */
+const MW=26, MH=124, CH=62, PAD=44;   /* PAD — левое поле: стояки шин и каналы */
+const RAILH=34+MH+CH;                  /* высота ряда: подпись + модуль + каналы */
+const BUSX={1:PAD-6,2:PAD-13,3:PAD-20}; /* стояки L1,L2,L3 — L1 ближе к модулям */
+const NRX=17, PEX=10, LEFTLANE=3;       /* N, PE и резервный жёлоб в левом поле */
+const PH_BADGE=['#e2543f','#f0b429','#2f8fd6'];
+const PH_COLORS=PH_BADGE; /* алиас для панелей */
+const WIREP=['#8b4a2b','#4a4a4a','#6b7b8c'];           /* L1 коричневый, L2 чёрный, L3 серый */
+const WIREN='#2e6da4';                                  /* N синий */
+const WIREE='#7aa428';                                  /* PE жёлто-зелёный */
+const KND={in:'Вводной автомат',rin:'Автомат резерва',rp:'Реверсивный переключатель',rn:'Реле напряжения',km:'Контактор',spd:'УЗИП',pp:'УЗО 300 мА',rcd:'УЗО',rcbo:'Дифавтомат',mcb:'Автомат',cross:'Кросс-модуль'};
+let selTerm=null; /* ключ подсвеченной клеммы: devId:side:idx */
+
+function termPoles(d){
+ if(d.kind==='cross') return [];
+ const ph=(d.ph!=null&&d.ph!=='')?('L'+(d.ph+1)):'L1';
+ const map={1:[ph],2:[ph,'N'],3:['L1','L2','L3'],4:['L1','L2','L3','N']};
+ return map[Math.min(d.pole||2,4)]||['L','N'];
+}
+function wireColor(dev,pi){
+ const t=termPoles(dev)[pi]||'L';
+ if(t==='N') return WIREN;
+ if(dev.ph!=null&&dev.ph!==''&&WIREP[dev.ph]) return WIREP[dev.ph];
+ return WIREP[0];
+}
+function termX(it,pi,n){
+ if(!n) return NaN;
+ const x=PAD+it.x*MW, w=it.w*MW-3;
+ return x+(pi+1)*(w)/(n+1);
+}
+/* реальный полюс клеммы прибора: 'L1'/'L2'/'L3'/'N' по индексу клеммы */
+function devPoleName(d){
+ return d.ph!=null?('L'+(d.ph+1)):'L1';
+}
+function poleIdx(d,pt){
+ const tp=termPoles(d);
+ if(!tp.length) return -1;
+ if(pt==='N') return tp.indexOf('N');
+ if(tp.length>=3) return pt==='L1'?0:pt==='L2'?1:pt==='L3'?2:-1;
+ return devPoleName(d)===pt?0:-1;
+}
+const POLE_COL={L1:0,L2:1,L3:2};
+function railLayout(){
+ const devs=P.built.devices;
+ const units=[]; const consumed=new Set(); let i=0;
+ while(i<devs.length){
+  const d=devs[i];
+  if(consumed.has(d.id)){ i++; continue; }
+  if(d.kind==='rcd'){
+   const unit=[d]; consumed.add(d.id);
+   for(let j=i+1;j<devs.length;j++){ const k=devs[j];
+    if(k.parent===d.id&&!consumed.has(k.id)){ unit.push(k); consumed.add(k.id); } }
+   units.push(unit);
+  } else { units.push([d]); }
+  i++;
+ }
+ const rows=[]; let r={items:[],used:0}; rows.push(r);
+ for(const u of units){
+  const wu=u.reduce((s,d)=>s+devW(d),0);
+  if(wu>P.rowW){ for(const d of u){ const w=devW(d);
+   if(r.used+w>P.rowW){ r={items:[],used:0}; rows.push(r); }
+   r.items.push({dev:d,x:r.used,w}); r.used+=w; } continue; }
+  if(r.used+wu>P.rowW){ r={items:[],used:0}; rows.push(r); }
+  for(const d of u){ r.items.push({dev:d,x:r.used,w:devW(d)}); r.used+=devW(d); }
+ }
+ return rows;
+}
+function ptsSvg(pts){ return 'M '+pts.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' L '); }
+function escSvg(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function modLabel(d){
+ const l=d.lineId?lineById(d.lineId):null;
+ if(l) return l.name;
+ return d.label||KND[d.kind]||'';
+}
+function renderShield(){
+ const box=document.getElementById('shield');
+ if(!P.built||!P.built.devices.length){ box.innerHTML='<div class="empty">Щит ещё не собран — задайте линии и нажмите «Собрать щит автоматически», либо добавьте аппараты вручную.</div>'; return; }
+ const RAILH=34+MH+CH;
+ const rows=railLayout();
+ const items={}; rows.forEach((row,ri)=>row.items.forEach(it=>{it.ri=ri; items[it.dev.id]=it;}));
+ const itemTop=ri=>PAD+ri*RAILH+34;
+ const H=PAD+rows.length*RAILH+8;
+ const W=P.rowW*MW+PAD*2;
+ const BW=buildWires(rows,items,itemTop);
+ let s=`<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" style="display:block;min-width:${W}px" xmlns="http://www.w3.org/2000/svg">`;
+ s+=`<rect class="svgbg" x="0" y="0" width="${W}" height="${H}" fill="#fbfcfe"/>`;
+ s+=BW.w;
+ rows.forEach((row,ri)=>{
+  const top=itemTop(ri);
+  s+=`<text x="${PAD}" y="${top-48}" font-size="11" fill="#66758a">Ряд ${ri+1} — занято ${row.used} из ${P.rowW} модулей (${Math.round(row.used*17.5)} мм)</text>`;
+  for(const it of row.items) s+=renderMod(it,top,BW.hotKeys);
+ });
+ s+='</svg>';
+ box.innerHTML=s;
+ bindShieldDnD();
+}
+function renderMod(it,top,hotKeys){
+ const d=it.dev;
+ const x=PAD+it.x*MW, w=it.w*MW-3, y=top;
+ let fill='#ffffff',stroke='#b9c4d4';
+ if(d.intro){fill='#e9eef6';stroke='#9fb2cc';}
+ if(d.kind==='rcd'||d.kind==='rcbo'){fill='#e9f6ef';stroke='#8fd0ac';}
+ if(d.kind==='pp'){fill='#fdeef0';stroke='#e2a6b1';}
+ if(d.kind==='rn'){fill='#eef4ff';stroke='#a9c4ee';}
+ if(d.kind==='km'){fill='#f4efff';stroke='#c2ade8';}
+ if(d.kind==='spd'){fill='#fff6e6';stroke='#ddc48f';}
+ if(d.kind==='cross'){fill='#eceff4';stroke='#b4bfce';}
+ if(selDev===d.id){stroke='#2f6fed';}
+ const tp=termPoles(d), n=tp.length;
+ let s=`<g class="mod${d.intro?' intro':''}" data-id="${d.id}" data-x="${it.x}" data-w="${it.w}">`;
+ s+=`<rect x="${x}" y="${y}" width="${w}" height="${MH}" rx="3" fill="${fill}" stroke="${stroke}" stroke-width="${selDev===d.id?2.4:1.3}"/>`;
+ for(let k=0;k<n;k++){
+  const cx=termX(it,k,n), key=d.id+':top:'+k, hot=hotKeys&&hotKeys.has(key);
+  s+=`<circle class="term" data-key="${key}" cx="${cx}" cy="${y}" r="3" fill="#39424e" stroke="${hot?'#f0a30a':'none'}" stroke-width="${hot?2.6:0}"/>`;
+  s+=`<circle class="term-hit" data-key="${key}" cx="${cx}" cy="${y}" r="7" fill="transparent"/>`;
+  s+=`<text x="${cx}" y="${y+11}" font-size="7.5" font-weight="700" text-anchor="middle" fill="#39424e">${tp[k]}</text>`;
+  const kb=d.id+':bot:'+k, hotb=hotKeys&&hotKeys.has(kb);
+  s+=`<circle class="term" data-key="${kb}" cx="${cx}" cy="${y+MH}" r="3" fill="#39424e" stroke="${hotb?'#f0a30a':'none'}" stroke-width="${hotb?2.6:0}"/>`;
+  s+=`<circle class="term-hit" data-key="${kb}" cx="${cx}" cy="${y+MH}" r="7" fill="transparent"/>`;
+  s+=`<text x="${cx}" y="${y+MH-6}" font-size="7.5" font-weight="700" text-anchor="middle" fill="#39424e">${tp[k]}</text>`;
+ }
+ const t1=(d.kind==='mcb'||d.kind==='rcbo'||d.kind==='in'||d.kind==='rin')?'C'+d.inA:(d.kind==='rcd'||d.kind==='pp')?d.inA+'А':'';
+ const t2=(d.kind==='rcd'||d.kind==='rcbo'||d.kind==='pp')?d.ma+' мА':(d.kind==='cross')?P.kmSize+' мод.':(d.kind==='rin'||d.kind==='rp'||d.kind==='km')?(d.ph!=null?'L'+(d.ph+1):''):'';
+ if(t1) s+=`<text x="${x+w/2}" y="${y+(n?24:16)}" font-size="11" font-weight="700" text-anchor="middle" fill="#1d2733">${t1}</text>`;
+ if(t2) s+=`<text x="${x+w/2}" y="${y+(n?34:26)}" font-size="8" text-anchor="middle" fill="#66758a">${t2}</text>`;
+ if(d.ph!=null&&d.ph!==''&&d.kind!=='cross'){
+  const by=y+(n?40:32);
+  s+=`<rect x="${x+w-11}" y="${by}" width="8" height="8" rx="2" fill="${PH_BADGE[d.ph]}"/>`;
+  s+=`<text x="${x+w-7}" y="${by+6.4}" font-size="6.5" font-weight="700" text-anchor="middle" fill="#fff">${d.ph===0?'L1':d.ph===1?'L2':'L3'}</text>`;
+ }
+ const lbl=modLabel(d);
+ if(lbl){
+  const t=lbl.length>22?lbl.slice(0,21)+'…':lbl;
+  s+=`<text transform="translate(${x+w/2+4},${y+MH-16}) rotate(-90)" font-size="8" fill="#43506b">${escSvg(t)}</text>`;
+ }
+ if(d.kind==='cross'){
+  s+=`<text x="${x+w/2}" y="${y+MH/2-8}" font-size="7.5" text-anchor="middle" fill="#66758a">Кросс</text>`;
+ }
+ s+='</g>';
+ return s;
+}
+/* --- автопрокладка проводов + привязка к клеммам --- */
+/*
+ Логика трассировки:
+ 1) Шлейф вводной части — для КАЖДОГО полюса (L1,L2,L3,N) отдельная цепочка:
+    последовательно bot предыдущего intro-прибора → top следующего, у которого
+    этот полюс есть. Приборы без полюса (однофазные на другой фазе, кросс-модуль)
+    обходятся стороной (провод их «перепрыгивает»).
+ 2) Питающая шина: от нижней клеммы последнего вводного прибора с фазными клеммами
+    вниз по левому краю и горизонтальные фидерные линии в каждый ряд. К шине
+    подключаются только головные приборы (УЗО-группы, дифавтоматы, одиночные
+    автоматы) — дети УЗО питаются от гребёнки своего УЗО, а не от шины.
+ 3) Гребёнка: магистраль от нижней клеммы УЗО до крайнего автомата группы + отводы
+    к каждому автомату группы (в пределах ряда — общая линия; через ряды — отдельный
+    путь каждому). Каждому сегменту присваиваются ключи обеих соединяемых клемм.
+ 4) N-шина: в каждом ряду горизонтальная линия + вертикальные отводы от N-клемм.
+ Подсветка: клик по клемме подсвечивает все сегменты, у которых эта клемма или её
+ «парная» клемма того же прибора (top↔bot) входит в ключи — так путь виден
+ насквозь, включая подвод питания к самому прибору.
+*/
+function twinKey(k){
+ const p=k.split(':');
+ const side=p[p.length-2];
+ p[p.length-2]=side==='top'?'bot':'top';
+ return p.join(':');
+}
+/*
+ Геометрия каналов (координаты в px):
+ - левое поле PAD=44: стояки шин справа налево — L1 (PAD-6), L2 (PAD-13),
+   L3 (PAD-20), N (NRX), PE (PEX); резервный жёлоб LEFTLANE=3 — в него уходят
+   вертикали к первой колонке, чтобы не проходить сквозь модули.
+ - над каждым рядом: фидерные линии фаз feedY(ri,pi)=top-24-8*pi (L1 выше всех).
+ - под каждым рядом: стволы гребёнок trunkY(ri,pi)=bottom+8+10*pi (ствол L1
+   самый верхний), N-шина chN0(ri)=bottom+36, PE-шина chPE(ri)=bottom+46.
+ - межмодульный жёлоб: gutterX(it)=PAD+it.x*MW-1.5 (для x=0 — LEFTLANE).
+ Порядок прокладки важен: сначала шлейф вводной части, затем питающие шины,
+ затем гребёнки, затем N и PE. X-пересечения рисуются дугой-«прыжком» у более
+ позднего сегмента (радиус HOPR=3.4); если вертикали негде прыгнуть (узкий
+ жёлоб — прыжок попал бы в модуль), прыгает горизонтальная линия от ближайшего
+ края модулей. Ключи: devId:top|bot:idx — реальная клемма; B:BUS:L1/L2/L3/N/PE
+ — псевдоключ всей шины (подсветка шины целиком). Отводов к PE нет: клеммы PE
+ в модели отсутствуют, шина рисуется справочно.
+*/
+function buildWires(rows,items,itemTop){
+ const wires=[];
+ const seg=(pts,color,keys,bus)=>wires.push({pts,color,keys:keys||[],bus:!!bus});
+ const devs=P.built.devices;
+ const intro=devs.filter(d=>d.intro);
+ const feedIntro=intro.filter(d=>termPoles(d).length);
+ const lastIntro=feedIntro.length?items[feedIntro[feedIntro.length-1].id]:null;
+ const nPh=(P.phases===1)?1:3;
+ const feedY=(ri,pi)=>itemTop(ri)-24-8*pi;
+ const trunkY=(ri,pi)=>itemTop(ri)+MH+8+10*pi;
+ const chN0=ri=>itemTop(ri)+MH+36;
+ const chPE=ri=>itemTop(ri)+MH+46;
+ const gutterX=it=>it.x>0?PAD+it.x*MW-1.5:LEFTLANE;
+ const poleOf=pi=>'L'+(pi+1);
+ /* 1) шлейф вводной части — цепочка по каждому полюсу */
+ for(const pt of ['L1','L2','L3','N']){
+  const chain=[];
+  for(const d of intro){ const idx=poleIdx(d,pt); if(idx>=0&&items[d.id]) chain.push({it:items[d.id],idx}); }
+  for(let k=0;k<chain.length-1;k++){
+   const A=chain[k].it, B=chain[k+1].it;
+   const ta=termPoles(A.dev), tb=termPoles(B.dev);
+   const x1=termX(A,chain[k].idx,ta.length), y1=itemTop(A.ri)+MH;
+   const x2=termX(B,chain[k+1].idx,tb.length), y2=itemTop(B.ri);
+   const keys=[A.dev.id+':bot:'+chain[k].idx,B.dev.id+':top:'+chain[k+1].idx];
+   const col=pt==='N'?WIREN:WIREP[POLE_COL[pt]];
+   if(Math.abs(x1-x2)<6){ seg([[x1,y1],[x2,y2]],col,keys); }
+   else{
+    const gapX=x2>x1?gutterX(B):gutterX(A);
+    seg([[x1,y1],[x1,y1+7],[gapX,y1+7],[gapX,y2-9],[x2,y2-9],[x2,y2]],col,keys);
+   }
+  }
+ }
+ /* 2) питающие шины: стояк на каждую фазу от последнего intro с этим полюсом,
+       затем фидерные линии над рядами и отводы к головным приборам */
+ if(lastIntro){
+  const deepRi=rows.length-1;
+  for(let pi=0;pi<nPh;pi++){
+   const pt=poleOf(pi);
+   let tap=null;
+   for(const d of feedIntro){ if(poleIdx(d,pt)>=0) tap=d; }
+   if(!tap) continue;
+   const it=items[tap.id]; if(!it) continue;
+   const tp=termPoles(tap);
+   const tx=termX(it,poleIdx(tap,pt),tp.length), ty=itemTop(it.ri)+MH;
+   const bx=BUSX[pi+1];
+   seg([[tx,ty],[tx,ty+8],[bx,ty+8],[bx,feedY(deepRi,pi)]],WIREP[pi],['B:BUS:'+pt,tap.id+':bot:'+poleIdx(tap,pt)],true);
+  }
+  for(let ri=0;ri<rows.length;ri++){
+   const groupDevs=rows[ri].items.filter(it=>!it.dev.intro&&!it.dev.parent);
+   if(!groupDevs.length) continue;
+   for(let pi=0;pi<nPh;pi++){
+    const pt=poleOf(pi);
+    const gi=groupDevs.filter(it=>poleIdx(it.dev,pt)>=0);
+    if(!gi.length) continue;
+    const y=feedY(ri,pi), bx=BUSX[pi+1];
+    const xs=gi.map(it=>{const tp=termPoles(it.dev); return termX(it,poleIdx(it.dev,pt),tp.length);});
+    const maxX=Math.max(...xs);
+    const keys=['B:BUS:'+pt,...gi.map(it=>it.dev.id+':top:'+poleIdx(it.dev,pt))];
+    seg([[bx,y],[maxX,y]],WIREP[pi],keys,true);
+    for(let q=0;q<gi.length;q++){
+     if(Math.abs(xs[q]-maxX)<1) continue;
+     seg([[xs[q],y],[xs[q],itemTop(ri)]],WIREP[pi],[gi[q].dev.id+':top:'+poleIdx(gi[q].dev,pt),'B:BUS:'+pt],true);
+    }
+   }
+  }
+ }
+ /* 3) гребёнки УЗО: ствол на каждую фазу группы, дети подключаются своей фазой */
+ const byId={}; rows.forEach(row=>row.items.forEach(it=>byId[it.dev.id]=it));
+ for(const d of devs){
+  if(d.kind!=='rcd') continue;
+  const r=byId[d.id];
+  if(!r) continue;
+  const kids=devs.filter(x=>x.parent===d.id).map(x=>byId[x.id]).filter(Boolean);
+  if(!kids.length) continue;
+  for(let pi=0;pi<nPh;pi++){
+   const pt=poleOf(pi);
+   const pIdx=poleIdx(d,pt);
+   if(pIdx<0) continue;
+   const ki=kids.filter(k=>poleIdx(k.dev,pt)>=0);
+   if(!ki.length) continue;
+   const x0=termX(r,pIdx,termPoles(d).length);
+   const y0=itemTop(r.ri)+MH;
+   const ty=trunkY(r.ri,pi);
+   const col=WIREP[pi];
+   if(ki.every(k=>k.ri===r.ri)){
+    const xs=ki.map(k=>{const tp=termPoles(k.dev); return termX(k,poleIdx(k.dev,pt),tp.length);});
+    const gutters=ki.map(k=>gutterX(k));
+    const hL=Math.min(x0,...gutters), hR=Math.max(x0,...xs);
+    const keys=[d.id+':bot:'+pIdx,...ki.map(k=>k.dev.id+':top:'+poleIdx(k.dev,pt))];
+    seg([[x0,y0],[x0,ty]],col,keys,true);
+    seg([[hL,ty],[hR,ty]],col,keys,true);
+    for(let q=0;q<ki.length;q++){
+     const k=ki[q], vx=gutters[q], xk=xs[q], kTop=itemTop(k.ri), vIdx=poleIdx(k.dev,pt);
+     seg([[vx,ty],[vx,kTop-8],[xk,kTop-8],[xk,kTop]],col,[d.id+':bot:'+pIdx,k.dev.id+':top:'+vIdx],true);
+    }
+   }else{
+    for(const k of ki){
+     const tp=termPoles(k.dev), xk=termX(k,poleIdx(k.dev,pt),tp.length), yTop=itemTop(k.ri);
+     const vx=gutterX(k), vIdx=poleIdx(k.dev,pt);
+     const path=[[x0,y0],[x0,ty],[vx,ty]];
+     for(let rr=r.ri;rr<k.ri;rr++) path.push([vx,chN0(rr)+2],[vx,trunkY(rr+1,pi)]);
+     path.push([vx,yTop-8],[xk,yTop-8],[xk,yTop]);
+     seg(path,col,[d.id+':bot:'+pIdx,k.dev.id+':top:'+vIdx],true);
+    }
+   }
+  }
+ }
+ /* 4) N-шина: рядовые линии от NRX до крайнего N-клеммы + общий стояк */
+ const rowsN=[];
+ for(let ri=0;ri<rows.length;ri++){
+  const nDevs=rows[ri].items.filter(it=>termPoles(it.dev).some(t=>t==='N'));
+  if(!nDevs.length) continue;
+  const y=chN0(ri);
+  const xs=nDevs.map(it=>{const tp=termPoles(it.dev); return termX(it,tp.indexOf('N'),tp.length);});
+  const keys=nDevs.map(it=>it.dev.id+':bot:'+termPoles(it.dev).indexOf('N'));
+  seg([[NRX,y],[Math.max(NRX,...xs),y]],WIREN,keys,true);
+  for(const it of nDevs){
+   const tp=termPoles(it.dev), cx=termX(it,tp.indexOf('N'),tp.length);
+   seg([[cx,itemTop(ri)+MH],[cx,y]],WIREN,[it.dev.id+':bot:'+tp.indexOf('N')],true);
+  }
+  rowsN.push(ri);
+ }
+ if(rowsN.length){
+  if(rowsN.length>1){
+   let tap=null;
+   for(const d of intro){ if(poleIdx(d,'N')>=0) tap=d; }
+   if(tap&&items[tap.id]&&rowsN.includes(items[tap.id].ri)){
+    const it=items[tap.id], tp=termPoles(tap);
+    const cx=termX(it,tp.indexOf('N'),tp.length);
+    seg([[cx,itemTop(it.ri)+MH],[cx,itemTop(it.ri)+MH+8],[NRX,itemTop(it.ri)+MH+8],[NRX,chN0(rowsN[rowsN.length-1])]],WIREN,['B:BUS:N'],true);
+   }else{
+    seg([[NRX,chN0(rowsN[0])],[NRX,chN0(rowsN[rowsN.length-1])]],WIREN,['B:BUS:N'],true);
+   }
+  }
+  wires.push({pts:[],color:WIREN,keys:[],label:'N',x:P.rowW*MW+PAD*2-30,y:chN0(0)-6});
+ }
+ /* 5) PE-шина: линия в каждом ряду + общий стояк, без отводов к аппаратам */
+ const wEnd=Math.max(PEX+20,P.rowW*MW+PAD);
+ for(let ri=0;ri<rows.length;ri++) seg([[PEX,chPE(ri)],[wEnd,chPE(ri)]],WIREE,['B:BUS:PE'],true);
+ if(rows.length>1) seg([[PEX,chPE(0)],[PEX,chPE(rows.length-1)]],WIREE,['B:BUS:PE'],true);
+ wires.push({pts:[],color:WIREE,keys:[],label:'PE',x:P.rowW*MW+PAD*2-30,y:chPE(0)-6});
+ /* 6) дуги-прыжки на X-пересечениях: прыгает более поздний сегмент */
+ const HOPR=3.4, K=HOPR*4/3;
+ const pieces=[];
+ wires.forEach((x,wi)=>{
+  x._pieces=[];
+  for(let i=0;i<x.pts.length-1;i++){ const pc={pts:[x.pts[i],x.pts[i+1]],ord:pieces.length}; x._pieces.push(pc); pieces.push(pc); }
+ });
+ const modBands=rows.map((row,ri)=>({x0:PAD,x1:PAD+P.rowW*MW,y0:itemTop(ri),y1:itemTop(ri)+MH}));
+ const hPieces=pieces.filter(p=>Math.abs(p.pts[0][1]-p.pts[1][1])<0.01);
+ const vPieces=pieces.filter(p=>Math.abs(p.pts[0][0]-p.pts[1][0])<0.01);
+ const hopMap=new Map();
+ const addHop=(piece,c,sg)=>{ if(!hopMap.has(piece)) hopMap.set(piece,[]); hopMap.get(piece).push({c,sg}); };
+ for(const v of vPieces){
+  const vx=v.pts[0][0];
+  for(const h of hPieces){
+   const hy=h.pts[0][1];
+   const loX=Math.min(h.pts[0][0],h.pts[1][0]), hiX=Math.max(h.pts[0][0],h.pts[1][0]);
+   if(!(vx>loX+1&&vx<hiX-1)) continue;
+   const loY=Math.min(v.pts[0][1],v.pts[1][1]), hiY=Math.max(v.pts[0][1],v.pts[1][1]);
+   if(!(hy>loY+1&&hy<hiY-1)) continue;
+   const latVert=Math.abs(v.pts[0][0]-v.pts[1][0])<0.01&&v.ord>h.ord;
+   const later=latVert?v:h;
+   let done=false;
+   if(latVert){
+    for(const sg of [1,-1]){
+     const xa=vx+sg*HOPR;
+     if(!modBands.some(b=>xa>b.x0-0.4&&xa<b.x1+0.4&&hy>b.y0&&hy<b.y1)){ addHop(later,hy,sg); done=true; break; }
+    }
+   }
+   if(!done){
+    /* прыжок горизонтальной линии в точке пересечения: от ближайшего края модулей */
+    let nearest=0,bd=1e9;
+    for(let ri=0;ri<rows.length;ri++){ const dist=Math.abs(hy-(itemTop(ri)+MH/2)); if(dist<bd){bd=dist;nearest=ri;} }
+    const sg=hy<itemTop(nearest)+MH/2?-1:1;
+    const ya=hy+sg*HOPR;
+    const blockedByMod=modBands.some(b=>vx>b.x0-0.4&&vx<b.x1+0.4&&ya>b.y0&&ya<b.y1);
+    const blockedByLine=hPieces.some(p=>p!==h&&Math.abs(p.pts[0][1]-ya)<=HOPR+0.5&&vx>Math.min(p.pts[0][0],p.pts[1][0])-HOPR&&vx<Math.max(p.pts[0][0],p.pts[1][0])+HOPR);
+    if(!blockedByMod&&!blockedByLine) addHop(h,vx,sg);
+   }
+  }
+ }
+ /* сборка path: прямые участки + дуги вместо прямых в местах прыжков */
+ const piecePath=(pc,hs)=>{
+  const a=pc.pts[0], b=pc.pts[1];
+  const vert=Math.abs(a[0]-b[0])<0.01;
+  const dir=vert?(b[1]>=a[1]?1:-1):(b[0]>=a[0]?1:-1);
+  const fixed=vert?a[0]:a[1];
+  const start=vert?a[1]:a[0], end=vert?b[1]:b[0];
+  const lo=Math.min(start,end), hi=Math.max(start,end);
+  let d='M '+a[0].toFixed(1)+' '+a[1].toFixed(1);
+  const list=hs.slice().sort((x,y)=>dir>0?x.c-y.c:y.c-x.c);
+  let last=-1e9;
+  for(const h of list){
+   if(Math.abs(h.c-last)<=2*HOPR+1) continue;  /* слишком близко — рисуем прямо */
+   if(h.c-lo<=HOPR+0.8||hi-h.c<=HOPR+0.8) continue;
+   last=h.c;
+   const s0=h.c-HOPR*dir, s1=h.c+HOPR*dir;
+   if(vert){
+    d+=' L '+fixed.toFixed(1)+' '+s0.toFixed(1);
+    d+=' C '+(fixed+h.sg*K).toFixed(1)+' '+s0.toFixed(1)+' '+(fixed+h.sg*K).toFixed(1)+' '+s1.toFixed(1)+' '+fixed.toFixed(1)+' '+s1.toFixed(1);
+   }else{
+    d+=' L '+s0.toFixed(1)+' '+fixed.toFixed(1);
+    d+=' C '+s0.toFixed(1)+' '+(fixed+h.sg*K).toFixed(1)+' '+s1.toFixed(1)+' '+(fixed+h.sg*K).toFixed(1)+' '+s1.toFixed(1)+' '+fixed.toFixed(1);
+   }
+  }
+  if(vert) d+=' L '+fixed.toFixed(1)+' '+b[1].toFixed(1);
+  else d+=' L '+b[0].toFixed(1)+' '+fixed.toFixed(1);
+  return d;
+ };
+ /* подсветка: кликнутая клемма + её парная (top↔bot того же прибора) */
+ const hotKeys=new Set();
+ const match=selTerm?new Set([selTerm,twinKey(selTerm)]):null;
+ for(const x of wires){
+  if(match&&x.keys.some(k=>match.has(k))) x.keys.forEach(k=>hotKeys.add(k));
+ }
+ let w='';
+ for(const x of wires){
+  if(x.label){ w+=`<text x="${x.x}" y="${x.y}" font-size="8" font-weight="700" fill="${x.color}" text-anchor="middle">${x.label}</text>`; continue; }
+  const hot=match&&x.keys.some(k=>match.has(k));
+  const cls=match?(hot?'w-hot':'w-dim'):(x.bus?' w-bus':'');
+  const dAttr=`d="${x._pieces.map(pc=>piecePath(pc,hopMap.get(pc)||[])).join(' ')}"`;
+  if(x.bus){
+   const dim=match&&!hot;
+   w+=`<path class="wire${dim?' w-dim':''}" ${dAttr} fill="none" stroke="#ffffff" stroke-width="6.4" stroke-linejoin="round" stroke-linecap="round" opacity="${dim?0.1:0.5}"/>`;
+   w+=`<path class="wire${cls}" data-t="${x.keys.join('|')}" ${dAttr} fill="none" stroke="${x.color}" stroke-width="${hot?5.4:3.6}" stroke-linejoin="round" stroke-linecap="round" opacity="${dim?0.12:hot?1:0.97}"/>`;
+  }else{
+   w+=`<path class="wire${cls}" data-t="${x.keys.join('|')}" ${dAttr} fill="none" stroke="${x.color}" stroke-width="${hot?3.2:1.7}" stroke-linejoin="round" opacity="${hot?0.98:match?0.12:0.92}"/>`;
+  }
+ }
+ return {w,hotKeys};
+}
+/* --- перетаскивание модулей и трассировка клемм (pointer events) --- */
+/* --- перетаскивание модулей и трассировка клемм (pointer events) --- */
+function bindShieldDnD(){
+ const svg=document.querySelector('#shield svg');
+ if(!svg) return;
+ /* клик по клемме: подсветка проводов */
+ svg.querySelectorAll('.term-hit').forEach(c=>{
+  c.addEventListener('click',e=>{
+   e.stopPropagation();
+   const key=c.dataset.key;
+   selTerm=(selTerm===key)?null:key;
+   renderShield();
+  });
+ });
+ /* клик по фону: сброс подсветки */
+ svg.addEventListener('click',e=>{
+  if(selTerm&&!(e.target.closest&&e.target.closest('.term-hit'))){ selTerm=null; renderShield(); }
+ });
+ svg.querySelectorAll('.mod').forEach(g=>{
+  g.addEventListener('pointerdown',e=>{
+   if(e.button) return;
+   e.preventDefault();
+   const dragId=g.dataset.id;
+   const src=P.built.devices.find(d=>d.id===dragId);
+   let hover=null, ghost=null;
+   const move=ev=>{
+    /* призрак: контур места, куда встанет модуль (живой перерендер не делаем) */
+    const r=svg.getBoundingClientRect();
+    if(!ghost){
+     ghost=document.createElementNS('http://www.w3.org/2000/svg','rect');
+     ghost.setAttribute('fill','none');
+     ghost.setAttribute('stroke','#2f6fed');
+     ghost.setAttribute('stroke-dasharray','5 4');
+     ghost.setAttribute('pointer-events','none');
+     svg.appendChild(ghost);
+    }
+    const sw=src?devW(src):1;
+    const col=Math.max(0,Math.min(P.rowW-sw,Math.floor((ev.clientX-r.left-PAD)/MW)));
+    const row=Math.max(0,Math.min(P.rows-1,Math.floor((ev.clientY-r.top-34)/RAILH)));
+    const rowTop=PAD+row*RAILH+34;
+    ghost.setAttribute('x',String(PAD+col*MW+1.5));
+    ghost.setAttribute('y',String(rowTop));
+    ghost.setAttribute('width',String(sw*MW-3));
+    ghost.setAttribute('height',String(MH));
+    const el=document.elementFromPoint?document.elementFromPoint(ev.clientX,ev.clientY):null;
+    const gm=el&&el.closest?el.closest('.mod'):null;
+    if(hover&&hover!==gm) hover.style.outline='';
+    hover=gm;
+    if(gm&&gm.dataset.id!==dragId) gm.style.outline='2px dashed #2f6fed';
+   };
+   const up=()=>{
+    document.removeEventListener('pointermove',move);
+    document.removeEventListener('pointerup',up);
+    if(ghost){ ghost.remove(); ghost=null; }
+    if(hover) hover.style.outline='';
+    if(hover&&hover.dataset.id!==dragId){
+     const arr=P.built.devices;
+     const from=arr.findIndex(d=>d.id===dragId), to=arr.findIndex(d=>d.id===hover.dataset.id);
+     if(from>=0&&to>=0&&from!==to){ arr.splice(to,0,arr.splice(from,1)[0]); renderShield(); save(); }
+    }
+    hover=null;
+   };
+   document.addEventListener('pointermove',move);
+   document.addEventListener('pointerup',up);
+  });
+  g.addEventListener('click',()=>{ selDev=g.dataset.id; selTerm=null; renderShield(); renderProps(); });
+ });
+}
+
+/* ===== UI: параметры, помещения, линии, канва ===== */
+function el(id){return document.getElementById(id);}
+function setActive(t){
+ document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));
+ document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.dataset.p===t));
+ document.querySelectorAll('#navi-panel .side-menu a[data-tab]').forEach(a=>a.classList.toggle('active',a.dataset.tab===t));
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+function toast(msg){const t=el('toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600);}
+
+function initUI(){
+ el('tabs').addEventListener('click',e=>{
+  const b=e.target.closest('button[data-t]'); if(!b)return;
+  setActive(b.dataset.t);
+ });
+ document.querySelectorAll('#navi-panel .side-menu a[data-tab]').forEach(a=>a.addEventListener('click',()=>setActive(a.dataset.tab)));
+ const bind=['phases','kW','rowW','rows','inPoles','kmSize','rn','spd','pp'];
+ bind.forEach(id=>el(id).addEventListener('change',()=>{readSettings();save();refreshAll();}));
+ el('pName').addEventListener('input',e=>{P.name=e.target.value;save();});
+ el('btnAddRoom').onclick=()=>{P.rooms.push({id:nid(),name:'Помещение '+(P.rooms.length+1),wet:false});save();renderRooms();};
+ el('btnAddLine').onclick=()=>{if(!P.rooms.length){toast('Сначала добавьте помещение');return;}addLine(P.rooms[0].id,'sock');};
+ el('btnBuild').onclick=buildAll;
+ el('btnRebuild').onclick=buildAll;
+ el('btnAddDev').onclick=()=>{addDevice(el('addDevSel').value);};
+ el('btnAddSource').onclick=()=>{(P.sources=P.sources||[]).push({id:nid(),name:'Резерв '+(P.sources.length+1),kind:'gen',sw:'manual',scope:'all',kW:5});save();renderSources();autoRebuildParams();};
+ el('btnDemo').onclick=()=>{if(!confirm('Заменить текущий проект демо-примером?'))return;P=demoProject();refreshAll();save();toast('Загружен демо-проект');};
+ el('btnExport').onclick=exportJson;
+ el('btnImport').onclick=()=>el('fileImport').click();
+ el('fileImport').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(o&&o.lines){P=o;uid=P.lines.length+P.rooms.length+100;refreshAll();toast('Проект загружен');}}catch(err){toast('Ошибка чтения файла');}};r.readAsText(f);};
+ el('btnPrint').onclick=()=>window.print();
+ el('modalBg').addEventListener('click',e=>{if(e.target===el('modalBg'))el('modalBg').classList.remove('on');});
+}
+function autoRebuildParams(){ if(P.autoBuilt&&P.lines.length) buildAll(true); }
+function renderSources(){
+ const tb=document.querySelector('#sourcesTbl tbody');
+ if(!tb) return;
+ tb.innerHTML=(P.sources||[]).map(s=>`
+  <tr data-s="${s.id}">
+   <td><input value="${esc(s.name)}" onchange="updSource('${s.id}','name',this.value)"></td>
+   <td><select onchange="updSource('${s.id}','kind',this.value)"><option value="gen" ${s.kind==='gen'?'selected':''}>Генератор</option><option value="inv" ${s.kind==='inv'?'selected':''}>Инвертор на батареях</option></select></td>
+   <td><select onchange="updSource('${s.id}','sw',this.value)"><option value="manual" ${s.sw==='manual'?'selected':''}>Вручную (РП)</option><option value="avr" ${s.sw==='avr'?'selected':''}>АВР — контактор</option></select></td>
+   <td><select onchange="updSource('${s.id}','scope',this.value)"><option value="all" ${s.scope==='all'?'selected':''}>Все фазы</option><option value="0" ${s.scope===0?'selected':''}>Только L1</option><option value="1" ${s.scope===1?'selected':''}>Только L2</option><option value="2" ${s.scope===2?'selected':''}>Только L3</option></select></td>
+   <td><input type="number" value="${s.kW}" min="0.5" max="50" step="0.5" onchange="updSource('${s.id}','kW',+this.value)"></td>
+   <td><button class="ibtn" onclick="delSource('${s.id}')">✕</button></td>
+  </tr>`).join('')||'<tr><td colspan="6"><div class="empty">Резервных источников нет — питание только от сети</div></td></tr>';
+}
+window.updSource=(id,k,v)=>{const s=(P.sources=P.sources||[]).find(x=>x.id===id);if(!s)return;
+ if(k==='scope') v=v==='all'?v:+v;
+ s[k]=v;save();renderSources();autoRebuildParams();};
+window.delSource=id=>{P.sources=(P.sources||[]).filter(x=>x.id!==id);save();renderSources();autoRebuildParams();};
+
+function readSettings(){
+ P.phases=parseInt(el('phases').value);
+ P.kW=parseFloat(el('kW').value)||15;
+ P.rowW=parseInt(el('rowW').value);
+ P.rows=parseInt(el('rows').value)||1;
+ P.inPoles=el('inPoles').value;
+ P.kmSize=parseInt(el('kmSize').value);
+ P.rn=parseInt(el('rn').value);
+ P.spd=el('spd').value==='1';
+ P.pp=el('pp').value==='1';
+}
+function fillSettings(){
+ el('phases').value=P.phases;el('kW').value=P.kW;el('rowW').value=P.rowW;el('rows').value=P.rows;
+ el('inPoles').value=P.inPoles;el('kmSize').value=P.kmSize;el('rn').value=P.rn;
+ el('spd').value=P.spd?'1':'0';el('pp').value=P.pp?'1':'0';
+ el('pName').value=P.name;el('thPhase').style.display=P.phases==3?'':'none';
+}
+
+/* --- помещения --- */
+function renderRooms(){
+ el('roomsBox').innerHTML=P.rooms.map(r=>`
+  <div class="fld" data-r="${r.id}"><div class="row" style="align-items:center;justify-content:space-between">
+   <input value="${esc(r.name)}" onchange="updRoom('${r.id}','name',this.value)" style="flex:1">
+   <button class="ibtn" onclick="delRoom('${r.id}')" title="Удалить">✕</button></div>
+   <label><input type="checkbox" ${r.wet?'checked':''} onchange="updRoom('${r.id}','wet',this.checked)"> Повышенная влажность</label>
+   <span class="chip ${r.wet?'wet':'dry'}">${r.wet?'влажное':'сухое'}</span>
+  </div>`).join('')||'<div class="empty" style="grid-column:1/-1">Добавьте первое помещение</div>';
+}
+window.updRoom=(id,k,v)=>{const r=roomById(id);if(!r)return;r[k]=v;save();renderRooms();};
+window.delRoom=id=>{if(!confirm('Удалить помещение и его линии?'))return;P.rooms=P.rooms.filter(r=>r.id!==id);P.lines=P.lines.filter(l=>l.room!==id);save();refreshAll();};
+
+/* --- линии --- */
+function addLine(roomId,cat){
+ const c=CATALOG.find(x=>x.id===cat)||CATALOG[0];
+ P.lines.push({id:nid(),room:roomId,cat:c.id,name:c.name,c:c.c,w:c.w,len:10,rcd:c.rcd,phase:'auto'});
+ save();renderLines();
+}
+function renderLines(){
+ el('linesTbl').querySelector('tbody').innerHTML=P.lines.map(l=>`
+  <tr data-l="${l.id}">
+   <td><select onchange="updLine('${l.id}','room',this.value)">${P.rooms.map(r=>`<option value="${r.id}" ${r.id===l.room?'selected':''}>${esc(r.name)}</option>`).join('')}</select></td>
+   <td><input value="${esc(l.name)}" onchange="updLine('${l.id}','name',this.value)"></td>
+   <td><select onchange="applyCat('${l.id}',this.value)">${CATALOG.map(c=>`<option value="${c.id}" ${c.id===l.cat?'selected':''}>${c.name}</option>`).join('')}</select></td>
+   <td><input type="number" value="${l.w}" min="100" step="50" onchange="updLine('${l.id}','w',+this.value)"></td>
+   <td><select onchange="updLine('${l.id}','c',this.value)">${Object.keys(CABLE_AMP).map(k=>`<option ${k===l.c?'selected':''}>${k}</option>`).join('')}</select></td>
+   <td><input type="number" value="${l.len}" min="1" onchange="updLine('${l.id}','len',+this.value)"></td>
+   <td><select onchange="updLine('${l.id}','rcd',+this.value)"><option value="10" ${l.rcd===10?'selected':''}>10 мА</option><option value="30" ${l.rcd===30?'selected':''}>30 мА</option></select></td>
+   ${P.phases==3?`<td><select onchange="updLine('${l.id}','phase',this.value)"><option value="auto" ${l.phase==='auto'?'selected':''}>Авто</option><option value="0" ${l.phase===0?'selected':''}>L1</option><option value="1" ${l.phase===1?'selected':''}>L2</option><option value="2" ${l.phase===2?'selected':''}>L3</option></select></td>`:''}
+   <td><button class="ibtn" onclick="delLine('${l.id}')">✕</button></td>
+  </tr>`).join('')||'<tr><td colspan="9"><div class="empty">Линий пока нет</div></td></tr>';
+}
+window.updLine=(id,k,v)=>{const l=lineById(id);if(!l)return;l[k]=v;save();if(P.autoBuilt)buildAll(true);else refreshReports();};
+window.applyCat=(id,cat)=>{const l=lineById(id),c=CATALOG.find(x=>x.id===cat);if(!c)return;
+ const nameWas=CATALOG.find(x=>x.id===l.cat)?.name;
+ l.cat=cat; if(!l.name||l.name===nameWas) l.name=c.name;
+ l.w=c.w;l.c=c.c;l.rcd=c.rcd;save();renderLines();if(P.autoBuilt)buildAll(true);else refreshReports();};
+window.delLine=id=>{P.lines=P.lines.filter(l=>l.id!==id);save();refreshAll();};
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}
+
+/* ===== Сборка, схема: ручной режим, панели ===== */
+function buildAll(silent){
+ if(!P.lines.length){ if(!silent) toast('Добавьте хотя бы одну линию'); return; }
+ assemble(); P.autoBuilt=true; renderShield(); renderProps(); refreshReports(); save();
+ if(!silent) switchTab('scheme');
+}
+function refreshAll(){ fillSettings(); renderSources(); renderRooms(); renderLines(); renderShield(); renderProps(); refreshReports(); save(); }
+function refreshReports(){ renderPhases(); renderBom(); renderCheck(); el('modCount').textContent=P.built?`— занято ${P.built.used} из ${P.built.cap} модулей`:''; }
+function switchTab(t){ const b=document.querySelector(`#tabs button[data-t="${t}"]`); if(b) b.click(); }
+
+/* --- ручное добавление аппарата --- */
+function addDevice(type){
+ if(!P.built) P.built={devices:[],used:0,cap:P.rowW*P.rows};
+ const pole=P.phases==1?2:4;
+ const d={id:nid(),kind:type==='mcb1'?'mcb':type==='mcb2'?'mcb':type==='rcd2'?'rcd':type==='rcd4'?'rcd':type==='rcbo2'?'rcbo':'rcbo'};
+ if(type==='mcb1'||type==='mcb2') Object.assign(d,{inA:16,pole:type==='mcb2'?2:1});
+ if(type==='rcd2'||type==='rcd4') Object.assign(d,{inA:40,ma:30,pole:type==='rcd4'?4:2});
+ if(type==='rcbo2'||type==='rcbo4') Object.assign(d,{inA:16,ma:30,pole:type==='rcbo4'?4:2});
+ P.built.devices.push(d);
+ renderShield();renderProps();refreshReports();save();
+}
+/* --- панель свойств выбранного модуля --- */
+function renderProps(){
+ const box=el('props');
+ if(!selDev){ box.innerHTML='<h4>Модуль не выбран</h4><p class="hint">Кликните по аппарату на схеме, чтобы изменить его параметры или привязать автомат к УЗО.</p>'; return; }
+ const d=P.built.devices.find(x=>x.id===selDev);
+ if(!d){selDev=null;box.innerHTML='';return;}
+ const isMc=d.kind==='mcb', isRcd=d.kind==='rcd', isRcbo=d.kind==='rcbo';
+ const rcds=P.built.devices.filter(x=>x.kind==='rcd');
+ let html=`<h4>${KND[d.kind]||'Аппарат'}</h4>`;
+ if(isMc||isRcbo){
+  html+=`<div class="fld"><label>Номинал, А</label><select onchange="setProp('inA',+this.value)">${BREAKERS.map(b=>`<option ${b===d.inA?'selected':''}>${b}</option>`).join('')}</select></div>`;
+  if(P.lines.length) html+=`<div class="fld"><label>Подключённая линия</label><select onchange="setProp('lineId',this.value)"><option value="">— нет —</option>${P.lines.map(l=>`<option value="${l.id}" ${l.id===d.lineId?'selected':''}>${esc(l.name)}</option>`).join('')}</select></div>`;
+  if(isMc) html+=`<div class="fld"><label>Родительское УЗО</label><select onchange="setProp('parent',this.value)"><option value="">Напрямую (без УЗО)</option>${rcds.map(r=>`<option value="${r.id}" ${r.id===d.parent?'selected':''}>УЗО ${r.inA} А / ${r.ma} мА</option>`).join('')}</select></div>`;
+ }
+ if(isRcd){
+  html+=`<div class="fld"><label>Номинал, А</label><select onchange="setProp('inA',+this.value)">${RCD_ROW.map(b=>`<option ${b===d.inA?'selected':''}>${b}</option>`).join('')}</select></div>
+  <div class="fld"><label>Уставка утечки</label><select onchange="setProp('ma',+this.value)"><option value="10" ${d.ma===10?'selected':''}>10 мА</option><option value="30" ${d.ma===30?'selected':''}>30 мА</option><option value="300" ${d.ma===300?'selected':''}>300 мА</option></select></div>`;
+ }
+ if(isRcbo){ html+=`<div class="fld"><label>Уставка утечки</label><select onchange="setProp('ma',+this.value)"><option value="10" ${d.ma===10?'selected':''}>10 мА</option><option value="30" ${d.ma===30?'selected':''}>30 мА</option></select></div>`; }
+ if(P.phases==3&&(isMc||isRcbo)) html+=`<div class="fld"><label>Фаза</label><select onchange="setProp('ph',this.value===''?'':+this.value)"><option value="">нет</option><option value="0" ${d.ph===0?'selected':''}>L1</option><option value="1" ${d.ph===1?'selected':''}>L2</option><option value="2" ${d.ph===2?'selected':''}>L3</option></select></div>`;
+ html+=`<div class="fld"><label>Перемещение</label><div class="row"><button class="btn" style="padding:4px 12px" onclick="moveDev('${d.id}',-1)">← раньше</button><button class="btn" style="padding:4px 12px" onclick="moveDev('${d.id}',1)">позже →</button></div><span class="hint">Или перетащите модуль мышью прямо на схеме.</span></div>`;
+ html+=`<button class="del" onclick="delDevice('${d.id}')">Удалить аппарат</button>`;
+ box.innerHTML=html;
+}
+window.setProp=(k,v)=>{const d=P.built.devices.find(x=>x.id===selDev);if(!d)return;d[k]=v===''?null:v;renderShield();renderProps();refreshReports();save();};
+window.delDevice=id=>{P.built.devices=P.built.devices.filter(x=>x.id!==id&&x.parent!==id);P.autoBuilt=false;selDev=null;renderShield();renderProps();refreshReports();save();};
+
+/* --- перемещение модулей --- */
+window.moveDev=(id,dir)=>{
+ const arr=P.built&&P.built.devices;
+ if(!arr) return;
+ const i=arr.findIndex(d=>d.id===id), j=i+dir;
+ if(i<0||j<0||j>=arr.length) return;
+ [arr[i],arr[j]]=[arr[j],arr[i]];
+ renderShield();renderProps();save();
+};
+
+/* --- баланс фаз --- */
+function renderPhases(){
+ const box=el('phasesBox');
+ if(!P.lines.length){box.innerHTML='<h2>Баланс фаз</h2><div class="empty">Нет линий для расчёта</div>';return;}
+ let html='<h2>Баланс фаз</h2>';
+ if(P.phases==1){
+  const tot=P.lines.reduce((s,l)=>s+l.w,0);
+  const I=tot/(230*COSF);
+  html+=`<p>Однофазная сеть: суммарная расчётная мощность <b>${(tot/1000).toFixed(2)} кВт</b>, ток <b>${I.toFixed(1)} А</b>. Вводной автомат: <b>${P.built?P.built.devices.find(d=>d.kind==='in')?.inA||'—':'—'} А</b>.</p>`;
+  html+=linesTable(null);
+ }else{
+  const ph=[[],[],[]];
+  const seen=new Set();
+  if(P.built) for(const d of P.built.devices){ if(d.kind==='mcb'&&d.lineId){ const l=lineById(d.lineId); if(l&&!seen.has(l.id)){seen.add(l.id);ph[clampPhase(d.ph??0)].push(l);} } }
+  for(const l of P.lines) if(!seen.has(l.id)) ph[clampPhase(l.phase==='auto'?0:l.phase)].push(l);
+  const capK=P.kW/3;
+  html+='<table><tr><th>Фаза</th><th>Мощность</th><th>Загрузка от 1/3 выделенной</th></tr>';
+  ph.forEach((arr,i)=>{
+   const w=arr.reduce((s,l)=>s+l.w,0);
+   const pct=Math.round(w/(capK*1000)*100);
+   html+=`<tr><td><span class="chip" style="background:${PH_COLORS[i]}22;color:${PH_COLORS[i]}">L${i+1}</span></td><td class="num">${(w/1000).toFixed(2)} кВт</td><td class="num">${pct}%</td></tr>`;
+  });
+  html+='</table><h3>Распределение линий</h3>';
+  ph.forEach((arr,i)=>{ html+=`<h3><span class="chip" style="background:${PH_COLORS[i]}22;color:${PH_COLORS[i]}">L${i+1}</span></h3>`+linesTable(i); });
+ }
+ box.innerHTML=html;
+}
+function linesTable(ph){
+ const rows=P.lines.filter(l=>ph==null||true).filter(l=>{
+  if(ph==null) return true;
+  if(P.built){ const d=P.built.devices.find(x=>x.lineId===l.id); if(d) return clampPhase(d.ph??0)===ph; }
+  return clampPhase(l.phase==='auto'?0:l.phase)===ph;
+ });
+ if(!rows.length) return '<p class="hint">Нет линий на этой фазе</p>';
+ return '<table><tr><th>Линия</th><th>Помещение</th><th>Мощн., Вт</th><th>Автомат</th></tr>'+rows.map(l=>{
+  const I=lineCurrent(l),b=pickBreaker(I)||63;
+  const d=P.built?.devices.find(x=>x.lineId===l.id);
+  return `<tr><td>${esc(l.name)}</td><td>${esc(roomById(l.room)?.name||'')}</td><td class="num">${l.w}</td><td class="num">C${d?d.inA:b}</td></tr>`;
+ }).join('')+'</table>';
+}
+
+/* --- смета --- */
+const PRICE={mcb:[250,700],rcd:[1500,4500],rcbo:[3000,8000],in:[700,2500],rin:[800,2500],pp:[2500,7000],rn:[2000,6000],km:[2500,7000],rp:[3000,9000],spd:[1500,5000],cross:[300,1200]};
+function renderBom(){
+ const box=el('bomBox');
+ if(!P.built){box.innerHTML='<h2>Смета</h2><div class="empty">Соберите щит, чтобы увидеть смету</div>';return;}
+ const cat={};
+ for(const d of P.built.devices){ const k=d.kind==='mcb'?'mcb':d.kind==='rcbo'?'rcbo':d.kind==='rcd'?'rcd':d.kind==='pp'?'pp':d.kind==='in'?'in':d.kind; (cat[k]=cat[k]||{n:0,kind:d.kind}); cat[k].n++; }
+ const names={mcb:'Автоматические выключатели',rcd:'УЗО',rcbo:'Дифавтоматы (АВДТ)',in:'Вводные автоматы',rin:'Автоматы резерва',pp:'Противопожарные УЗО 300 мА',rn:'Реле напряжения',km:'Контакторы (АВР)',rp:'Реверсивные переключатели',spd:'УЗИП',cross:'Кросс-модули'};
+ const items=Object.entries(cat).filter(([k])=>k!=='cross'||P.kmSize>0);
+ let sum0=0,sum1=0;
+ let html='<h2>Смета аппаратуры</h2><table><tr><th>Категория</th><th>Кол-во</th><th>Цена от, ₽</th><th>Цена до, ₽</th></tr>';
+ for(const [k,v] of items){ const pr=PRICE[k]||[0,0]; sum0+=pr[0]*v.n; sum1+=pr[1]*v.n;
+  html+=`<tr><td>${names[k]||k}</td><td class="num">${v.n}</td><td class="num">${pr[0]*v.n}</td><td class="num">${pr[1]*v.n}</td></tr>`; }
+ html+=`<tr><th>Итого (ориентировочно)</th><th></th><th class="num">${sum0}</th><th class="num">${sum1}</th></tr></table>
+ <p class="hint" style="margin-top:8px">Цены ориентировочные, для ориентира по бюджету. Кабель, щит, крепёж и монтажные работы не учтены.</p>`;
+ box.innerHTML=html;
+}
+
+/* --- проверка --- */
+function renderCheck(){
+ const box=el('checkBox');
+ const ck=crosscheck();
+ if(!ck.length){box.innerHTML='<h2>Проверка проекта</h2><div class="ck i"><b>✔</b>Замечаний нет — конфигурация согласована.</div>';return;}
+ box.innerHTML='<h2>Проверка проекта (Crosscheck)</h2>'+ck.map(([lv,t])=>`<div class="ck ${lv}"><b>${lv==='e'?'✕ ошибка':lv==='w'?'⚠ внимание':'i инфо'}</b><span>${t}</span></div>`).join('');
+}
+
+/* ===== Сохранение, инициализация ===== */
+const LS_KEY='shieldbuilder.project.v1';
+let saveT=null;
+function save(){
+ clearTimeout(saveT);
+ saveT=setTimeout(()=>{try{localStorage.setItem(LS_KEY,JSON.stringify(P));}catch(e){}},300);
+}
+function load(){
+ try{const s=localStorage.getItem(LS_KEY);if(s){const o=JSON.parse(s);if(o&&o.lines!==undefined)return o;}}catch(e){}
+ return null;
+}
+/* миграция проектов из старых версий */
+function migrate(p){
+ if(!Array.isArray(p.sources)) p.sources=[];
+ if(!Array.isArray(p.rooms)) p.rooms=[];
+ if(!Array.isArray(p.lines)) p.lines=[];
+ if(!p.kmSize) p.kmSize=3;
+ if(p.rn==null) p.rn=0;
+ if(p.pp==null) p.pp=1;
+}
+function fixUid(p){
+ let mx=1; for(const l of p.lines.concat(p.rooms)) { const n=parseInt((l.id||'x1').slice(1)); if(n>mx)mx=n; }
+ return mx+1;
+}
+/* --- библиотека сохранённых проектов --- */
+const LIB_KEY='shieldbuilder.library.v1';
+function libGet(){try{return JSON.parse(localStorage.getItem(LIB_KEY))||[];}catch(e){return[];}}
+function libSet(a){try{localStorage.setItem(LIB_KEY,JSON.stringify(a));}catch(e){toast('Не удалось сохранить: переполнено хранилище');}}
+window.saveToLib=()=>{
+ const name=(P.name||'').trim()||'Без названия';
+ const lib=libGet();
+ const ex=lib.find(p=>p.name===name);
+ if(ex&&!confirm('Проект «'+name+'» уже сохранён. Перезаписать?'))return;
+ const entry={id:ex?ex.id:'p'+Date.now(),name,date:new Date().toLocaleString('ru-RU',{day:'2-digit',month:'2-digit',year:'2-digit',hour:'2-digit',minute:'2-digit'}),data:JSON.stringify(P)};
+ const idx=lib.findIndex(p=>p.id===entry.id);
+ if(idx>=0)lib[idx]=entry; else lib.push(entry);
+ libSet(lib);renderLib();toast('Проект сохранён: '+name);
+};
+window.loadFromLib=id=>{
+ const e=libGet().find(p=>p.id===id);if(!e)return;
+ try{
+  P=JSON.parse(e.data);migrate(P);uid=fixUid(P);refreshAll();renderLib();
+  toast('Проект загружен: '+e.name);
+ }catch(err){toast('Ошибка чтения сохранённого проекта');}
+};
+window.delLib=id=>{
+ if(!confirm('Удалить сохранённый проект?'))return;
+ libSet(libGet().filter(p=>p.id!==id));renderLib();toast('Проект удалён из библиотеки');
+};
+function renderLib(){
+ const box=el('libBox');if(!box)return;
+ const lib=libGet();
+ box.innerHTML=lib.map(p=>`<li class="lib-item"><a onclick="loadFromLib('${p.id}')" title="${esc(p.name)} · сохранён ${esc(p.date)}"><span class="t">${esc(p.name)}</span><span class="d">${esc(p.date)}</span></a><button class="ibtn" onclick="delLib('${p.id}')" title="Удалить">✕</button></li>`).join('')
+  ||'<li class="lib-empty">Пока нет сохранённых проектов</li>';
+}
+function exportJson(){
+ const blob=new Blob([JSON.stringify(P,null,2)],{type:'application/json'});
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+ a.download=(P.name||'проект').replace(/[^\wа-яё\- ]/gi,'')+'.json';a.click();
+ setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+}
+function init(){
+ P=load()||demoProject();
+ migrate(P);
+ uid=fixUid(P);
+ initUI(); refreshAll(); renderLib();
+}
+
+/* ===== Старт ===== */
+document.addEventListener('DOMContentLoaded',init);
+
+</script>
+</body>
+</html>
