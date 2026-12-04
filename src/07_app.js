@@ -1,0 +1,124 @@
+/* ===== Сборка, схема: ручной режим, панели ===== */
+function buildAll(silent){
+ if(!P.lines.length){ if(!silent) toast('Добавьте хотя бы одну линию'); return; }
+ assemble(); P.autoBuilt=true; renderShield(); renderProps(); refreshReports(); save();
+ if(!silent) switchTab('scheme');
+}
+function refreshAll(){ fillSettings(); renderSources(); renderRooms(); renderLines(); renderShield(); renderProps(); refreshReports(); save(); }
+function refreshReports(){ renderPhases(); renderBom(); renderCheck(); el('modCount').textContent=P.built?`— занято ${P.built.used} из ${P.built.cap} модулей`:''; }
+function switchTab(t){ const b=document.querySelector(`#tabs button[data-t="${t}"]`); if(b) b.click(); }
+
+/* --- ручное добавление аппарата --- */
+function addDevice(type){
+ if(!P.built) P.built={devices:[],used:0,cap:P.rowW*P.rows};
+ const pole=P.phases==1?2:4;
+ const d={id:nid(),kind:type==='mcb1'?'mcb':type==='mcb2'?'mcb':type==='rcd2'?'rcd':type==='rcd4'?'rcd':type==='rcbo2'?'rcbo':'rcbo'};
+ if(type==='mcb1'||type==='mcb2') Object.assign(d,{inA:16,pole:type==='mcb2'?2:1});
+ if(type==='rcd2'||type==='rcd4') Object.assign(d,{inA:40,ma:30,pole:type==='rcd4'?4:2});
+ if(type==='rcbo2'||type==='rcbo4') Object.assign(d,{inA:16,ma:30,pole:type==='rcbo4'?4:2});
+ P.built.devices.push(d);
+ renderShield();renderProps();refreshReports();save();
+}
+/* --- панель свойств выбранного модуля --- */
+function renderProps(){
+ const box=el('props');
+ if(!selDev){ box.innerHTML='<h4>Модуль не выбран</h4><p class="hint">Кликните по аппарату на схеме, чтобы изменить его параметры или привязать автомат к УЗО.</p>'; return; }
+ const d=P.built.devices.find(x=>x.id===selDev);
+ if(!d){selDev=null;box.innerHTML='';return;}
+ const isMc=d.kind==='mcb', isRcd=d.kind==='rcd', isRcbo=d.kind==='rcbo';
+ const rcds=P.built.devices.filter(x=>x.kind==='rcd');
+ let html=`<h4>${KND[d.kind]||'Аппарат'}</h4>`;
+ if(isMc||isRcbo){
+  html+=`<div class="fld"><label>Номинал, А</label><select onchange="setProp('inA',+this.value)">${BREAKERS.map(b=>`<option ${b===d.inA?'selected':''}>${b}</option>`).join('')}</select></div>`;
+  if(P.lines.length) html+=`<div class="fld"><label>Подключённая линия</label><select onchange="setProp('lineId',this.value)"><option value="">— нет —</option>${P.lines.map(l=>`<option value="${l.id}" ${l.id===d.lineId?'selected':''}>${esc(l.name)}</option>`).join('')}</select></div>`;
+  if(isMc) html+=`<div class="fld"><label>Родительское УЗО</label><select onchange="setProp('parent',this.value)"><option value="">Напрямую (без УЗО)</option>${rcds.map(r=>`<option value="${r.id}" ${r.id===d.parent?'selected':''}>УЗО ${r.inA} А / ${r.ma} мА</option>`).join('')}</select></div>`;
+ }
+ if(isRcd){
+  html+=`<div class="fld"><label>Номинал, А</label><select onchange="setProp('inA',+this.value)">${RCD_ROW.map(b=>`<option ${b===d.inA?'selected':''}>${b}</option>`).join('')}</select></div>
+  <div class="fld"><label>Уставка утечки</label><select onchange="setProp('ma',+this.value)"><option value="10" ${d.ma===10?'selected':''}>10 мА</option><option value="30" ${d.ma===30?'selected':''}>30 мА</option><option value="300" ${d.ma===300?'selected':''}>300 мА</option></select></div>`;
+ }
+ if(isRcbo){ html+=`<div class="fld"><label>Уставка утечки</label><select onchange="setProp('ma',+this.value)"><option value="10" ${d.ma===10?'selected':''}>10 мА</option><option value="30" ${d.ma===30?'selected':''}>30 мА</option></select></div>`; }
+ if(P.phases==3&&(isMc||isRcbo)) html+=`<div class="fld"><label>Фаза</label><select onchange="setProp('ph',this.value===''?'':+this.value)"><option value="">нет</option><option value="0" ${d.ph===0?'selected':''}>L1</option><option value="1" ${d.ph===1?'selected':''}>L2</option><option value="2" ${d.ph===2?'selected':''}>L3</option></select></div>`;
+ html+=`<div class="fld"><label>Перемещение</label><div class="row"><button class="btn" style="padding:4px 12px" onclick="moveDev('${d.id}',-1)">← раньше</button><button class="btn" style="padding:4px 12px" onclick="moveDev('${d.id}',1)">позже →</button></div><span class="hint">Или перетащите модуль мышью прямо на схеме.</span></div>`;
+ html+=`<button class="del" onclick="delDevice('${d.id}')">Удалить аппарат</button>`;
+ box.innerHTML=html;
+}
+window.setProp=(k,v)=>{const d=P.built.devices.find(x=>x.id===selDev);if(!d)return;d[k]=v===''?null:v;renderShield();renderProps();refreshReports();save();};
+window.delDevice=id=>{P.built.devices=P.built.devices.filter(x=>x.id!==id&&x.parent!==id);P.autoBuilt=false;selDev=null;renderShield();renderProps();refreshReports();save();};
+
+/* --- перемещение модулей --- */
+window.moveDev=(id,dir)=>{
+ const arr=P.built&&P.built.devices;
+ if(!arr) return;
+ const i=arr.findIndex(d=>d.id===id), j=i+dir;
+ if(i<0||j<0||j>=arr.length) return;
+ [arr[i],arr[j]]=[arr[j],arr[i]];
+ renderShield();renderProps();save();
+};
+
+/* --- баланс фаз --- */
+function renderPhases(){
+ const box=el('phasesBox');
+ if(!P.lines.length){box.innerHTML='<h2>Баланс фаз</h2><div class="empty">Нет линий для расчёта</div>';return;}
+ let html='<h2>Баланс фаз</h2>';
+ if(P.phases==1){
+  const tot=P.lines.reduce((s,l)=>s+l.w,0);
+  const I=tot/(230*COSF);
+  html+=`<p>Однофазная сеть: суммарная расчётная мощность <b>${(tot/1000).toFixed(2)} кВт</b>, ток <b>${I.toFixed(1)} А</b>. Вводной автомат: <b>${P.built?P.built.devices.find(d=>d.kind==='in')?.inA||'—':'—'} А</b>.</p>`;
+  html+=linesTable(null);
+ }else{
+  const ph=[[],[],[]];
+  const seen=new Set();
+  if(P.built) for(const d of P.built.devices){ if(d.kind==='mcb'&&d.lineId){ const l=lineById(d.lineId); if(l&&!seen.has(l.id)){seen.add(l.id);ph[clampPhase(d.ph??0)].push(l);} } }
+  for(const l of P.lines) if(!seen.has(l.id)) ph[clampPhase(l.phase==='auto'?0:l.phase)].push(l);
+  const capK=P.kW/3;
+  html+='<table><tr><th>Фаза</th><th>Мощность</th><th>Загрузка от 1/3 выделенной</th></tr>';
+  ph.forEach((arr,i)=>{
+   const w=arr.reduce((s,l)=>s+l.w,0);
+   const pct=Math.round(w/(capK*1000)*100);
+   html+=`<tr><td><span class="chip" style="background:${PH_COLORS[i]}22;color:${PH_COLORS[i]}">L${i+1}</span></td><td class="num">${(w/1000).toFixed(2)} кВт</td><td class="num">${pct}%</td></tr>`;
+  });
+  html+='</table><h3>Распределение линий</h3>';
+  ph.forEach((arr,i)=>{ html+=`<h3><span class="chip" style="background:${PH_COLORS[i]}22;color:${PH_COLORS[i]}">L${i+1}</span></h3>`+linesTable(i); });
+ }
+ box.innerHTML=html;
+}
+function linesTable(ph){
+ const rows=P.lines.filter(l=>ph==null||true).filter(l=>{
+  if(ph==null) return true;
+  if(P.built){ const d=P.built.devices.find(x=>x.lineId===l.id); if(d) return clampPhase(d.ph??0)===ph; }
+  return clampPhase(l.phase==='auto'?0:l.phase)===ph;
+ });
+ if(!rows.length) return '<p class="hint">Нет линий на этой фазе</p>';
+ return '<table><tr><th>Линия</th><th>Помещение</th><th>Мощн., Вт</th><th>Автомат</th></tr>'+rows.map(l=>{
+  const I=lineCurrent(l),b=pickBreaker(I)||63;
+  const d=P.built?.devices.find(x=>x.lineId===l.id);
+  return `<tr><td>${esc(l.name)}</td><td>${esc(roomById(l.room)?.name||'')}</td><td class="num">${l.w}</td><td class="num">C${d?d.inA:b}</td></tr>`;
+ }).join('')+'</table>';
+}
+
+/* --- смета --- */
+const PRICE={mcb:[250,700],rcd:[1500,4500],rcbo:[3000,8000],in:[700,2500],rin:[800,2500],pp:[2500,7000],rn:[2000,6000],km:[2500,7000],rp:[3000,9000],spd:[1500,5000],cross:[300,1200]};
+function renderBom(){
+ const box=el('bomBox');
+ if(!P.built){box.innerHTML='<h2>Смета</h2><div class="empty">Соберите щит, чтобы увидеть смету</div>';return;}
+ const cat={};
+ for(const d of P.built.devices){ const k=d.kind==='mcb'?'mcb':d.kind==='rcbo'?'rcbo':d.kind==='rcd'?'rcd':d.kind==='pp'?'pp':d.kind==='in'?'in':d.kind; (cat[k]=cat[k]||{n:0,kind:d.kind}); cat[k].n++; }
+ const names={mcb:'Автоматические выключатели',rcd:'УЗО',rcbo:'Дифавтоматы (АВДТ)',in:'Вводные автоматы',rin:'Автоматы резерва',pp:'Противопожарные УЗО 300 мА',rn:'Реле напряжения',km:'Контакторы (АВР)',rp:'Реверсивные переключатели',spd:'УЗИП',cross:'Кросс-модули'};
+ const items=Object.entries(cat).filter(([k])=>k!=='cross'||P.kmSize>0);
+ let sum0=0,sum1=0;
+ let html='<h2>Смета аппаратуры</h2><table><tr><th>Категория</th><th>Кол-во</th><th>Цена от, ₽</th><th>Цена до, ₽</th></tr>';
+ for(const [k,v] of items){ const pr=PRICE[k]||[0,0]; sum0+=pr[0]*v.n; sum1+=pr[1]*v.n;
+  html+=`<tr><td>${names[k]||k}</td><td class="num">${v.n}</td><td class="num">${pr[0]*v.n}</td><td class="num">${pr[1]*v.n}</td></tr>`; }
+ html+=`<tr><th>Итого (ориентировочно)</th><th></th><th class="num">${sum0}</th><th class="num">${sum1}</th></tr></table>
+ <p class="hint" style="margin-top:8px">Цены ориентировочные, для ориентира по бюджету. Кабель, щит, крепёж и монтажные работы не учтены.</p>`;
+ box.innerHTML=html;
+}
+
+/* --- проверка --- */
+function renderCheck(){
+ const box=el('checkBox');
+ const ck=crosscheck();
+ if(!ck.length){box.innerHTML='<h2>Проверка проекта</h2><div class="ck i"><b>✔</b>Замечаний нет — конфигурация согласована.</div>';return;}
+ box.innerHTML='<h2>Проверка проекта (Crosscheck)</h2>'+ck.map(([lv,t])=>`<div class="ck ${lv}"><b>${lv==='e'?'✕ ошибка':lv==='w'?'⚠ внимание':'i инфо'}</b><span>${t}</span></div>`).join('');
+}
