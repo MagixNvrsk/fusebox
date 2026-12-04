@@ -1,15 +1,20 @@
 /* ===== Отрисовка схемы щита: пропорции, клеммы, автопрокладка проводов, трассировка ===== */
-const MW=26, MH=124, CH=50, PAD=16;
+const MW=26, MH=124, CH=62, PAD=44;   /* PAD — левое поле: стояки шин и каналы */
+const RAILH=34+MH+CH;                  /* высота ряда: подпись + модуль + каналы */
+const BUSX={1:PAD-6,2:PAD-13,3:PAD-20}; /* стояки L1,L2,L3 — L1 ближе к модулям */
+const NRX=17, PEX=10, LEFTLANE=3;       /* N, PE и резервный жёлоб в левом поле */
 const PH_BADGE=['#e2543f','#f0b429','#2f8fd6'];
 const PH_COLORS=PH_BADGE; /* алиас для панелей */
 const WIREP=['#8b4a2b','#4a4a4a','#6b7b8c'];           /* L1 коричневый, L2 чёрный, L3 серый */
 const WIREN='#2e6da4';                                  /* N синий */
+const WIREE='#7aa428';                                  /* PE жёлто-зелёный */
 const KND={in:'Вводной автомат',rin:'Автомат резерва',rp:'Реверсивный переключатель',rn:'Реле напряжения',km:'Контактор',spd:'УЗИП',pp:'УЗО 300 мА',rcd:'УЗО',rcbo:'Дифавтомат',mcb:'Автомат',cross:'Кросс-модуль'};
 let selTerm=null; /* ключ подсвеченной клеммы: devId:side:idx */
 
 function termPoles(d){
  if(d.kind==='cross') return [];
- const map={1:['L'],2:['L','N'],3:['L1','L2','L3'],4:['L1','L2','L3','N']};
+ const ph=(d.ph!=null&&d.ph!=='')?('L'+(d.ph+1)):'L1';
+ const map={1:[ph],2:[ph,'N'],3:['L1','L2','L3'],4:['L1','L2','L3','N']};
  return map[Math.min(d.pole||2,4)]||['L','N'];
 }
 function wireColor(dev,pi){
@@ -82,7 +87,7 @@ function renderShield(){
  s+=BW.w;
  rows.forEach((row,ri)=>{
   const top=itemTop(ri);
-  s+=`<text x="${PAD}" y="${top-12}" font-size="11" fill="#66758a">Ряд ${ri+1} — занято ${row.used} из ${P.rowW} модулей (${Math.round(row.used*17.5)} мм)</text>`;
+  s+=`<text x="${PAD}" y="${top-48}" font-size="11" fill="#66758a">Ряд ${ri+1} — занято ${row.used} из ${P.rowW} модулей (${Math.round(row.used*17.5)} мм)</text>`;
   for(const it of row.items) s+=renderMod(it,top,BW.hotKeys);
  });
  s+='</svg>';
@@ -125,7 +130,8 @@ function renderMod(it,top,hotKeys){
  }
  const lbl=modLabel(d);
  if(lbl){
-  s+=`<text transform="translate(${x+w/2+4},${y+MH-16}) rotate(-90)" font-size="8" fill="#43506b">${escSvg(lbl).slice(0,22)}</text>`;
+  const t=lbl.length>22?lbl.slice(0,21)+'…':lbl;
+  s+=`<text transform="translate(${x+w/2+4},${y+MH-16}) rotate(-90)" font-size="8" fill="#43506b">${escSvg(t)}</text>`;
  }
  if(d.kind==='cross'){
   s+=`<text x="${x+w/2}" y="${y+MH/2-8}" font-size="7.5" text-anchor="middle" fill="#66758a">Кросс</text>`;
@@ -158,6 +164,23 @@ function twinKey(k){
  p[p.length-2]=side==='top'?'bot':'top';
  return p.join(':');
 }
+/*
+ Геометрия каналов (координаты в px):
+ - левое поле PAD=44: стояки шин справа налево — L1 (PAD-6), L2 (PAD-13),
+   L3 (PAD-20), N (NRX), PE (PEX); резервный жёлоб LEFTLANE=3 — в него уходят
+   вертикали к первой колонке, чтобы не проходить сквозь модули.
+ - над каждым рядом: фидерные линии фаз feedY(ri,pi)=top-24-8*pi (L1 выше всех).
+ - под каждым рядом: стволы гребёнок trunkY(ri,pi)=bottom+8+10*pi (ствол L1
+   самый верхний), N-шина chN0(ri)=bottom+36, PE-шина chPE(ri)=bottom+46.
+ - межмодульный жёлоб: gutterX(it)=PAD+it.x*MW-1.5 (для x=0 — LEFTLANE).
+ Порядок прокладки важен: сначала шлейф вводной части, затем питающие шины,
+ затем гребёнки, затем N и PE. X-пересечения рисуются дугой-«прыжком» у более
+ позднего сегмента (радиус HOPR=3.4); если вертикали негде прыгнуть (узкий
+ жёлоб — прыжок попал бы в модуль), прыгает горизонтальная линия от ближайшего
+ края модулей. Ключи: devId:top|bot:idx — реальная клемма; B:BUS:L1/L2/L3/N/PE
+ — псевдоключ всей шины (подсветка шины целиком). Отводов к PE нет: клеммы PE
+ в модели отсутствуют, шина рисуется справочно.
+*/
 function buildWires(rows,items,itemTop){
  const wires=[];
  const seg=(pts,color,keys,bus)=>wires.push({pts,color,keys:keys||[],bus:!!bus});
@@ -165,9 +188,13 @@ function buildWires(rows,items,itemTop){
  const intro=devs.filter(d=>d.intro);
  const feedIntro=intro.filter(d=>termPoles(d).length);
  const lastIntro=feedIntro.length?items[feedIntro[feedIntro.length-1].id]:null;
- const busX=PAD-10;
- const chY=ri=>itemTop(ri)+MH+22;
- const chN=ri=>itemTop(ri)+MH+40;
+ const nPh=(P.phases===1)?1:3;
+ const feedY=(ri,pi)=>itemTop(ri)-24-8*pi;
+ const trunkY=(ri,pi)=>itemTop(ri)+MH+8+10*pi;
+ const chN0=ri=>itemTop(ri)+MH+36;
+ const chPE=ri=>itemTop(ri)+MH+46;
+ const gutterX=it=>it.x>0?PAD+it.x*MW-1.5:LEFTLANE;
+ const poleOf=pi=>'L'+(pi+1);
  /* 1) шлейф вводной части — цепочка по каждому полюсу */
  for(const pt of ['L1','L2','L3','N']){
   const chain=[];
@@ -181,33 +208,46 @@ function buildWires(rows,items,itemTop){
    const col=pt==='N'?WIREN:WIREP[POLE_COL[pt]];
    if(Math.abs(x1-x2)<6){ seg([[x1,y1],[x2,y2]],col,keys); }
    else{
-    const gapX=x2>x1?PAD+(B.x)*MW-2:PAD+(A.x)*MW-2;
+    const gapX=x2>x1?gutterX(B):gutterX(A);
     seg([[x1,y1],[x1,y1+7],[gapX,y1+7],[gapX,y2-9],[x2,y2-9],[x2,y2]],col,keys);
    }
   }
  }
- /* 2) питающая шина от последнего вводного прибора с фазными клеммами */
+ /* 2) питающие шины: стояк на каждую фазу от последнего intro с этим полюсом,
+       затем фидерные линии над рядами и отводы к головным приборам */
  if(lastIntro){
-  const li=lastIntro;
-  const startX=termX(li,0,termPoles(li.dev).length);
-  const yStart=itemTop(li.ri)+MH;
-  const busKeys=['B:BUS',li.dev.id+':bot:0'];
-  seg([[startX,yStart],[startX,yStart+8],[busX,yStart+8],[busX,chN(rows.length-1)]],WIREP[0],busKeys,true);
-  for(let ri=li.ri;ri<rows.length;ri++){
+  const deepRi=rows.length-1;
+  for(let pi=0;pi<nPh;pi++){
+   const pt=poleOf(pi);
+   let tap=null;
+   for(const d of feedIntro){ if(poleIdx(d,pt)>=0) tap=d; }
+   if(!tap) continue;
+   const it=items[tap.id]; if(!it) continue;
+   const tp=termPoles(tap);
+   const tx=termX(it,poleIdx(tap,pt),tp.length), ty=itemTop(it.ri)+MH;
+   const bx=BUSX[pi+1];
+   seg([[tx,ty],[tx,ty+8],[bx,ty+8],[bx,feedY(deepRi,pi)]],WIREP[pi],['B:BUS:'+pt,tap.id+':bot:'+poleIdx(tap,pt)],true);
+  }
+  for(let ri=0;ri<rows.length;ri++){
    const groupDevs=rows[ri].items.filter(it=>!it.dev.intro&&!it.dev.parent);
    if(!groupDevs.length) continue;
-   const y=chY(ri);
-   const maxX=Math.max(...groupDevs.map(it=>termX(it,0,termPoles(it.dev).length)));
-   const feedKeys=['B:BUS',...groupDevs.map(it=>it.dev.id+':top:0')];
-   seg([[busX,y],[maxX,y]],WIREP[0],feedKeys,true);
-   for(const it of groupDevs){
-    const cx=termX(it,0,termPoles(it.dev).length);
-    if(Math.abs(cx-maxX)<1) continue;
-    seg([[cx,y],[cx,itemTop(ri)]],wireColor(it.dev,0),[it.dev.id+':top:0','B:BUS'],true);
+   for(let pi=0;pi<nPh;pi++){
+    const pt=poleOf(pi);
+    const gi=groupDevs.filter(it=>poleIdx(it.dev,pt)>=0);
+    if(!gi.length) continue;
+    const y=feedY(ri,pi), bx=BUSX[pi+1];
+    const xs=gi.map(it=>{const tp=termPoles(it.dev); return termX(it,poleIdx(it.dev,pt),tp.length);});
+    const maxX=Math.max(...xs);
+    const keys=['B:BUS:'+pt,...gi.map(it=>it.dev.id+':top:'+poleIdx(it.dev,pt))];
+    seg([[bx,y],[maxX,y]],WIREP[pi],keys,true);
+    for(let q=0;q<gi.length;q++){
+     if(Math.abs(xs[q]-maxX)<1) continue;
+     seg([[xs[q],y],[xs[q],itemTop(ri)]],WIREP[pi],[gi[q].dev.id+':top:'+poleIdx(gi[q].dev,pt),'B:BUS:'+pt],true);
+    }
    }
   }
  }
- /* 3) гребёнки от УЗО к автоматам группы */
+ /* 3) гребёнки УЗО: ствол на каждую фазу группы, дети подключаются своей фазой */
  const byId={}; rows.forEach(row=>row.items.forEach(it=>byId[it.dev.id]=it));
  for(const d of devs){
   if(d.kind!=='rcd') continue;
@@ -215,41 +255,142 @@ function buildWires(rows,items,itemTop){
   if(!r) continue;
   const kids=devs.filter(x=>x.parent===d.id).map(x=>byId[x.id]).filter(Boolean);
   if(!kids.length) continue;
-  const x0=termX(r,0,termPoles(d).length);
-  const y0=itemTop(r.ri)+MH;
-  if(kids.every(k=>k.ri===r.ri)){
-   const y=chY(r.ri)-6;
-   const xs=kids.map(k=>termX(k,0,termPoles(k.dev).length));
-   const xMax=Math.max(...xs);
-   const trunkKeys=[d.id+':bot:0',...kids.map(k=>k.dev.id+':top:0')];
-   seg([[x0,y0],[x0,y],[xMax,y]],wireColor(kids[0].dev,0),trunkKeys,true);
-   for(let ki=0;ki<kids.length;ki++)
-    seg([[xs[ki],y],[xs[ki],itemTop(kids[ki].ri)]],wireColor(kids[ki].dev,0),[d.id+':bot:0',kids[ki].dev.id+':top:0'],true);
-  }else{
-   for(const k of kids){
-    const xk=termX(k,0,termPoles(k.dev).length), yTop=itemTop(k.ri);
-    const vx=k.x*MW+PAD-6;
-    const path=[[x0,y0],[x0,chY(r.ri)],[vx,chY(r.ri)]];
-    for(let rr=r.ri;rr<k.ri;rr++) path.push([vx,chN(rr)+2],[vx,chY(rr+1)]);
-    path.push([vx,yTop-8],[xk,yTop-8],[xk,yTop]);
-    seg(path,wireColor(k.dev,0),[d.id+':bot:0',k.dev.id+':top:0'],true);
+  for(let pi=0;pi<nPh;pi++){
+   const pt=poleOf(pi);
+   const pIdx=poleIdx(d,pt);
+   if(pIdx<0) continue;
+   const ki=kids.filter(k=>poleIdx(k.dev,pt)>=0);
+   if(!ki.length) continue;
+   const x0=termX(r,pIdx,termPoles(d).length);
+   const y0=itemTop(r.ri)+MH;
+   const ty=trunkY(r.ri,pi);
+   const col=WIREP[pi];
+   if(ki.every(k=>k.ri===r.ri)){
+    const xs=ki.map(k=>{const tp=termPoles(k.dev); return termX(k,poleIdx(k.dev,pt),tp.length);});
+    const gutters=ki.map(k=>gutterX(k));
+    const hL=Math.min(x0,...gutters), hR=Math.max(x0,...xs);
+    const keys=[d.id+':bot:'+pIdx,...ki.map(k=>k.dev.id+':top:'+poleIdx(k.dev,pt))];
+    seg([[x0,y0],[x0,ty]],col,keys,true);
+    seg([[hL,ty],[hR,ty]],col,keys,true);
+    for(let q=0;q<ki.length;q++){
+     const k=ki[q], vx=gutters[q], xk=xs[q], kTop=itemTop(k.ri), vIdx=poleIdx(k.dev,pt);
+     seg([[vx,ty],[vx,kTop-8],[xk,kTop-8],[xk,kTop]],col,[d.id+':bot:'+pIdx,k.dev.id+':top:'+vIdx],true);
+    }
+   }else{
+    for(const k of ki){
+     const tp=termPoles(k.dev), xk=termX(k,poleIdx(k.dev,pt),tp.length), yTop=itemTop(k.ri);
+     const vx=gutterX(k), vIdx=poleIdx(k.dev,pt);
+     const path=[[x0,y0],[x0,ty],[vx,ty]];
+     for(let rr=r.ri;rr<k.ri;rr++) path.push([vx,chN0(rr)+2],[vx,trunkY(rr+1,pi)]);
+     path.push([vx,yTop-8],[xk,yTop-8],[xk,yTop]);
+     seg(path,col,[d.id+':bot:'+pIdx,k.dev.id+':top:'+vIdx],true);
+    }
    }
   }
  }
- /* 4) N-шина */
+ /* 4) N-шина: рядовые линии от NRX до крайнего N-клеммы + общий стояк */
+ const rowsN=[];
  for(let ri=0;ri<rows.length;ri++){
   const nDevs=rows[ri].items.filter(it=>termPoles(it.dev).some(t=>t==='N'));
   if(!nDevs.length) continue;
-  const y=chN(ri);
+  const y=chN0(ri);
   const xs=nDevs.map(it=>{const tp=termPoles(it.dev); return termX(it,tp.indexOf('N'),tp.length);});
   const keys=nDevs.map(it=>it.dev.id+':bot:'+termPoles(it.dev).indexOf('N'));
-  seg([[Math.min(...xs),y],[Math.max(...xs),y]],WIREN,keys,true);
+  seg([[NRX,y],[Math.max(NRX,...xs),y]],WIREN,keys,true);
   for(const it of nDevs){
-   const tp=termPoles(it.dev), cx=termX(it,tp.indexOf('N'),tp.length), key=it.dev.id+':bot:'+tp.indexOf('N');
-   seg([[cx,itemTop(ri)+MH],[cx,y]],WIREN,[key],true);
+   const tp=termPoles(it.dev), cx=termX(it,tp.indexOf('N'),tp.length);
+   seg([[cx,itemTop(ri)+MH],[cx,y]],WIREN,[it.dev.id+':bot:'+tp.indexOf('N')],true);
   }
-  wires.push({pts:[[PAD-10,y+3]],color:WIREN,keys:[],label:'N',y:y+3});
+  rowsN.push(ri);
  }
+ if(rowsN.length){
+  if(rowsN.length>1){
+   let tap=null;
+   for(const d of intro){ if(poleIdx(d,'N')>=0) tap=d; }
+   if(tap&&items[tap.id]&&rowsN.includes(items[tap.id].ri)){
+    const it=items[tap.id], tp=termPoles(tap);
+    const cx=termX(it,tp.indexOf('N'),tp.length);
+    seg([[cx,itemTop(it.ri)+MH],[cx,itemTop(it.ri)+MH+8],[NRX,itemTop(it.ri)+MH+8],[NRX,chN0(rowsN[rowsN.length-1])]],WIREN,['B:BUS:N'],true);
+   }else{
+    seg([[NRX,chN0(rowsN[0])],[NRX,chN0(rowsN[rowsN.length-1])]],WIREN,['B:BUS:N'],true);
+   }
+  }
+  wires.push({pts:[],color:WIREN,keys:[],label:'N',x:P.rowW*MW+PAD*2-30,y:chN0(0)-6});
+ }
+ /* 5) PE-шина: линия в каждом ряду + общий стояк, без отводов к аппаратам */
+ const wEnd=Math.max(PEX+20,P.rowW*MW+PAD);
+ for(let ri=0;ri<rows.length;ri++) seg([[PEX,chPE(ri)],[wEnd,chPE(ri)]],WIREE,['B:BUS:PE'],true);
+ if(rows.length>1) seg([[PEX,chPE(0)],[PEX,chPE(rows.length-1)]],WIREE,['B:BUS:PE'],true);
+ wires.push({pts:[],color:WIREE,keys:[],label:'PE',x:P.rowW*MW+PAD*2-30,y:chPE(0)-6});
+ /* 6) дуги-прыжки на X-пересечениях: прыгает более поздний сегмент */
+ const HOPR=3.4, K=HOPR*4/3;
+ const pieces=[];
+ wires.forEach((x,wi)=>{
+  x._pieces=[];
+  for(let i=0;i<x.pts.length-1;i++){ const pc={pts:[x.pts[i],x.pts[i+1]],ord:pieces.length}; x._pieces.push(pc); pieces.push(pc); }
+ });
+ const modBands=rows.map((row,ri)=>({x0:PAD,x1:PAD+P.rowW*MW,y0:itemTop(ri),y1:itemTop(ri)+MH}));
+ const hPieces=pieces.filter(p=>Math.abs(p.pts[0][1]-p.pts[1][1])<0.01);
+ const vPieces=pieces.filter(p=>Math.abs(p.pts[0][0]-p.pts[1][0])<0.01);
+ const hopMap=new Map();
+ const addHop=(piece,c,sg)=>{ if(!hopMap.has(piece)) hopMap.set(piece,[]); hopMap.get(piece).push({c,sg}); };
+ for(const v of vPieces){
+  const vx=v.pts[0][0];
+  for(const h of hPieces){
+   const hy=h.pts[0][1];
+   const loX=Math.min(h.pts[0][0],h.pts[1][0]), hiX=Math.max(h.pts[0][0],h.pts[1][0]);
+   if(!(vx>loX+1&&vx<hiX-1)) continue;
+   const loY=Math.min(v.pts[0][1],v.pts[1][1]), hiY=Math.max(v.pts[0][1],v.pts[1][1]);
+   if(!(hy>loY+1&&hy<hiY-1)) continue;
+   const latVert=Math.abs(v.pts[0][0]-v.pts[1][0])<0.01&&v.ord>h.ord;
+   const later=latVert?v:h;
+   let done=false;
+   if(latVert){
+    for(const sg of [1,-1]){
+     const xa=vx+sg*HOPR;
+     if(!modBands.some(b=>xa>b.x0-0.4&&xa<b.x1+0.4&&hy>b.y0&&hy<b.y1)){ addHop(later,hy,sg); done=true; break; }
+    }
+   }
+   if(!done){
+    /* прыжок горизонтальной линии в точке пересечения: от ближайшего края модулей */
+    let nearest=0,bd=1e9;
+    for(let ri=0;ri<rows.length;ri++){ const dist=Math.abs(hy-(itemTop(ri)+MH/2)); if(dist<bd){bd=dist;nearest=ri;} }
+    const sg=hy<itemTop(nearest)+MH/2?-1:1;
+    const ya=hy+sg*HOPR;
+    const blockedByMod=modBands.some(b=>vx>b.x0-0.4&&vx<b.x1+0.4&&ya>b.y0&&ya<b.y1);
+    const blockedByLine=hPieces.some(p=>p!==h&&Math.abs(p.pts[0][1]-ya)<=HOPR+0.5&&vx>Math.min(p.pts[0][0],p.pts[1][0])-HOPR&&vx<Math.max(p.pts[0][0],p.pts[1][0])+HOPR);
+    if(!blockedByMod&&!blockedByLine) addHop(h,vx,sg);
+   }
+  }
+ }
+ /* сборка path: прямые участки + дуги вместо прямых в местах прыжков */
+ const piecePath=(pc,hs)=>{
+  const a=pc.pts[0], b=pc.pts[1];
+  const vert=Math.abs(a[0]-b[0])<0.01;
+  const dir=vert?(b[1]>=a[1]?1:-1):(b[0]>=a[0]?1:-1);
+  const fixed=vert?a[0]:a[1];
+  const start=vert?a[1]:a[0], end=vert?b[1]:b[0];
+  const lo=Math.min(start,end), hi=Math.max(start,end);
+  let d='M '+a[0].toFixed(1)+' '+a[1].toFixed(1);
+  const list=hs.slice().sort((x,y)=>dir>0?x.c-y.c:y.c-x.c);
+  let last=-1e9;
+  for(const h of list){
+   if(Math.abs(h.c-last)<=2*HOPR+1) continue;  /* слишком близко — рисуем прямо */
+   if(h.c-lo<=HOPR+0.8||hi-h.c<=HOPR+0.8) continue;
+   last=h.c;
+   const s0=h.c-HOPR*dir, s1=h.c+HOPR*dir;
+   if(vert){
+    d+=' L '+fixed.toFixed(1)+' '+s0.toFixed(1);
+    d+=' C '+(fixed+h.sg*K).toFixed(1)+' '+s0.toFixed(1)+' '+(fixed+h.sg*K).toFixed(1)+' '+s1.toFixed(1)+' '+fixed.toFixed(1)+' '+s1.toFixed(1);
+   }else{
+    d+=' L '+s0.toFixed(1)+' '+fixed.toFixed(1);
+    d+=' C '+s0.toFixed(1)+' '+(fixed+h.sg*K).toFixed(1)+' '+s1.toFixed(1)+' '+(fixed+h.sg*K).toFixed(1)+' '+s1.toFixed(1)+' '+fixed.toFixed(1);
+   }
+  }
+  if(vert) d+=' L '+fixed.toFixed(1)+' '+b[1].toFixed(1);
+  else d+=' L '+b[0].toFixed(1)+' '+fixed.toFixed(1);
+  return d;
+ };
  /* подсветка: кликнутая клемма + её парная (top↔bot того же прибора) */
  const hotKeys=new Set();
  const match=selTerm?new Set([selTerm,twinKey(selTerm)]):null;
@@ -258,10 +399,10 @@ function buildWires(rows,items,itemTop){
  }
  let w='';
  for(const x of wires){
-  if(x.label){ w+=`<text x="${PAD-10}" y="${x.y}" font-size="8" font-weight="700" fill="${x.color}" text-anchor="middle">N</text>`; continue; }
+  if(x.label){ w+=`<text x="${x.x}" y="${x.y}" font-size="8" font-weight="700" fill="${x.color}" text-anchor="middle">${x.label}</text>`; continue; }
   const hot=match&&x.keys.some(k=>match.has(k));
   const cls=match?(hot?'w-hot':'w-dim'):(x.bus?' w-bus':'');
-  const dAttr=`d="${ptsSvg(x.pts)}"`;
+  const dAttr=`d="${x._pieces.map(pc=>piecePath(pc,hopMap.get(pc)||[])).join(' ')}"`;
   if(x.bus){
    const dim=match&&!hot;
    w+=`<path class="wire${dim?' w-dim':''}" ${dAttr} fill="none" stroke="#ffffff" stroke-width="6.4" stroke-linejoin="round" stroke-linecap="round" opacity="${dim?0.1:0.5}"/>`;
@@ -272,6 +413,7 @@ function buildWires(rows,items,itemTop){
  }
  return {w,hotKeys};
 }
+/* --- перетаскивание модулей и трассировка клемм (pointer events) --- */
 /* --- перетаскивание модулей и трассировка клемм (pointer events) --- */
 function bindShieldDnD(){
  const svg=document.querySelector('#shield svg');
@@ -294,9 +436,28 @@ function bindShieldDnD(){
    if(e.button) return;
    e.preventDefault();
    const dragId=g.dataset.id;
-   let hover=null;
+   const src=P.built.devices.find(d=>d.id===dragId);
+   let hover=null, ghost=null;
    const move=ev=>{
-    const el=document.elementFromPoint(ev.clientX,ev.clientY);
+    /* призрак: контур места, куда встанет модуль (живой перерендер не делаем) */
+    const r=svg.getBoundingClientRect();
+    if(!ghost){
+     ghost=document.createElementNS('http://www.w3.org/2000/svg','rect');
+     ghost.setAttribute('fill','none');
+     ghost.setAttribute('stroke','#2f6fed');
+     ghost.setAttribute('stroke-dasharray','5 4');
+     ghost.setAttribute('pointer-events','none');
+     svg.appendChild(ghost);
+    }
+    const sw=src?devW(src):1;
+    const col=Math.max(0,Math.min(P.rowW-sw,Math.floor((ev.clientX-r.left-PAD)/MW)));
+    const row=Math.max(0,Math.min(P.rows-1,Math.floor((ev.clientY-r.top-34)/RAILH)));
+    const rowTop=PAD+row*RAILH+34;
+    ghost.setAttribute('x',String(PAD+col*MW+1.5));
+    ghost.setAttribute('y',String(rowTop));
+    ghost.setAttribute('width',String(sw*MW-3));
+    ghost.setAttribute('height',String(MH));
+    const el=document.elementFromPoint?document.elementFromPoint(ev.clientX,ev.clientY):null;
     const gm=el&&el.closest?el.closest('.mod'):null;
     if(hover&&hover!==gm) hover.style.outline='';
     hover=gm;
@@ -305,6 +466,7 @@ function bindShieldDnD(){
    const up=()=>{
     document.removeEventListener('pointermove',move);
     document.removeEventListener('pointerup',up);
+    if(ghost){ ghost.remove(); ghost=null; }
     if(hover) hover.style.outline='';
     if(hover&&hover.dataset.id!==dragId){
      const arr=P.built.devices;
