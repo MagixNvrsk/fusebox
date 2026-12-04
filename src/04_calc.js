@@ -1,0 +1,134 @@
+/* ===== Расчёт автоматики (автосборка) ===== */
+function lineCurrent(l){
+ return P.phases==1? l.w/(230*COSF) : l.w/(Math.sqrt(3)*400*COSF);
+}
+function pickBreaker(i){ for(const b of BREAKERS){ if(b>=i) return b; } return null; }
+function leakOf(l){ return 0.01*lineCurrent(l)+0.001*(l.len||0); } /* мА: ~10 мкА/А + 1 мкА/м */
+function sumLeakOk(leak,ma){ return leak<=ma/3; }
+
+function assemble(){
+ const errs=[],warns=[];
+ const devs=[]; const add=d=>(d.id=nid(),devs.push(d),d);
+ const cap=P.rowW*P.rows;
+ /* --- вводная часть --- */
+ const totW=P.lines.reduce((s,l)=>s+l.w,0);
+ const iIn=P.phases==1? P.kW*1000/230 : P.kW*1000/(Math.sqrt(3)*400);
+ const inA=pickBreaker(iIn)||100;
+ if(iIn>100) errs.push('Выделенная мощность превышает возможности модульной аппаратуры — распределите нагрузку.');
+ add({kind:'in',pole:P.phases==1?2:parseInt(P.inPoles),inA,label:'Вводной автомат',intro:1});
+ /* --- резервные источники: автомат резерва + переключатель --- */
+ for(const src of (P.sources||[])){
+  const all=src.scope==='all'||P.phases==1;
+  const iS=P.phases==1||!all? src.kW*1000/230 : src.kW*1000/(Math.sqrt(3)*400);
+  const srcA=pickBreaker(iS)||63;
+  const pole=all?(P.phases==1?2:parseInt(P.inPoles)):2;
+  const ph=all?null:(clampPhase(src.scope));
+  add({kind:'rin',pole,inA:srcA,ph,label:'Автомат резерва: '+src.name,intro:1});
+  if(src.sw==='manual') add({kind:'rp',pole,ph,srcName:src.name,label:'РП: '+src.name,intro:1});
+  else add({kind:'km',pole,ph,srcName:src.name,label:'АВР: '+src.name,intro:1});
+ }
+ if(P.rn){ if(P.phases==1) add({kind:'rn',pole:2,intro:1});
+  else if(P.rn==1) add({kind:'rn',pole:4,intro:1});
+  else [0,1,2].forEach(ph=>add({kind:'rn',pole:2,intro:1,ph})); }
+ if(P.spd) add({kind:'spd',pole:P.phases==1?2:4,intro:1});
+ if(P.pp){ const ppA=pickBreaker(iIn)||63; add({kind:'pp',pole:P.phases==1?2:4,inA:Math.min(ppA,63),ma:300,label:'Противопожарное УЗО 300 мА (S)',intro:1}); }
+ if(P.kmSize>0) add({kind:'cross',intro:1});
+ /* --- расчёт линий --- */
+ const calcLines=P.lines.map(l=>{
+  const I=lineCurrent(l);
+  let b=pickBreaker(I);
+  const maxB=CABLE_AMP[l.c]||16;
+  if(b==null){ errs.push(`«${l.name}»: мощность ${l.w} Вт превышает максимальный номинал — разделите линию на две.`); b=63; }
+  else if(b>maxB){ errs.push(`«${l.name}»: для кабеля ${l.c} мм² автомат ${b} А недопустим — увеличьте сечение кабеля.`); b=maxB; }
+  return {l,I,b,maxB,leak:leakOf(l)};
+ });
+ /* --- распределение по фазам (auto) --- */
+ if(P.phases==3){
+  const auto=calcLines.filter(x=>x.l.phase==='auto'||x.l.phase==null).sort((a,b)=>b.l.w-a.l.w);
+  const load=[0,0,0];
+  for(const x of auto){ const f=load.indexOf(Math.min(...load)); x.phase=f; load[f]+=x.l.w; }
+  calcLines.forEach(x=>{ if(x.l.phase!=='auto') x.phase=clampPhase(x.l.phase); });
+ }
+ /* --- группировка линий под УЗО --- */
+ const groups=[]; const used=new Set();
+ const sorted=[...calcLines].sort((a,b)=>(b.l.rcd-a.l.rcd)||(b.I-a.I));
+ for(const x of sorted){
+  if(used.has(x.l.id)) continue;
+  used.add(x.l.id);
+  const grp={ma:x.l.rcd,lines:[x]};
+  for(const y of sorted){
+   if(used.has(y.l.id)||y.l.rcd!==grp.ma) continue;
+   const newSum=grp.lines.reduce((s,g2)=>s+g2.b,0)+y.b;
+   const newLeak=grp.lines.reduce((s,g2)=>s+g2.leak,0)+y.leak;
+   const rcdPick=RCD_ROW.find(r=>r>=newSum&&r>=Math.max(...grp.lines.map(g2=>g2.b),y.b)&&r<=(grp.ma===10?63:100));
+   if(rcdPick&&sumLeakOk(newLeak,grp.ma)){ grp.lines.push(y); used.add(y.l.id); }
+  }
+  groups.push(grp);
+ }
+ /* --- создание устройств --- */
+ const pole=P.phases==1?2:4;
+ for(const g of groups){
+  const sumIn=g.lines.reduce((s,x)=>s+x.b,0);
+  const sumLeak=g.lines.reduce((s,x)=>s+x.leak,0);
+  const maxB=Math.max(...g.lines.map(x=>x.b));
+  const rcdA=RCD_ROW.find(r=>r>=sumIn&&r>=maxB&&r<=(g.ma===10?63:100))||63;
+  if(g.lines.length===1){
+   const x=g.lines[0];
+   add({kind:'rcbo',pole,inA:x.b,ma:g.ma,lineId:x.l.id,ph:P.phases==3?x.phase:null});
+   if(sumLeak>g.ma/3) warns.push(`«${x.l.name}»: расчётная утечка ${sumLeak.toFixed(2)} мА близка к порогу УЗО ${g.ma} мА.`);
+  }else{
+   const rcd=add({kind:'rcd',pole,inA:rcdA,ma:g.ma});
+   if(sumLeak>g.ma/3) warns.push(`УЗО ${rcdA} А / ${g.ma} мА: суммарная утечка линий ${sumLeak.toFixed(2)} мА превышает треть номинала — разнесите линии по разным УЗО.`);
+   for(const x of g.lines) add({kind:'mcb',pole:1,inA:x.b,lineId:x.l.id,parent:rcd.id,ph:P.phases==3?x.phase:null});
+  }
+ }
+ /* --- упаковка по рейкам --- */
+ const ordered=devs.slice();
+ let m=0; for(const d of ordered) m+=devW(d);
+ P.built={devices:ordered,used:m,cap};
+ if(m>cap) errs.push(`Занято ${m} модулей из ${cap} — увеличьте число рядов или ширину щита.`);
+ else if(m>cap*0.9) warns.push(`Занято ${m} из ${cap} модулей (${Math.round(m/cap*100)}%) — осталось мало запаса.`);
+ if(totW>P.kW*1500) warns.push(`Суммарная установленная мощность ${(totW/1000).toFixed(1)} кВт заметно превышает выделенные ${P.kW} кВт — при одновременной работе всех потребителей возможен перегруз ввода.`);
+ return {devs:ordered,errs,warns};
+}
+function clampPhase(p){ p=parseInt(p); return [0,1,2].includes(p)?p:0; }
+function devW(d){
+ switch(d.kind){
+  case 'mcb': return d.pole||1;
+  case 'rcbo': case 'rcd': return d.pole>=3?4:2;
+  case 'in': case 'rin': return d.pole||2;
+  case 'rp': return d.pole>=3?4:2;
+  case 'rn': return d.pole>=3?3:2;
+  case 'km': return d.pole>=3?3:2;
+  case 'spd': return d.pole>=3?4:2;
+  case 'pp': return d.pole>=3?4:2;
+  case 'cross': return KM_W[P.kmSize]||1;
+ }
+ return 1;
+}
+
+/* ===== Crosscheck ===== */
+function crosscheck(){
+ const out=[];
+ if(!P.built){ out.push(['i','Щит ещё не собран — задайте линии и нажмите «Собрать щит автоматически».']); return out; }
+ const c=P.built;
+ if(c.used>c.cap) out.push(['e',`Ёмкость щита: занято ${c.used} из ${c.cap} модулей.`]);
+ for(const l of P.lines){
+  const I=lineCurrent(l), b=pickBreaker(I);
+  if(b){ const maxB=CABLE_AMP[l.c]||16;
+   if(b>maxB) out.push(['e',`«${l.name}»: автомат ${b} А превышает допустимый ток кабеля ${l.c} мм² (${maxB} А).`]);
+  } else out.push(['e',`«${l.name}»: ток ${I.toFixed(1)} А — нужен автомат больше 63 А, разделите линию.`]);
+ }
+ for(const d of c.devices){
+  if(d.kind==='rcd'){
+   const kids=c.devices.filter(x=>x.parent===d.id);
+   const sumIn=kids.reduce((s,x)=>s+x.inA,0);
+   if(sumIn>d.inA) out.push(['e',`УЗО ${d.inA} А: сумма номиналов подключённых автоматов ${sumIn} А превышает номинал УЗО.`]);
+   if(!kids.length) out.push(['w',`УЗО ${d.inA} А / ${d.ma} мА: к нему не подключён ни один автомат.`]);
+  }
+  if(d.kind==='rin'&&d.ph!=null) out.push(['i',`Резервный автомат ${d.inA} А питает только фазу L${d.ph+1} — при переключении на резерв остальные фазы останутся без питания.`]);
+ }
+ for(const r of P.rooms){ if(!P.lines.some(l=>l.room===r.id)) out.push(['i',`В помещении «${r.name}» нет ни одной линии.`]); }
+ if(!P.lines.length) out.push(['i','Добавьте помещения и линии, затем соберите щит автоматически.']);
+ return out;
+}
