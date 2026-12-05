@@ -5,323 +5,524 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ShieldBuilder — просмотр каталога и спрайта</title>
 <style>
-  :root{
-    --bg:#14161a; --panel:#1c1f25; --panel2:#22262e; --line:#2e3440;
-    --text:#d8dee9; --dim:#8b95a5; --accent:#4fc3f7; --ok:#66bb6a; --warn:#ffa726; --err:#ef5350;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;height:100%}
-  body{background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,'Segoe UI',Roboto,Arial,sans-serif;display:flex;flex-direction:column}
-  header{display:flex;align-items:center;gap:14px;padding:10px 16px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
-  header .title{font-weight:700;font-size:15px}
-  #status{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-  .badge{padding:2px 10px;border-radius:12px;font-size:12px;border:1px solid var(--line);background:var(--panel2)}
-  .badge.ok{color:var(--ok);border-color:var(--ok)}
-  .badge.warn{color:var(--warn);border-color:var(--warn)}
-  .badge.err{color:var(--err);border-color:var(--err)}
-  #q{background:var(--panel2);border:1px solid var(--line);color:var(--text);border-radius:8px;padding:6px 10px;min-width:200px;outline:none}
-  #q:focus{border-color:var(--accent)}
-  #filebar{display:flex;gap:10px;align-items:center;padding:8px 16px;background:var(--panel);border-bottom:1px solid var(--line);flex-wrap:wrap}
-  .btn{display:inline-block;padding:6px 14px;border-radius:8px;background:var(--accent);color:#102027;font-weight:600;cursor:pointer;border:none;font-size:13px}
-  .btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
-  .btn input{display:none}
-  #hint{color:var(--dim);font-size:12.5px}
-  main{flex:1;display:flex;min-height:0}
-  aside{width:340px;min-width:260px;background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:8px}
-  .group-title{font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin:14px 6px 6px}
-  .item{display:flex;justify-content:space-between;gap:8px;width:100%;text-align:left;background:none;border:none;color:var(--text);
-        padding:7px 10px;border-radius:8px;cursor:pointer;font-size:13px;align-items:center}
-  .item:hover{background:var(--panel2)}
-  .item.active{background:#2a3b4d;outline:1px solid var(--accent)}
-  .item .tag{color:var(--dim);font-size:11.5px;white-space:nowrap}
-  .empty{color:var(--dim);padding:14px 10px}
-  section{flex:1;overflow-y:auto;padding:20px 26px}
-  .card{max-width:760px}
-  h2{margin:0 0 4px;font-size:19px}
-  .sub{color:var(--dim);margin-bottom:14px}
-  .preview{background:repeating-linear-gradient(45deg,#1a1d22,#1a1d22 10px,#1d2127 10px,#1d2127 20px);
-           border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;justify-content:center;align-items:center;min-height:120px;margin-bottom:16px}
-  table.spec{border-collapse:collapse;width:100%;margin:10px 0;font-size:13px}
-  table.spec td{border:1px solid var(--line);padding:6px 10px;vertical-align:top}
-  table.spec td:first-child{color:var(--dim);width:220px}
-  pre{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px;overflow-x:auto;font-size:12.5px;color:#a5d6a7}
-  .missing{color:var(--warn);font-size:13px}
-  .note{color:var(--dim);font-size:12.5px;margin-top:8px}
-  .big{font-size:15px;color:var(--warn);background:#2b2313;border:1px solid #5c4a1e;border-radius:10px;padding:14px;margin:14px 0}
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 14px/1.5 -apple-system, 'Segoe UI', Roboto, sans-serif;
+         background: #16181c; color: #e8e8e6; }
+  header { display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+           padding: 12px 18px; background: #1e2126; border-bottom: 1px solid #2c2f35; }
+  .brand { font-weight: 700; font-size: 16px; }
+  .badge { padding: 3px 10px; border-radius: 12px; font-size: 12px; white-space: nowrap; }
+  .badge.on { background: #1d3a2a; color: #7ddb9f; border: 1px solid #2f6b45; }
+  .badge.off { background: #3a1d1d; color: #e08080; border: 1px solid #6b2f2f; }
+  #search { margin-left: auto; background: #26292f; color: #e8e8e6;
+            border: 1px solid #3a3e45; border-radius: 8px; padding: 7px 12px; width: 280px; }
+  #search:disabled { opacity: .4; }
+  .toolbar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+             padding: 10px 18px; background: #191c20; border-bottom: 1px solid #2c2f35; }
+  .btn { background: #2b6cb0; color: #fff; border-radius: 8px; padding: 8px 14px;
+         cursor: pointer; font-size: 13px; white-space: nowrap; }
+  .btn:hover { background: #3579c2; }
+  button.btn { border: none; font-family: inherit; }
+  #autoload-note { color: #d9a94e; font-size: 12px; }
+  #errbox { margin: 12px 18px; padding: 12px 16px; background: #3a1d1d;
+            border: 1px solid #6b2f2f; border-radius: 8px; }
+  #errbox.hidden { display: none; }
+  .err-title { color: #ffb3b3; font-weight: 600; margin-bottom: 6px; }
+  .err-detail { margin: 0; white-space: pre-wrap; color: #e8c9c9; font-size: 12px;
+                max-height: 160px; overflow: auto; }
+  main { display: flex; min-height: calc(100vh - 140px); }
+  #nav { width: 320px; min-width: 240px; overflow-y: auto; max-height: calc(100vh - 140px);
+         background: #1a1d21; border-right: 1px solid #2c2f35; padding: 10px 0; }
+  .nav-h { padding: 10px 16px 4px; font-size: 11px; letter-spacing: .06em;
+           text-transform: uppercase; color: #8a9099; }
+  .nav-i { padding: 6px 16px; cursor: pointer; border-left: 3px solid transparent;
+           overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nav-i:hover { background: #23272e; }
+  .nav-i.act { background: #26303c; border-left-color: #f5a623; color: #ffd79a; }
+  #detail { flex: 1; padding: 20px 28px; overflow-y: auto; max-height: calc(100vh - 140px); }
+  #detail h2 { margin: 0 0 12px; font-size: 20px; }
+  #detail h3 { margin: 20px 0 8px; font-size: 15px; color: #c9ccd1; }
+  .preview { background: #22262c; border: 1px solid #33383f; border-radius: 10px;
+             padding: 18px; margin: 0 0 16px; min-height: 120px;
+             display: flex; align-items: center; justify-content: center; }
+  .preview.ph, .preview.ph2 { color: #7a8087; font-size: 13px; font-style: italic; }
+  .props { border-collapse: collapse; width: 100%; max-width: 640px; }
+  .props td { border-bottom: 1px solid #2c2f35; padding: 6px 10px; vertical-align: top; }
+  .props td:first-child { color: #9aa0a8; width: 200px; }
+  .meta { color: #9aa0a8; font-size: 12px; }
+  pre { background: #20242a; border: 1px solid #33383f; border-radius: 8px;
+        padding: 12px; overflow: auto; font-size: 12px; max-width: 640px; }
+  ul { max-width: 640px; }
 </style>
 </head>
 <body>
 <header>
-  <div class="title">ShieldBuilder — каталог и спрайт</div>
-  <div id="status"></div>
-  <input id="q" type="search" placeholder="Поиск: название, серия, производитель, id">
+  <div class="brand">ShieldBuilder — каталог и спрайт</div>
+  <span id="badge-catalog" class="badge off">каталог не загружен</span>
+  <span id="badge-sprite" class="badge off">спрайт не загружен</span>
+  <input id="search" placeholder="Поиск: название, серия, id" disabled>
 </header>
-
-<div id="filebar">
-  <label class="btn">📂 equipment-catalog.js<input type="file" id="fileCatalog" accept=".js,application/javascript"></label>
-  <label class="btn">📂 svg-sprite.js<input type="file" id="fileSprite" accept=".js,application/javascript"></label>
-  <button class="btn secondary" id="btnRetry" type="button">Повторить автозагрузку из папки</button>
-  <span id="hint"></span>
+<div class="toolbar">
+  <label class="btn">📂 equipment-catalog.js
+    <input type="file" id="file-catalog" accept=".js" hidden></label>
+  <label class="btn">📂 svg-sprite.js
+    <input type="file" id="file-sprite" accept=".js" hidden></label>
+  <button class="btn" id="autoload">Повторить автозагрузку из папки</button>
+  <span id="autoload-note"></span>
 </div>
-
+<div id="errbox" class="hidden"></div>
 <main>
   <aside id="nav"></aside>
-  <section id="detail"><div class="card"><div class="empty">Выберите элемент слева</div></div></section>
+  <section id="detail"></section>
 </main>
-
-<!-- Автопопытка загрузки из той же папки; если файлов нет — сработают кнопки выше -->
-<script src="equipment-catalog.js"></script>
-<script src="svg-sprite.js"></script>
 <script>
+
 (function () {
   'use strict';
 
-  var PANEL_CATS = ['main_breaker','group_breaker','reserve_breaker','rcd','rcbo',
-                    'voltage_relay','spd','ats_controller','contactor','change_over',
-                    'cross_module','busbar','accessory'];
-  var EXT_CATS   = ['ext_generator','ext_solar_inverter','ext_battery',
-                    'ext_ev_charger','ext_stabilizer','ext_ups'];
-  var CAT_TITLES = {
-    main_breaker:'Вводные автоматы', group_breaker:'Групповые автоматы',
-    reserve_breaker:'Автоматы резерва', rcd:'УЗО (ВДТ)', rcbo:'Дифавтоматы (АВДТ)',
-    voltage_relay:'Реле напряжения', spd:'УЗИП', ats_controller:'Контроллеры АВР',
-    contactor:'Контакторы', change_over:'Реверсивные переключатели',
-    cross_module:'Кросс-модули', busbar:'Шины N/PE и гребёнки', accessory:'Аксессуары',
-    ext_generator:'Генераторы', ext_solar_inverter:'Солнечные инверторы',
-    ext_battery:'Аккумуляторные накопители', ext_ev_charger:'Зарядные станции EV',
-    ext_stabilizer:'Стабилизаторы', ext_ups:'ИБП'
-  };
+  var haveCatalog = false;
+  var haveSprite = false;
+  var pendingSpriteCode = null;
+  var selected = null;
+  var query = '';
+  var navData = [];
 
-  function el(id){ return document.getElementById(id); }
-  function esc(s){ return String(s === null || s === undefined ? '' : s)
-    .replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
-  function safe(fn, fb){ try { return fn(); } catch(e){ return fb; } }
+  function $(id) { return document.getElementById(id); }
 
-  function hasCatalog(){ return !!(window.SB && typeof SB.getById === 'function' && window.EQUIPMENT_CATALOG); }
-  function hasSprite(){ return !!(window.SB && typeof SB.svgSymbols === 'function' && SB.svgSymbols().length); }
-
-  function allDevices(){
-    var out = [];
-    PANEL_CATS.concat(EXT_CATS).forEach(function(c){
-      safe(function(){ var a = SB.byCategory(c) || []; out = out.concat(a); });
-    });
-    return out;
+  function esc(s) {
+    return String(s === null || s === undefined ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
   }
 
-  function refreshStatus(){
-    var st = el('status'); st.innerHTML = '';
-    function badge(text, cls){ var s = document.createElement('span'); s.className = 'badge ' + cls; s.textContent = text; st.appendChild(s); }
-    if (hasCatalog()) {
-      badge('каталог v' + (window.EQUIPMENT_CATALOG.version || '?') + ' · ' + allDevices().length + ' устр.', 'ok');
-    } else badge('каталог не загружен', 'err');
-    if (hasSprite()) badge(SB.svgSymbols().length + ' SVG-символов', 'ok');
-    else badge('спрайт не загружен', 'err');
-    if (hasCatalog() && hasSprite()) {
-      var miss = safe(function(){ return (SB.svgCoverage() || []).filter(function(d){ return !d.symbol; }).length; }, 0);
-      badge(miss ? 'без графики: ' + miss : 'графика: полное покрытие', miss ? 'warn' : 'ok');
-    }
-    var hint = el('hint');
-    if (!hasCatalog() || !hasSprite()) {
-      hint.textContent = 'Файлы не найдены автоматически — выберите их кнопками выше. Класть рядом с HTML не обязательно.';
-      hint.style.color = 'var(--warn)';
-    } else {
-      hint.textContent = 'Всё загружено. Можно перезагрузить файлы вручную в любой момент.';
-      hint.style.color = 'var(--dim)';
-    }
+  function sb() { return window.SB || null; }
+  function cat() { return window.EQUIPMENT_CATALOG || null; }
+
+  // ---------- неблокирующие сообщения об ошибках ----------
+  function showError(title, detail) {
+    var box = $('errbox');
+    box.classList.remove('hidden');
+    box.innerHTML = '<div class="err-title">' + esc(title) + '</div>' +
+      (detail ? '<pre class="err-detail">' + esc(detail) + '</pre>' : '');
+  }
+  function clearError() {
+    var box = $('errbox');
+    box.classList.add('hidden');
+    box.innerHTML = '';
   }
 
-  function loadScriptText(code, name){
-    var s = document.createElement('script');
-    s.textContent = '// ' + name + ' (загружен вручную)\n' + code;
-    document.head.appendChild(s);
+  // indirect eval: код исполняется в глобальной области видимости,
+  // поэтому global.SB из файла попадает в window.SB
+  function execGlobal(code) {
+    (0, eval)(code);
   }
 
-  function pick(fileId, afterLoad){
-    var input = el(fileId);
-    input.onchange = function(){
-      var f = input.files && input.files[0];
-      if (!f) return;
-      var r = new FileReader();
-      r.onload = function(){
-        try {
-          loadScriptText(r.result, f.name);
-          afterLoad();
-        } catch(e){
-          alert('Ошибка при выполнении ' + f.name + ': ' + e.message);
-        }
-      };
-      r.readAsText(f);
+  function readFile(input, onDone) {
+    var f = input.files && input.files[0];
+    if (!f) return;
+    var r = new FileReader();
+    r.onload = function () { onDone(String(r.result)); };
+    r.onerror = function () {
+      showError('Не удалось прочитать файл ' + f.name, '');
     };
+    r.readAsText(f);
+    input.value = '';
   }
 
-  function autoLoad(src, cb){
-    var s = document.createElement('script');
-    s.src = src + '?t=' + Date.now();
-    s.onload = cb;
-    s.onerror = function(){ /* файла нет — остаёмся в ручном режиме */ };
-    document.head.appendChild(s);
+  // ---------- каталог ----------
+  function loadCatalog(code) {
+    clearError();
+    try {
+      execGlobal(code);
+    } catch (e) {
+      showError('Ошибка при выполнении equipment-catalog.js',
+        e && (e.stack || e.message));
+      return;
+    }
+    var s = sb();
+    if (!s || typeof s.version !== 'function') {
+      showError('Файл выполнен, но глобальный SB не создан',
+        'Проверьте, что выбран свежий equipment-catalog.js (v2.0.0): ' +
+        'файл должен заканчиваться строкой global.SB = SB.');
+      return;
+    }
+    haveCatalog = true;
+    selected = null;
+    rebuildNav();
+    updateBadges();
+    if (pendingSpriteCode !== null) {
+      var c = pendingSpriteCode;
+      pendingSpriteCode = null;
+      loadSprite(c);
+    } else {
+      showStart();
+    }
+  }
+
+  // ---------- спрайт ----------
+  function loadSprite(code) {
+    clearError();
+    if (!haveCatalog) {
+      // спрайт v1.0.0 обращается к SB при загрузке: держим порядок
+      pendingSpriteCode = code;
+      $('autoload-note').textContent =
+        'Спрайт сохранён: подключится сразу после загрузки каталога';
+      updateBadges();
+      return;
+    }
+    try {
+      execGlobal(code);
+    } catch (e) {
+      showError('Ошибка при выполнении svg-sprite.js',
+        e && (e.stack || e.message));
+      return;
+    }
+    var s = sb();
+    if (!s || typeof s.svgSymbols !== 'function') {
+      showError('Файл выполнен, но API спрайта не найден',
+        'Проверьте, что выбран svg-sprite.js v1.0.0.');
+      return;
+    }
+    haveSprite = true;
+    rebuildNav();
+    updateBadges();
+    if (selected) { showItem(selected); } else { showStart(); }
+  }
+
+  // ---------- шапка ----------
+  function updateBadges() {
+    var s = sb(), c = cat();
+    var b1 = $('badge-catalog'), b2 = $('badge-sprite');
+    if (haveCatalog && s) {
+      var total = 0;
+      if (c && c.devices) total += c.devices.length;
+      if (c && c.external) total += c.external.length;
+      b1.textContent = 'каталог ' + s.version() + ' · ' + total + ' записей';
+      b1.className = 'badge on';
+      $('search').disabled = false;
+    } else {
+      b1.textContent = 'каталог не загружен';
+      b1.className = 'badge off';
+    }
+    if (haveSprite && s && typeof s.svgSymbols === 'function') {
+      b2.textContent = 'спрайт · ' + s.svgSymbols().length + ' символов';
+      b2.className = 'badge on';
+    } else {
+      b2.textContent = pendingSpriteCode !== null
+        ? 'спрайт: ждёт каталога' : 'спрайт не загружен';
+      b2.className = 'badge off';
+    }
   }
 
   // ---------- навигатор ----------
-  function shortName(it){ return it.name || it.id || '(без имени)'; }
+  var CAT_LABELS = {
+    main_breaker: 'Вводные автоматы',
+    group_breaker: 'Групповые автоматы',
+    reserve_breaker: 'Автоматы резерва',
+    rcd: 'УЗО (ВДТ)',
+    rcbo: 'Дифавтоматы (АВДТ)',
+    voltage_relay: 'Реле напряжения',
+    spd: 'УЗИП',
+    ats_controller: 'Контроллеры АВР',
+    contactor: 'Контакторы',
+    change_over: 'Реверсивные переключатели',
+    cross_module: 'Кросс-модули',
+    busbar: 'Шины и гребёнки',
+    accessory: 'Аксессуары',
+    ext_generator: 'Генераторы',
+    ext_solar_inverter: 'Солнечные инверторы',
+    ext_battery: 'Аккумуляторы',
+    ext_ev_charger: 'EV-зарядки',
+    ext_stabilizer: 'Стабилизаторы',
+    ext_ups: 'ИБП'
+  };
+  var CAT_ORDER = [
+    'main_breaker', 'group_breaker', 'reserve_breaker', 'rcd', 'rcbo',
+    'voltage_relay', 'spd', 'ats_controller', 'contactor', 'change_over',
+    'cross_module', 'busbar', 'accessory',
+    'ext_generator', 'ext_solar_inverter', 'ext_battery',
+    'ext_ev_charger', 'ext_stabilizer', 'ext_ups'
+  ];
+  var EXT_CATS = [
+    'ext_generator', 'ext_solar_inverter', 'ext_battery',
+    'ext_ev_charger', 'ext_stabilizer', 'ext_ups'
+  ];
 
-  function tagFor(it, kind){
-    if (kind === 'symbol') return 'SVG';
-    if (kind === 'load') {
-      if (it.power_w !== undefined) return (it.power_w/1000) + ' кВт';
-      return 'линия';
-    }
-    if (it.width_modules !== undefined) return it.width_modules + ' мод.';
-    return '';
-  }
-
-  function buildNav(){
-    var nav = el('nav'); nav.innerHTML = '';
-    if (!hasCatalog()) {
-      nav.innerHTML = '<div class="empty">Каталог не загружен.<br><br>Нажмите «📂 equipment-catalog.js» и выберите файл со своего компьютера — страница не требует, чтобы файлы лежали рядом с HTML.</div>';
-      return;
-    }
-    var q = state.query.trim().toLowerCase();
-    function addGroup(title, items, kind){
-      var shown = 0;
-      items.forEach(function(it){
-        if (!it) return;
-        var hay = [it.name, it.id, it.manufacturer, it.series, it.type].join(' ').toLowerCase();
-        if (q && hay.indexOf(q) < 0) return;
-        if (!shown) {
-          var h = document.createElement('div'); h.className = 'group-title'; h.textContent = title; nav.appendChild(h);
-        }
-        var b = document.createElement('button'); b.className = 'item'; b.type = 'button';
-        b.innerHTML = '<span>' + esc(shortName(it)) + '</span><span class="tag">' + esc(tagFor(it, kind)) + '</span>';
-        b.onclick = function(){
-          Array.prototype.forEach.call(nav.querySelectorAll('.item.active'), function(x){ x.classList.remove('active'); });
-          b.classList.add('active');
-          select(it, kind);
-        };
-        nav.appendChild(b);
-        shown++;
+  function rebuildNav() {
+    var c = cat(), s = sb();
+    var items = [];
+    if (c) {
+      var panelByCat = {}, extByCat = {};
+      (c.devices || []).forEach(function (d) {
+        if (!panelByCat[d.category]) panelByCat[d.category] = [];
+        panelByCat[d.category].push(d);
       });
-    }
-    PANEL_CATS.forEach(function(c){ addGroup(CAT_TITLES[c] || c, safe(function(){ return SB.byCategory(c) || []; }, []), 'device'); });
-    EXT_CATS.forEach(function(c){ addGroup(CAT_TITLES[c] || c, safe(function(){ return SB.byCategory(c) || []; }, []), 'device'); });
-    addGroup('Потребители (типовые линии)', safe(function(){ return SB.loadCatalog() || []; }, []), 'load');
-    addGroup('Символы спрайта', safe(function(){ return SB.svgSymbols() || []; }, []).map(function(s){ return { id: s, _symbol: true }; }), 'symbol');
-    if (!nav.children.length) nav.innerHTML = '<div class="empty">Ничего не найдено по запросу «' + esc(state.query) + '»</div>';
-  }
-
-  // ---------- предпросмотр ----------
-  function labelsFor(dev){
-    if (dev.svg && dev.svg.labels) return dev.svg.labels;
-    var parts = [];
-    if (dev.trip_characteristic && dev.rated_current !== undefined) parts.push(dev.trip_characteristic + dev.rated_current);
-    else if (dev.rated_current !== undefined) parts.push(dev.rated_current + 'A');
-    if (dev.diff_current !== undefined) parts.push(dev.diff_current + 'мА');
-    return parts;
-  }
-
-  function symbolSvg(symId, maxW, maxH){
-    var node = document.getElementById(symId);
-    if (!node) return '<div class="missing">Символ «' + esc(symId) + '» не найден в спрайте</div>';
-    var vb = (node.getAttribute('viewBox') || '0 0 100 100').split(/\s+/).map(Number);
-    var k = Math.min(maxW / (vb[2] || 100), maxH / (vb[3] || 100));
-    return '<svg viewBox="' + esc(node.getAttribute('viewBox') || '0 0 100 100') +
-           '" width="' + Math.round(vb[2] * k) + '" height="' + Math.round(vb[3] * k) + '">' +
-           '<use href="#' + esc(symId) + '" xlink:href="#' + esc(symId) + '"/></svg>';
-  }
-
-  function previewFor(it, kind){
-    var wrap = document.createElement('div'); wrap.className = 'preview';
-    if (kind === 'symbol') { wrap.innerHTML = symbolSvg(it.id, 460, 300); return wrap; }
-    if (kind === 'load') return wrap;
-    var sym = safe(function(){ return SB.svgFor(it); });
-    if (!sym) { wrap.innerHTML = '<div class="missing">Нет графики — устройство рисуется типовым блоком</div>'; return wrap; }
-    try {
-      wrap.innerHTML = SB.renderDevice(it, 10, 10, 4, { labels: labelsFor(it) });
-    } catch(e) {
-      wrap.innerHTML = symbolSvg(sym, 460, 320);
-    }
-    return wrap;
-  }
-
-  // ---------- карточка ----------
-  function fieldTable(obj){
-    var rows = '';
-    Object.keys(obj).forEach(function(k){
-      var v = obj[k];
-      if (v && typeof v === 'object') return;
-      rows += '<tr><td>' + esc(k) + '</td><td>' + esc(v) + '</td></tr>';
-    });
-    return rows ? '<table class="spec">' + rows + '</table>' : '';
-  }
-
-  function select(it, kind){
-    var d = el('detail');
-    var html = '<div class="card"><h2>' + esc(shortName(it)) + '</h2>';
-    html += '<div class="sub">' + esc(kind === 'symbol' ? 'Символ SVG-спрайта'
-             : kind === 'load' ? 'Типовой потребитель (каталог линий)'
-             : ((it.manufacturer || '') + (it.series ? ' · ' + it.series : ''))) + '</div>';
-    html += previewFor(it, kind).outerHTML;
-    html += fieldTable(it);
-    if (it.rules) html += '<h3 style="font-size:14px;margin:16px 0 6px">Правила валидации (rules)</h3><pre>' +
-                          esc(JSON.stringify(it.rules, null, 2)) + '</pre>';
-    var sym = safe(function(){ return SB.svgFor(it); });
-    if (kind === 'device') html += '<div class="note">Символ SVG: <b>' + esc(sym || '— нет —') + '</b></div>';
-    html += '</div>';
-    d.innerHTML = html;
-  }
-
-  function home(){
-    el('detail').innerHTML =
-      '<div class="card"><h2>ShieldBuilder — просмотр каталога и спрайта</h2>' +
-      '<div class="sub">Просмотрщик работает без сервера: файлы можно выбрать вручную.</div>' +
-      '<div class="big" id="homeWarn"></div>' +
-      '<table class="spec" id="homeStats"></table>' +
-      '<div class="note">Порядок подключения в основном приложении: equipment-catalog.js → global-rules-loader.js → svg-sprite.js. Здесь загрузчик правил не подключён — это чистый просмотрщик.</div></div>';
-    refreshHomeStats();
-  }
-
-  function refreshHomeStats(){
-    var t = el('homeStats'); if (!t) return;
-    var rows = '';
-    if (hasCatalog()) {
-      rows += '<tr><td>Каталог</td><td>версия ' + esc(window.EQUIPMENT_CATALOG.version || '?') + ', устройств: ' + allDevices().length + ', потребителей: ' + safe(function(){ return (SB.loadCatalog() || []).length; }, 0) + '</td></tr>';
-      if (hasSprite()) {
-        var miss = safe(function(){ return (SB.svgCoverage() || []).filter(function(d){ return !d.symbol; }); }, []);
-        rows += '<tr><td>Спрайт</td><td>символов: ' + SB.svgSymbols().length +
-                (miss.length ? '; без графики: ' + miss.length + ' (' + esc(miss.slice(0,5).map(function(m){ return m.id; }).join(', ')) + (miss.length > 5 ? '…' : '') + ')' : '; покрытие полное') + '</td></tr>';
+      (c.external || []).forEach(function (d) {
+        if (!extByCat[d.category]) extByCat[d.category] = [];
+        extByCat[d.category].push(d);
+      });
+      CAT_ORDER.forEach(function (catId) {
+        var bucket = EXT_CATS.indexOf(catId) !== -1 ? extByCat : panelByCat;
+        if (bucket[catId] && bucket[catId].length) {
+          items.push({ type: 'header', title: CAT_LABELS[catId] || catId });
+          bucket[catId].forEach(function (d) {
+            items.push({ kind: 'device', id: d.id, label: d.name || d.id, dev: d });
+          });
+        }
+      });
+      if (c.loads && c.loads.length) {
+        items.push({ type: 'header', title: 'Потребители (типовые линии)' });
+        c.loads.forEach(function (l) {
+          items.push({ kind: 'load', id: l.id, label: l.name || l.id, load: l });
+        });
       }
     }
-    t.innerHTML = rows;
-    var w = el('homeWarn');
-    if (w) w.textContent = !hasCatalog()
-      ? 'Каталог не загружен: нажмите «📂 equipment-catalog.js» выше.'
-      : (!hasSprite() ? 'Каталог есть, но спрайт не загружен: нажмите «📂 svg-sprite.js» выше.' : '');
+    if (s && typeof s.svgSymbols === 'function') {
+      items.push({ type: 'header', title: 'Символы SVG-спрайта' });
+      s.svgSymbols().forEach(function (sym) {
+        items.push({ kind: 'symbol', id: sym, label: sym });
+      });
+    }
+    navData = items;
+    renderNav();
   }
 
-  function ready(){
-    refreshStatus(); buildNav(); home();
-  }
-
-  // ---------- инициализация ----------
-  el('q').addEventListener('input', function(e){ state.query = e.target.value; buildNav(); });
-  el('btnRetry').addEventListener('click', function(){
-    autoLoad('equipment-catalog.js', function(){
-      if (hasSprite()) { ready(); return; }
-      autoLoad('svg-sprite.js', ready);
+  function renderNav() {
+    var html = '';
+    var pendingHeader = null;
+    navData.forEach(function (it) {
+      if (it.type === 'header') { pendingHeader = it; return; }
+      var hay = (it.label + ' ' + it.id).toLowerCase();
+      if (query && hay.indexOf(query) === -1) return;
+      if (pendingHeader) { html += '<div class="nav-h">' + esc(pendingHeader.title) + '</div>'; pendingHeader = null; }
+      var active = selected && selected.kind === it.kind && selected.id === it.id;
+      html += '<div class="nav-i' + (active ? ' act' : '') +
+        '" data-kind="' + esc(it.kind) + '" data-id="' + esc(it.id) + '">' +
+        esc(it.label) + '</div>';
     });
+    $('nav').innerHTML = html || '<div class="nav-h">ничего не найдено</div>';
+  }
+
+  // ---------- карточки ----------
+  function labelsFor(dev) {
+    var l = [];
+    if (dev.category === 'rcd' || dev.category === 'rcbo') {
+      if (dev.rated_current) l.push(dev.rated_current + 'А');
+      if (dev.diff_current) l.push(dev.diff_current + 'мА');
+    } else if (dev.trip_characteristic && dev.rated_current) {
+      l.push(dev.trip_characteristic + dev.rated_current);
+    } else if (dev.rated_current) {
+      l.push(dev.rated_current + 'А');
+    }
+    return l;
+  }
+
+  function previewSvg(dev) {
+    var s = sb();
+    var scale = 4;
+    if (s && typeof s.renderDevice === 'function') {
+      try {
+        var w = Math.max(1, dev.width_modules || 1) * 17.5 * scale;
+        var h = 92 * scale;
+        var inner = s.renderDevice(dev, 0, 0, scale, { labels: labelsFor(dev) });
+        return '<svg xmlns="http://www.w3.org/2000/svg" width="' + (w + 16) +
+          '" height="' + (h + 16) + '" viewBox="-8 -8 ' + (w + 16) + ' ' + (h + 16) +
+          '">' + inner + '</svg>';
+      } catch (e) { /* ниже заглушка */ }
+    }
+    return '<div class="ph">символ недоступен</div>';
+  }
+
+  function previewSymbol(dev) {
+    var s = sb();
+    var sym = null;
+    if (s && typeof s.svgFor === 'function') {
+      try { sym = s.svgFor(dev); } catch (e) { sym = null; }
+    }
+    if (!sym || (s && typeof s.svgSymbols === 'function' &&
+        s.svgSymbols().indexOf(sym) === -1)) {
+      return '<div class="ph">символ недоступен</div>';
+    }
+    return '<svg width="300" height="230"><use href="#' + esc(sym) + '"></use></svg>';
+  }
+
+  var PROP_LABELS = {
+    id: 'ID', category: 'Категория', name: 'Название',
+    manufacturer: 'Производитель', series: 'Серия', poles: 'Полюса',
+    rated_current: 'Ном. ток, А', trip_characteristic: 'Характеристика',
+    rated_voltage: 'Напряжение, В', breaking_capacity: 'Откл. способность, кА',
+    diff_current: 'Диф. ток, мА', diff_type: 'Тип УЗО',
+    width_modules: 'Ширина, модулей', mounting: 'Монтаж',
+    standards: 'Стандарты', compatible_with: 'Совместимость',
+    recommended_for: 'Рекомендуется для', type: 'Тип', power_w: 'Мощность, Вт',
+    three_phase: 'Трёхфазный', current: 'Рабочий ток, А', hybrid: 'Гибридный',
+    kind: 'Тип линии', wet: 'Влажное помещение', cable_mm2: 'Кабель, мм²',
+    breaker_a: 'Автомат, А', characteristic: 'Характеристика',
+    rcd_diff: 'УЗО, мА', rcd_type: 'Тип УЗО', external: 'Внешнее'
+  };
+
+  function row(k, v) {
+    if (v === null || v === undefined || v === '') return '';
+    if (Array.isArray(v)) v = v.join(', ');
+    if (typeof v === 'object') v = JSON.stringify(v);
+    return '<tr><td>' + esc(PROP_LABELS[k] || k) + '</td><td>' + esc(v) + '</td></tr>';
+  }
+
+  function deviceHtml(dev) {
+    var s = sb();
+    var isExt = !!dev.external ||
+      String(dev.category || '').indexOf('ext_') === 0;
+    var preview = isExt ? previewSymbol(dev) : previewSvg(dev);
+    if (preview.indexOf('символ недоступен') !== -1 && !isExt) {
+      preview = previewSymbol(dev);
+    }
+    var sym = '—', symOk = false;
+    if (s && typeof s.svgFor === 'function') {
+      try { sym = s.svgFor(dev) || '—'; } catch (e) { sym = '—'; }
+      if (sym !== '—' && s.svgSymbols().indexOf(sym) !== -1) symOk = true;
+    }
+    var rows = '';
+    Object.keys(dev).forEach(function (k) {
+      if (k === 'rules') return;
+      rows += row(k, dev[k]);
+    });
+    return '<h2>' + esc(dev.name || dev.id) + '</h2>' +
+      '<div class="preview">' + preview + '</div>' +
+      '<table class="props">' + rows + '</table>' +
+      '<p class="meta">Символ SVG: ' + esc(sym) +
+      (symOk ? '' : ' (нет в спрайте — рисуется типовым блоком)') + '</p>' +
+      (dev.rules
+        ? '<h3>Правила валидации</h3><pre>' +
+          esc(JSON.stringify(dev.rules, null, 2)) + '</pre>'
+        : '');
+  }
+
+  function loadHtml(l) {
+    var rows = '';
+    Object.keys(l).forEach(function (k) { rows += row(k, l[k]); });
+    return '<h2>' + esc(l.name || l.id) + '</h2>' +
+      '<div class="preview ph2">типовая линия из каталога потребителей</div>' +
+      '<table class="props">' + rows + '</table>';
+  }
+
+  function symbolHtml(sym) {
+    var s = sb();
+    var used = [];
+    if (s && typeof s.svgCoverage === 'function') {
+      used = s.svgCoverage()
+        .filter(function (d) { return d.symbol === sym; })
+        .map(function (d) { return d.id; });
+    }
+    return '<h2>' + esc(sym) + '</h2>' +
+      '<div class="preview"><svg width="300" height="230">' +
+      '<use href="#' + esc(sym) + '"></use></svg></div>' +
+      (used.length
+        ? '<p>Назначен устройствам: ' + esc(used.join(', ')) + '</p>'
+        : '<p class="meta">Явно не назначен ни одному устройству каталога ' +
+          '(может использоваться как fallback).</p>');
+  }
+
+  function showItem(sel) {
+    var s = sb();
+    var detail = $('detail');
+    if (sel.kind === 'device') {
+      var dev = s.getById(sel.id);
+      detail.innerHTML = dev ? deviceHtml(dev) : '<p>Устройство не найдено.</p>';
+    } else if (sel.kind === 'load') {
+      var l = s.loadById(sel.id);
+      detail.innerHTML = l ? loadHtml(l) : '<p>Линия не найдена.</p>';
+    } else if (sel.kind === 'symbol') {
+      detail.innerHTML = symbolHtml(sel.id);
+    } else {
+      detail.innerHTML = '<p>Неизвестный тип элемента.</p>';
+    }
+  }
+
+  function showStart() {
+    var s = sb();
+    var detail = $('detail');
+    if (!haveCatalog) {
+      detail.innerHTML =
+        '<h2>ShieldBuilder — просмотр каталога и спрайта</h2>' +
+        '<p>Нажмите «📂 equipment-catalog.js» и выберите файл со своего ' +
+        'компьютера — страница не требует, чтобы файлы лежали рядом с HTML.</p>' +
+        '<p>Порядок подключения в основном приложении: equipment-catalog.js → ' +
+        'global-rules-loader.js → svg-sprite.js. Здесь загрузчик правил не ' +
+        'подключён — это чистый просмотрщик.</p>' +
+        '<p class="meta">Порядок выбора файлов здесь не важен: если спрайт ' +
+        'выбран раньше каталога, он подключится сразу после него.</p>';
+      return;
+    }
+    var missing = [];
+    if (s && typeof s.svgCoverage === 'function') {
+      missing = s.svgCoverage().filter(function (d) { return !d.symbol; });
+    }
+    var html = '<h2>Каталог загружен</h2><p>Выберите элемент слева.</p>';
+    if (haveSprite) {
+      html += '<p>Покрытие графикой: устройств без символа — ' +
+        missing.length + '.</p>';
+      if (missing.length) {
+        html += '<ul>' + missing.map(function (d) {
+          return '<li>' + esc(d.id) + '</li>';
+        }).join('') + '</ul>';
+      }
+    } else {
+      html += '<p>Спрайт не загружен: предпросмотр будет показан ' +
+        'типовым блоком.</p>';
+    }
+    detail.innerHTML = html;
+  }
+
+  // ---------- автозагрузка из папки ----------
+  function autoload() {
+    clearError();
+    var note = $('autoload-note');
+    note.textContent = '';
+    function tryFetch(name, onDone) {
+      return fetch(name + '?v=' + Date.now())
+        .then(function (r) {
+          if (!r.ok) throw new Error('HTTP ' + r.status);
+          return r.text();
+        })
+        .then(onDone)
+        .catch(function () {
+          note.textContent =
+            'Файлы не найдены автоматически (file://) — выберите их кнопками';
+        });
+    }
+    if (!haveCatalog) tryFetch('equipment-catalog.js', loadCatalog);
+    else if (!haveSprite) tryFetch('svg-sprite.js', loadSprite);
+    else note.textContent = 'Оба файла уже загружены';
+  }
+
+  // ---------- события ----------
+  $('file-catalog').addEventListener('change', function () {
+    readFile(this, loadCatalog);
   });
-  pick('fileCatalog', function(){
-    if (!hasCatalog()) { alert('Файл выполнен, но SB не появился. Убедитесь, что это equipment-catalog.js (v2).'); return; }
-    if (!hasSprite()) { refreshStatus(); buildNav(); home(); return; }
-    ready();
+  $('file-sprite').addEventListener('change', function () {
+    readFile(this, loadSprite);
   });
-  pick('fileSprite', function(){
-    if (!hasSprite()) { alert('Файл выполнен, но символы не найдены. Убедитесь, что это svg-sprite.js.'); return; }
-    ready();
+  $('autoload').addEventListener('click', autoload);
+  $('search').addEventListener('input', function () {
+    query = this.value.trim().toLowerCase();
+    renderNav();
+  });
+  $('nav').addEventListener('click', function (ev) {
+    var el = ev.target.closest('[data-kind]');
+    if (!el) return;
+    selected = {
+      kind: el.getAttribute('data-kind'),
+      id: el.getAttribute('data-id')
+    };
+    renderNav();
+    showItem(selected);
   });
 
-  ready();
+  updateBadges();
+  showStart();
 })();
+
 </script>
 </body>
 </html>
