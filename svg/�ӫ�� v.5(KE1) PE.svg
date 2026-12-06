@@ -1,0 +1,473 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Создано Microsoft Visio, экспорт SVG Провод v.5(KE1) PE.svg Page-1 -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events"
+		xmlns:v="http://schemas.microsoft.com/visio/2003/SVGExtensions/" width="1.48783in" height="2.24442in"
+		viewBox="0 0 107.123 161.599" xml:space="preserve" color-interpolation-filters="sRGB" onzoom="resetCoords()"
+		onscroll="resetCoords()" onload="initCoords(evt)" class="st7">
+	<v:documentProperties v:langID="1049" v:metric="true" v:viewMarkup="false"/>
+
+	<style type="text/css">
+	<![CDATA[
+		.st1 {fill:white;font-family:'Sans Serif';font-size:14;stroke:black;stroke-width:0.75}
+		.st2 {stroke:#000000;stroke-linecap:butt;stroke-width:6}
+		.st3 {fill:#ff0000;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
+		.st4 {fill:#9c4a09;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
+		.st5 {fill:#ffffff;font-family:Arial;font-size:0.833336em;font-stretch:condensed}
+		.st6 {fill:#ffff00;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75;visibility:hidden}
+		.st7 {fill:none;fill-rule:evenodd;font-size:12px;overflow:visible;stroke-linecap:square;stroke-miterlimit:3}
+	]]>
+	</style>
+
+	<g v:mID="0" v:index="1" v:groupContext="foregroundPage">
+		<title>Страница-1</title>
+		<v:pageProperties v:drawingScale="0.0393701" v:pageScale="0.0393701" v:drawingUnits="24" v:shadowOffsetX="8.50394"
+				v:shadowOffsetY="-8.50394"/>
+		<a xlink:href="#xlinkMenu1" onclick="showHyperlinks(evt, 'xlinkMenu1')" onmousemove="promptHyperlinks(evt)"
+				v:hyperlinks="url(#xlinkMenu1)">
+			<g id="group1-2" transform="translate(25.4616,-18)" v:mID="1" v:groupContext="group">
+				<v:custProps>
+					<v:cp v:nameU="Support" v:lbl="Поддержать проект"
+							v:prompt="Вы можете поддержать автора подпиской на ютуб канал, инстаграм или задонатив любую сумму. Спасибо за поддержку!!!"
+							v:type="1"
+							v:format="TimVisio;Сайт TimVisio;Сообщество ВК;ВК Донат;Канал Max;Магазин фигур №1;Магазин фигур №2;Дзен;RuTube;База ссылок TimVisio;Поддержать автора"
+							v:sortKey="1" v:ask="false" v:langID="1049" v:val="VT4(TimVisio)"/>
+					<v:cp v:nameU="Mark" v:lbl="Марка" v:prompt="Здесь Вы можете написать марку провода." v:type="0" v:sortKey="2"
+							v:ask="false" v:langID="1033"/>
+					<v:cp v:nameU="CrossSection" v:lbl="Сечение" v:prompt="Выберите сечение провода." v:type="1"
+							v:format="0,5;0,75;1;1,5;2,5;4;6;10;16;25;35;50" v:sortKey="3" v:ask="false" v:langID="1049"
+							v:val="VT4(1,5)"/>
+					<v:cp v:nameU="LabelShow" v:lbl="Показать/Скрыть маркировку"
+							v:prompt="Выберите показать или скрыть маркировку." v:type="1" v:format="Показать;Скрыть" v:sortKey="4"
+							v:ask="false" v:langID="1049" v:val="VT4(Показать)"/>
+					<v:cp v:nameU="LabelMove" v:lbl="Перемещение маркировки, поворот наконечника"
+							v:prompt="Вы можете включить перемещение маркировки и ручной поворот наконечника. После включения, выберите сам наконечник и появится желтый кружок за него и можно перемещать маркировку."
+							v:type="1" v:format="Вкл;Выкл" v:sortKey="5" v:ask="false" v:langID="1049" v:val="VT4(Выкл)"/>
+					<v:cp v:nameU="Label" v:lbl="Маркировка" v:prompt="Напишите текст маркировки." v:type="0" v:sortKey="6"
+							v:ask="false" v:langID="1033" v:val="VT4(1)"/>
+					<v:cp v:nameU="TipStart" v:lbl="Показать/Скрыть наконечник начало"
+							v:prompt="Вы можете показать или скрыть наконечник." v:type="1" v:format="Показать;Скрыть"
+							v:sortKey="7" v:ask="false" v:langID="1049" v:val="VT4(Показать)"/>
+					<v:cp v:nameU="TipEnd" v:lbl="Показать/Скрыть наконечник конец"
+							v:prompt="Вы можете показать или скрыть наконечник." v:type="1" v:format="Показать;Скрыть"
+							v:sortKey="8" v:ask="false" v:langID="1049" v:val="VT4(Показать)"/>
+					<v:cp v:nameU="TipColor" v:lbl="Цвет наконечника ручной выбор"
+							v:prompt="Выможете в ручную поменять цвет наконечника." v:type="1" v:format="Да;Нет" v:sortKey="9"
+							v:ask="false" v:langID="1049" v:val="VT4(Нет)"/>
+					<v:cp v:nameU="Length" v:lbl="Длина" v:prompt="Здесь отображается длина провода." v:type="2" v:ask="false"
+							v:langID="1049" v:val="VT0(3.5319839631279):21"/>
+					<v:cp v:nameU="IdColor" v:lbl="" v:prompt="" v:type="1" v:format="0;1;2;3;4;5;6;7;8;9;10;11" v:invis="true"
+							v:ask="false" v:langID="1049" v:cal="0" v:val="VT4(3)"/>
+					<v:cp v:nameU="TipStartSize" v:lbl="НШВИ Начало" v:prompt="Выбирите тип ншви." v:type="1" v:format="1;2"
+							v:sortKey="91" v:ask="false" v:langID="1049" v:val="VT4(1)"/>
+					<v:cp v:nameU="TipEndSize" v:lbl="НШВИ Конец" v:prompt="Выберите тип ншви." v:type="1" v:format="1;2"
+							v:sortKey="92" v:ask="false" v:langID="1033" v:val="VT4(1)"/>
+					<v:cp v:nameU="PatternGround" v:lbl="Узор земли" v:prompt="Выберите узор провода." v:type="1"
+							v:format="Поперек;Спираль;Вдоль" v:sortKey="93" v:ask="false" v:langID="1033" v:val="VT4(Спираль)"/>
+					<v:cp v:nameU="ColorTipMarking" v:lbl="Цветовая маркировка наконечников"
+							v:prompt="Выберите цветовую маркировку наконечников." v:type="1" v:format="IEK;KVT" v:sortKey="21"
+							v:ask="false" v:langID="1049" v:val="VT4(IEK)"/>
+				</v:custProps>
+				<v:userDefs>
+					<v:ud v:nameU="DXBegin" v:prompt="" v:val="VT0(0):1"/>
+					<v:ud v:nameU="DYBegin" v:prompt="" v:val="VT0(0.021700266709786):1"/>
+					<v:ud v:nameU="DXEnd" v:prompt="" v:val="VT0(0):1"/>
+					<v:ud v:nameU="DYEnd" v:prompt="" v:val="VT0(-0.02170013576611):1"/>
+					<v:ud v:nameU="BeginAngle" v:prompt="" v:val="VT0(1.5707963267949):32"/>
+					<v:ud v:nameU="EndAngle" v:prompt="" v:val="VT0(-1.5707963267949):32"/>
+					<v:ud v:nameU="IdColor" v:prompt="" v:val="VT4(3)"/>
+					<v:ud v:nameU="ColorList"
+							v:prompt="RGB(255,192,0);RGB(255,255,255);RGB(255,255,0);RGB(255,0,0);RGB(0,112,192);RGB(127,127,127);RGB(0,0,0);RGB(252,235,221);RGB(0,176,80);RGB(102,102,51);RGB(145,116,11);RGB(204,204,0)"
+							v:val="VT4(RGB(255,0,0))"/>
+					<v:ud v:nameU="CorrectColor" v:prompt="" v:val="VT4(RGB(255;0;0))"/>
+					<v:ud v:nameU="Length" v:prompt="" v:val="VT0(3.5319839631279):21"/>
+					<v:ud v:nameU="Support" v:prompt="" v:val="VT0(0):5"/>
+					<v:ud v:nameU="PatternGround" v:prompt="" v:val="VT0(0):26"/>
+					<v:ud v:nameU="ColorTipMarking" v:prompt="" v:val="VT0(0):26"/>
+					<v:ud v:nameU="ColorIEKKVT"
+							v:prompt="RGB(255,255,255);RGB(127,127,127);RGB(255,0,0);RGB(0,0,0);RGB(0,112,192);RGB(127,127,127);RGB(255,255,0);RGB(255,0,0);RGB(0,112,192);RGB(255,255,0);RGB(255,0,0);RGB(0,112,192)"
+							v:val="VT4(RGB(255,192,0);RGB(255,255,255);RGB(255,255,0);RGB(255,0,0);RGB(0,112,192);RGB(127,127,127);RGB(0,0,0);RGB(252,235,221);RGB(0,176,80);RGB(102,102,51);RGB(145,116,11);RGB(204,204,0))"/>
+				</v:userDefs>
+				<title>Провод v.5(KE1) PE</title>
+				<g id="shape1-3" v:mID="1" v:groupContext="groupContent">
+					<path d="M0 154.51 L0 67.1 A28.1001 28.1001 0 0 1 28.1 39 L28.1 39 A28.1001 28.1001 0 0 1 56.2 67.1 L56.2 154.51"
+							class="st2"/>
+				</g>
+				<g id="group2-6" transform="translate(-6.65929,-7.08661)" v:mID="2" v:groupContext="group">
+					<v:userDefs>
+						<v:ud v:nameU="Angle" v:prompt="" v:val="VT0(0):37"/>
+						<v:ud v:nameU="AngleMove" v:prompt="" v:val="VT0(0):26"/>
+						<v:ud v:nameU="TipSize" v:prompt="" v:val="VT0(1):26"/>
+					</v:userDefs>
+					<title>Лист.2</title>
+					<g id="group3-7" transform="translate(6.64792,-9.93813)" v:mID="3" v:groupContext="group">
+						<title>Лист.3</title>
+						<g id="shape4-8" v:mID="4" v:groupContext="shape">
+							<title>Лист.4</title>
+						</g>
+						<g id="shape5-9" v:mID="5" v:groupContext="shape">
+							<title>Лист.5</title>
+						</g>
+						<g id="shape6-10" v:mID="6" v:groupContext="shape">
+							<title>Лист.6</title>
+						</g>
+					</g>
+					<g id="shape7-11" v:mID="7" v:groupContext="shape">
+						<title>Лист.7</title>
+						<v:userDefs>
+							<v:ud v:nameU="Color" v:prompt="" v:val="VT0(0):26"/>
+						</v:userDefs>
+						<path d="M0 158.76 L13.32 158.76 L0 158.76 ZM0 141.76 L0 158.76 A2.83464 2.55037 -90 0 0 2.55 161.6 L10.48
+									 161.6 A3.14317 2.85833 0 0 0 13.32 158.76 L13.32 141.76 L0 141.76 Z" class="st3"/>
+					</g>
+					<a xlink:href="#xlinkMenu13" onclick="showHyperlinks(evt, 'xlinkMenu13')" onmousemove="promptHyperlinks(evt)"
+							v:hyperlinks="url(#xlinkMenu13)">
+						<g id="group8-14" transform="translate(-147.853,141.756) rotate(-90)" v:mID="8" v:groupContext="group">
+							<v:custProps>
+								<v:cp v:nameU="Support" v:lbl="Поддержать автора"
+										v:prompt="Вы можете поддержать автора подпиской на ютуб канал, инстаграм или задонатив любую сумму. Если Вам помогли фигуры в работе, в реализации ваших проектов, в учебе. Поддержите автора.Спасибо за поддержку!!!"
+										v:type="1" v:format="Instagram;Youtube;Donate Yoomoney;Donate QIWI;Donate PayPal"
+										v:ask="false" v:langID="1049"/>
+								<v:cp v:nameU="Label" v:lbl="Маркировка" v:prompt="Напечатайте тест маркировки." v:type="0"
+										v:ask="false" v:langID="1033" v:val="VT4(12345)"/>
+							</v:custProps>
+							<v:userDefs>
+								<v:ud v:nameU="Support" v:prompt="" v:val="VT0(0):26"/>
+								<v:ud v:nameU="Loc" v:prompt="" v:val="VT0(0):24"/>
+							</v:userDefs>
+							<title>KE1 Klemsan.194</title>
+							<g id="group9-15" v:mID="9" v:groupContext="group">
+								<title>Лист.9</title>
+								<g id="shape10-16" v:mID="10" v:groupContext="shape">
+									<title>Лист.10</title>
+									<v:userDefs>
+										<v:ud v:nameU="Label" v:prompt="" v:val="VT4(1)"/>
+									</v:userDefs>
+									<v:textBlock v:margins="rect(5,1.25,4,1.5)" v:tabSpace="42.5197"/>
+									<v:textRect cx="4.25197" cy="154.512" width="8.51" height="14.1732"/>
+									<rect x="0" y="147.425" width="8.50394" height="14.1732" class="st4"/>
+									<text x="1.99" y="158.01" class="st5" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>1</text>								</g>
+								<g id="shape11-19" v:mID="11" v:groupContext="shape" transform="translate(8.50394,0)">
+									<title>Лист.11</title>
+									<v:userDefs>
+										<v:ud v:nameU="Label" v:prompt="" v:val="VT4()"/>
+									</v:userDefs>
+									<v:textBlock v:margins="rect(5,1.25,4,1.5)" v:tabSpace="42.5197"/>
+									<v:textRect cx="4.25197" cy="154.512" width="8.51" height="14.1732"/>
+									<rect x="0" y="147.425" width="8.50394" height="14.1732" class="st6"/>
+								</g>
+								<g id="shape12-21" v:mID="12" v:groupContext="shape" transform="translate(17.0079,0)">
+									<title>Лист.12</title>
+									<v:userDefs>
+										<v:ud v:nameU="Label" v:prompt="" v:val="VT4()"/>
+									</v:userDefs>
+									<v:textBlock v:margins="rect(5,1.25,4,1.5)" v:tabSpace="42.5197"/>
+									<v:textRect cx="4.25197" cy="154.512" width="8.51" height="14.1732"/>
+									<rect x="0" y="147.425" width="8.50394" height="14.1732" class="st6"/>
+								</g>
+								<g id="shape13-23" v:mID="13" v:groupContext="shape" transform="translate(25.5118,0)">
+									<title>Лист.13</title>
+									<v:userDefs>
+										<v:ud v:nameU="Label" v:prompt="" v:val="VT4()"/>
+									</v:userDefs>
+									<v:textBlock v:margins="rect(5,1.25,4,1.5)" v:tabSpace="42.5197"/>
+									<v:textRect cx="4.25197" cy="154.512" width="8.51" height="14.1732"/>
+									<rect x="0" y="147.425" width="8.50394" height="14.1732" class="st6"/>
+								</g>
+								<g id="shape14-25" v:mID="14" v:groupContext="shape" transform="translate(34.0157,0)">
+									<title>Лист.14</title>
+									<v:userDefs>
+										<v:ud v:nameU="Label" v:prompt="" v:val="VT4()"/>
+									</v:userDefs>
+									<v:textBlock v:margins="rect(5,1.25,4,1.5)" v:tabSpace="42.5197"/>
+									<v:textRect cx="4.25197" cy="154.512" width="8.51" height="14.1732"/>
+									<rect x="0" y="147.425" width="8.50394" height="14.1732" class="st6"/>
+								</g>
+							</g>
+							<g id="shape8-27" v:mID="8" v:groupContext="groupContent"/>
+						</g>
+					</a>
+				</g>
+				<g id="group15-28" transform="translate(49.541,-7.08661)" v:mID="15" v:groupContext="group">
+					<v:userDefs>
+						<v:ud v:nameU="Angle" v:prompt="" v:val="VT0(0):37"/>
+						<v:ud v:nameU="AngleMove" v:prompt="" v:val="VT0(0):26"/>
+						<v:ud v:nameU="TipSize" v:prompt="" v:val="VT0(1):26"/>
+					</v:userDefs>
+					<title>Лист.15</title>
+					<g id="shape16-29" v:mID="16" v:groupContext="shape">
+						<title>Лист.16</title>
+						<v:userDefs>
+							<v:ud v:nameU="Color" v:prompt="" v:val="VT0(0):26"/>
+						</v:userDefs>
+						<path d="M0 158.76 L13.32 158.76 L0 158.76 ZM0 141.76 L0 158.76 A2.83464 2.55037 -90 0 0 2.55 161.6 L10.48
+									 161.6 A3.14317 2.85833 0 0 0 13.32 158.76 L13.32 141.76 L0 141.76 Z" class="st3"/>
+					</g>
+					<a xlink:href="#xlinkMenu31" onclick="showHyperlinks(evt, 'xlinkMenu31')" onmousemove="promptHyperlinks(evt)"
+							v:hyperlinks="url(#xlinkMenu31)">
+						<g id="group17-32" transform="translate(-147.853,141.756) rotate(-90)" v:mID="17" v:groupContext="group">
+							<v:custProps>
+								<v:cp v:nameU="Support" v:lbl="Поддержать автора"
+										v:prompt="Вы можете поддержать автора подпиской на ютуб канал, инстаграм или задонатив любую сумму. Если Вам помогли фигуры в работе, в реализации ваших проектов, в учебе. Поддержите автора.Спасибо за поддержку!!!"
+										v:type="1" v:format="Instagram;Youtube;Donate Yoomoney;Donate QIWI;Donate PayPal"
+										v:ask="false" v:langID="1049"/>
+								<v:cp v:nameU="Label" v:lbl="Маркировка" v:prompt="Напечатайте тест маркировки." v:type="0"
+										v:ask="false" v:langID="1033" v:val="VT4(12345)"/>
+							</v:custProps>
+							<v:userDefs>
+								<v:ud v:nameU="Support" v:prompt="" v:val="VT0(0):26"/>
+								<v:ud v:nameU="Loc" v:prompt="" v:val="VT0(0):24"/>
+							</v:userDefs>
+							<title>KE1 Klemsan.194</title>
+							<g id="group18-33" v:mID="18" v:groupContext="group">
+								<title>Лист.18</title>
+								<g id="shape19-34" v:mID="19" v:groupContext="shape">
+									<title>Лист.19</title>
+									<v:userDefs>
+										<v:ud v:nameU="Label" v:prompt="" v:val="VT4(1)"/>
+									</v:userDefs>
+									<v:textBlock v:margins="rect(5,1.25,4,1.5)" v:tabSpace="42.5197"/>
+									<v:textRect cx="4.25197" cy="154.512" width="8.51" height="14.1732"/>
+									<rect x="0" y="147.425" width="8.50394" height="14.1732" class="st4"/>
+									<text x="1.99" y="158.01" class="st5" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>1</text>								</g>
+								<g id="shape20-37" v:mID="20" v:groupContext="shape" transform="translate(8.50394,0)">
+									<title>Лист.20</title>
+									<v:userDefs>
+										<v:ud v:nameU="Label" v:prompt="" v:val="VT4()"/>
+									</v:userDefs>
+									<v:textBlock v:margins="rect(5,1.25,4,1.5)" v:tabSpace="42.5197"/>
+									<v:textRect cx="4.25197" cy="154.512" width="8.51" height="14.1732"/>
+									<rect x="0" y="147.425" width="8.50394" height="14.1732" class="st6"/>
+								</g>
+								<g id="shape21-39" v:mID="21" v:groupContext="shape" transform="translate(17.0079,0)">
+									<title>Лист.21</title>
+									<v:userDefs>
+										<v:ud v:nameU="Label" v:prompt="" v:val="VT4()"/>
+									</v:userDefs>
+									<v:textBlock v:margins="rect(5,1.25,4,1.5)" v:tabSpace="42.5197"/>
+									<v:textRect cx="4.25197" cy="154.512" width="8.51" height="14.1732"/>
+									<rect x="0" y="147.425" width="8.50394" height="14.1732" class="st6"/>
+								</g>
+								<g id="shape22-41" v:mID="22" v:groupContext="shape" transform="translate(25.5118,0)">
+									<title>Лист.22</title>
+									<v:userDefs>
+										<v:ud v:nameU="Label" v:prompt="" v:val="VT4()"/>
+									</v:userDefs>
+									<v:textBlock v:margins="rect(5,1.25,4,1.5)" v:tabSpace="42.5197"/>
+									<v:textRect cx="4.25197" cy="154.512" width="8.51" height="14.1732"/>
+									<rect x="0" y="147.425" width="8.50394" height="14.1732" class="st6"/>
+								</g>
+								<g id="shape23-43" v:mID="23" v:groupContext="shape" transform="translate(34.0157,0)">
+									<title>Лист.23</title>
+									<v:userDefs>
+										<v:ud v:nameU="Label" v:prompt="" v:val="VT4()"/>
+									</v:userDefs>
+									<v:textBlock v:margins="rect(5,1.25,4,1.5)" v:tabSpace="42.5197"/>
+									<v:textRect cx="4.25197" cy="154.512" width="8.51" height="14.1732"/>
+									<rect x="0" y="147.425" width="8.50394" height="14.1732" class="st6"/>
+								</g>
+							</g>
+							<g id="shape17-45" v:mID="17" v:groupContext="groupContent"/>
+						</g>
+					</a>
+				</g>
+			</g>
+		</a>
+	</g>
+	<g id="LocalMenus" v:groupContext="localMenu" transform="scale(0.75)" class="st1">
+		<g>
+			<svg id="xlinkMenu1" x="0" y="0" width="176" height="178" style="visibility:hidden" overflow="visible">
+				<rect x="-1000%" y="-1000%" width="2000%" height="2000%" opacity="0" pointer-events="visibleFill"
+						onmouseover="hideHyperlinks(evt, 'xlinkMenu1')"/>
+				<rect x="4" y="4" width="100%" height="100%" fill="#aaa" stroke="none"/>
+				<rect width="100%" height="100%"/>
+				<g style="fill:black;fill-opacity:1.0;stroke:none">
+					<a xlink:href="https://timvisio.ru/" xlink:title="Сайт TimVisio">
+						<text x="4" y="17">Сайт TimVisio</text>
+						<rect x="2" y="2" width="172" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+					<a xlink:href="https://vk.ru/visioforelectrician" xlink:title="Сообщество ВК">
+						<text x="4" y="34">Сообщество ВК</text>
+						<rect x="2" y="19" width="172" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+					<a xlink:href="https://vk.ru/donut/visioforelectrician" xlink:title="ВК Донат">
+						<text x="4" y="51">ВК Донат</text>
+						<rect x="2" y="36" width="172" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+					<a xlink:href="https://max.ru/visioforelectrician" xlink:title="Канал Max">
+						<text x="4" y="68">Канал Max</text>
+						<rect x="2" y="53" width="172" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+					<a xlink:href="https://timvisioshop.molz.io/" xlink:title="Магазин фигур №1">
+						<text x="4" y="85">Магазин фигур №1</text>
+						<rect x="2" y="70" width="172" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+					<a xlink:href="https://timvisioshop.ucoz.net/" xlink:title="Магазин фигур №2">
+						<text x="4" y="102">Магазин фигур №2</text>
+						<rect x="2" y="87" width="172" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+					<a xlink:href="https://dzen.ru/timvisio" xlink:title="Дзен">
+						<text x="4" y="119">Дзен</text>
+						<rect x="2" y="104" width="172" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+					<a xlink:href="https://rutube.ru/channel/23916646/" xlink:title="RuTube">
+						<text x="4" y="136">RuTube</text>
+						<rect x="2" y="121" width="172" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+					<a xlink:href="https://vk.ru/wall-192369772_11529" xlink:title="База ссылок TimVisio">
+						<text x="4" y="153">База ссылок TimVisio</text>
+						<rect x="2" y="138" width="172" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+					<a xlink:href="https://yoomoney.ru/to/4100111902821908" xlink:title="Поддержать автора">
+						<text x="4" y="170">Поддержать автора</text>
+						<rect x="2" y="155" width="172" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+				</g>
+			</svg>
+		</g>
+		<g>
+			<svg id="xlinkMenu13" x="0" y="0" width="150" height="59" style="visibility:hidden" overflow="visible">
+				<rect x="-1000%" y="-1000%" width="2000%" height="2000%" opacity="0" pointer-events="visibleFill"
+						onmouseover="hideHyperlinks(evt, 'xlinkMenu13')"/>
+				<rect x="4" y="4" width="100%" height="100%" fill="#aaa" stroke="none"/>
+				<rect width="100%" height="100%"/>
+				<g style="fill:black;fill-opacity:1.0;stroke:none">
+					<a xlink:href="https://yoomoney.ru/to/4100111902821908" xlink:title="Поддержать автора">
+						<text x="4" y="17">Поддержать автора</text>
+						<rect x="2" y="2" width="146" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+					<a xlink:href="https://www.youtube.com/channel/UCUBH16dvktRmQHLWxHKe6nA" xlink:title="Канал автора">
+						<text x="4" y="34">Канал автора</text>
+						<rect x="2" y="19" width="146" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+					<a xlink:href="https://www.instagram.com/timvisio/" xlink:title="Инстаграм автора">
+						<text x="4" y="51">Инстаграм автора</text>
+						<rect x="2" y="36" width="146" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+				</g>
+			</svg>
+		</g>
+		<g>
+			<svg id="xlinkMenu31" x="0" y="0" width="150" height="59" style="visibility:hidden" overflow="visible">
+				<rect x="-1000%" y="-1000%" width="2000%" height="2000%" opacity="0" pointer-events="visibleFill"
+						onmouseover="hideHyperlinks(evt, 'xlinkMenu31')"/>
+				<rect x="4" y="4" width="100%" height="100%" fill="#aaa" stroke="none"/>
+				<rect width="100%" height="100%"/>
+				<g style="fill:black;fill-opacity:1.0;stroke:none">
+					<a xlink:href="https://yoomoney.ru/to/4100111902821908" xlink:title="Поддержать автора">
+						<text x="4" y="17">Поддержать автора</text>
+						<rect x="2" y="2" width="146" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+					<a xlink:href="https://www.youtube.com/channel/UCUBH16dvktRmQHLWxHKe6nA" xlink:title="Канал автора">
+						<text x="4" y="34">Канал автора</text>
+						<rect x="2" y="19" width="146" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+					<a xlink:href="https://www.instagram.com/timvisio/" xlink:title="Инстаграм автора">
+						<text x="4" y="51">Инстаграм автора</text>
+						<rect x="2" y="36" width="146" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+				</g>
+			</svg>
+		</g>
+	</g>
+	<script type="text/ecmascript"><![CDATA[
+// Global Variables
+var scale;
+var transX;
+var transY;
+var svgDoc;
+var svgSVGObj;
+
+// initializeVariables
+function initCoords(evt) {
+	var directTarget = evt.getTarget();
+	if( directTarget.getNodeType() != 9 ) // if not DOCUMENT_NODE
+		svgDoc = directTarget.getOwnerDocument();
+	else
+		svgDoc = directTarget;
+	
+	svgSVGObj = svgDoc.getDocumentElement();
+	resetCoords();
+}
+
+//get current zoom and pan values
+function resetCoords() {
+	scale = svgSVGObj.getCurrentScale();
+	var trans = svgSVGObj.getCurrentTranslate();
+	transX = trans.getX();
+	transY = trans.getY();
+}
+
+// Position and show hyperlinks menu
+function showHyperlinks(evt, MenuID){
+	var menu = svgDoc.getElementById(MenuID);
+	menu.setAttribute('style', 'visibility:visible');
+	var	menuParent = menu.getParentNode();
+	var newScale = 1 / parseFloat(scale);
+	var newTranslateX = (evt.clientX - 4 - transX) * newScale;
+	var newTranslateY = (evt.clientY - 4 - transY) * newScale;
+	newtransform = "translate(" + newTranslateX + " " + newTranslateY + ") " + "scale(" + newScale + ")";
+	menuParent.setAttribute('transform', newtransform);
+}
+
+// Hide hyperlinks menu
+function hideHyperlinks(evt, MenuID){
+	var menu = svgDoc.getElementById(MenuID);
+	menu.setAttribute('style', 'visibility:hidden');
+}
+
+// Update status line for hyperlinks
+function promptHyperlinks(evt){
+	status="Multiple hyperlinks";
+}
+
+]]>	</script>
+</svg>

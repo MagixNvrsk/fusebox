@@ -1,0 +1,457 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Создано Microsoft Visio, экспорт SVG ВД-100N 2P ROxima EKF.svg Page-1 -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events"
+		xmlns:v="http://schemas.microsoft.com/visio/2003/SVGExtensions/" width="1.91593in" height="3.69939in"
+		viewBox="0 0 137.947 266.356" xml:space="preserve" color-interpolation-filters="sRGB" onzoom="resetCoords()"
+		onscroll="resetCoords()" onload="initCoords(evt)" class="st21">
+	<v:documentProperties v:langID="1049" v:metric="true" v:viewMarkup="false"/>
+
+	<style type="text/css">
+	<![CDATA[
+		.st1 {fill:white;font-family:'Sans Serif';font-size:14;stroke:black;stroke-width:0.75}
+		.st2 {fill:#ffffff;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
+		.st3 {fill:none}
+		.st4 {stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.25}
+		.st5 {fill:#00b050;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.1}
+		.st6 {fill:#7f7f7f;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.5}
+		.st7 {stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.5}
+		.st8 {fill:#ff0000;stroke:none;stroke-linecap:butt;stroke-width:0.0283465}
+		.st9 {fill:#000000;fill-opacity:0.2;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.5}
+		.st10 {fill:none;stroke:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
+		.st11 {fill:#000000;font-family:Arial;font-size:0.833336em}
+		.st12 {font-size:0.599989em}
+		.st13 {fill:#000000;stroke:none;stroke-linecap:butt;stroke-width:0.0298251}
+		.st14 {fill:#000000;font-family:Arial;font-size:0.333344em}
+		.st15 {fill:#000000;font-family:Arial;font-size:0.354172em}
+		.st16 {fill:#ffffff;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.25}
+		.st17 {fill:#000000;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.25}
+		.st18 {fill:#000000;stroke:none;stroke-linecap:butt;stroke-width:0.999999}
+		.st19 {fill:#ffffff;font-family:Arial;font-size:0.499992em}
+		.st20 {fill:#7f7f7f}
+		.st21 {fill:none;fill-rule:evenodd;font-size:12px;overflow:visible;stroke-linecap:square;stroke-miterlimit:3}
+	]]>
+	</style>
+
+	<g v:mID="0" v:index="1" v:groupContext="foregroundPage">
+		<title>Страница-1</title>
+		<v:pageProperties v:drawingScale="0.0393701" v:pageScale="0.0393701" v:drawingUnits="24" v:shadowOffsetX="8.50394"
+				v:shadowOffsetY="-8.50394"/>
+		<a xlink:href="#xlinkMenu1" onclick="showHyperlinks(evt, 'xlinkMenu1')" onmousemove="promptHyperlinks(evt)"
+				v:hyperlinks="url(#xlinkMenu1)">
+			<g id="group1-2" transform="translate(18.375,-18.375)" v:mID="1" v:groupContext="group">
+				<v:custProps>
+					<v:cp v:nameU="Support" v:lbl="Поддержать автора"
+							v:prompt="Вы можете поддержать автора подпиской на ютуб канал, инстаграм или задонатив любую сумму. Если Вам помогли фигуры в работе, в реализации ваших проектов, в учебе. Поддержите автора.Спасибо за поддержку!!!"
+							v:type="1"
+							v:format="TimVisio;Сайт TimVisio;Сообщество ВК;ВК Донат;Канал Max;Магазин фигур №1;Магазин фигур №2;Дзен;RuTube;База ссылок TimVisio;Поддержать автора"
+							v:invis="false" v:ask="false" v:langID="1033" v:val="VT4(TimVisio)"/>
+					<v:cp v:nameU="Type" v:lbl="Тип" v:prompt="Выберите тип вдт." v:type="1" v:format="A;AC;AC S" v:ask="false"
+							v:langID="1033" v:val="VT4(A)"/>
+					<v:cp v:nameU="Leakage" v:lbl="Дифферинциальный ток" v:prompt="Выберите дифференциальный ток вдт." v:type="1"
+							v:format="10mA;30mA;100mA;300mA" v:ask="false" v:langID="1033" v:val="VT4(10mA)"/>
+					<v:cp v:nameU="Nominal" v:lbl="Номинал" v:prompt="Выберите номинал вдт." v:type="1" v:format="16A;25A;32A"
+							v:ask="false" v:langID="1033" v:val="VT4(16A)"/>
+					<v:cp v:nameU="Switch" v:lbl="Положение тумблера" v:prompt="Выберите положение тумблера." v:type="1"
+							v:format="On;Off" v:invis="false" v:ask="false" v:langID="1049" v:val="VT4(Off)"/>
+					<v:cp v:nameU="Name" v:lbl="Наименование" v:prompt="Наименование оборудования." v:type="0" v:invis="false"
+							v:ask="false" v:langID="1049"
+							v:val="VT4(Выключатель дифференциального тока ВД-100N 2P 16A 10mA  тип A PROxima EKF)"/>
+					<v:cp v:nameU="Article" v:lbl="Артикул" v:prompt="Артикул оборудования." v:type="0" v:invis="false"
+							v:ask="false" v:langID="1049" v:val="VT4(E1026MA1610)"/>
+					<v:cp v:nameU="TVCPrefix" v:lbl="Префикс" v:prompt="Префикс контакта" v:type="0" v:invis="true" v:ask="false"
+							v:langID="1049" v:val="VT4(.)"/>
+					<v:cp v:nameU="TVC1" v:lbl="Контакт1" v:prompt="Номер контакта" v:type="0" v:invis="true" v:ask="false"
+							v:langID="1049" v:val="VT4(1)"/>
+					<v:cp v:nameU="TVC2" v:lbl="Контакт2" v:prompt="Номер контакта" v:type="0" v:invis="true" v:ask="false"
+							v:langID="1049" v:val="VT4(2)"/>
+					<v:cp v:nameU="TVC3" v:lbl="Контакт3" v:prompt="Номер контакта" v:type="0" v:invis="true" v:ask="false"
+							v:langID="1033" v:val="VT4(N)"/>
+					<v:cp v:nameU="TVC4" v:lbl="Контакт4" v:prompt="Номер контакта" v:type="0" v:invis="true" v:ask="false"
+							v:langID="1033" v:val="VT4(N)"/>
+				</v:custProps>
+				<v:userDefs>
+					<v:ud v:nameU="Support" v:prompt="" v:val="VT0(0):5"/>
+					<v:ud v:nameU="AntiScale" v:prompt="" v:val="VT0(1):26"/>
+					<v:ud v:nameU="Scale" v:prompt="" v:val="VT0(1):26"/>
+					<v:ud v:nameU="TextSize" v:prompt="" v:val="VT0(1):26"/>
+					<v:ud v:nameU="Name" v:prompt=""
+							v:val="VT4(Выключатель дифференциального тока ВД-100N 2P 16A 10mA  тип A PROxima EKF)"/>
+					<v:ud v:nameU="Article" v:prompt="" v:val="VT4(E1026MA1610)"/>
+				</v:userDefs>
+				<title>ВД-100N 2P ROxima EKF</title>
+				<g id="shape2-3" v:mID="2" v:groupContext="shape">
+					<title>Лист.2</title>
+					<rect x="0" y="36.75" width="101.197" height="229.606" class="st2"/>
+				</g>
+				<g id="shape3-5" v:mID="3" v:groupContext="shape" transform="translate(55.5591,-98.6456)">
+					<title>Лист.3</title>
+					<path d="M2.62 260.4 L4.89 260.4 L4.89 256.72 L2.62 256.72 L2.62 260.4 ZM22.07 258.99 A6.51968 1.07716 -180 1
+								 0 9.03 258.99 A6.51968 1.07716 -180 1 0 22.07 258.99 ZM27.71 261.11 L36.5 261.11 L36.5 256.86 L27.71
+								 256.86 L27.71 261.11 ZM29.27 251.05 L34.94 251.05 L34.94 245.38 L29.27 245.38 L29.27 251.05 Z"
+							class="st3"/>
+					<path d="M-0 248.21 L2.13 248.21" class="st4"/>
+					<path d="M-0 249.28 L-0 247.15" class="st4"/>
+					<path d="M3.76 256.72 L3.76 253.03 L1.49 245.66" class="st4"/>
+					<path d="M2.62 260.4 L4.89 260.4 L4.89 256.72 L2.62 256.72 L2.62 260.4" class="st4"/>
+					<path d="M3.76 260.4 L3.76 261.82 L12.26 261.82" class="st4"/>
+					<path d="M3.76 245.95 L3.76 243.68 L6.02 243.68 L6.02 256.72 L18.84 256.72" class="st4"/>
+					<path d="M6.02 248.21 L8.15 248.21" class="st4"/>
+					<path d="M22.07 258.99 A6.51968 1.07716 -180 1 0 9.03 258.99 A6.51968 1.07716 -180 1 0 22.07 258.99"
+							class="st4"/>
+					<path d="M12.26 266.36 L12.26 256.72 L9.51 245.66" class="st4"/>
+					<path d="M9.64 248.21 L11.76 248.21" class="st4"/>
+					<path d="M11.2 245.66 L13.32 245.66" class="st4"/>
+					<path d="M12.26 242.55 L12.26 245.66" class="st4"/>
+					<path d="M13.25 248.21 L15.38 248.21" class="st4"/>
+					<path d="M18.84 266.36 L18.84 256.72 L16.09 245.66" class="st4"/>
+					<path d="M16.87 248.21 L18.99 248.21" class="st4"/>
+					<path d="M17.77 245.66 L19.9 245.66" class="st4"/>
+					<path d="M18.84 242.55 L18.84 245.66" class="st4"/>
+					<path d="M20.48 248.21 L22.61 248.21" class="st4"/>
+					<path d="M24.09 248.21 L26.22 248.21" class="st4"/>
+					<path d="M22.46 260.83 L22.46 262.95 L25.3 262.95 L25.3 259.55 L27.71 259.55" class="st4"/>
+					<path d="M22.46 257.14 L22.46 255.02 L25.3 255.02 L25.3 258.42 L27.71 258.42" class="st4"/>
+					<path d="M27.71 248.21 L36.5 248.21" class="st4"/>
+					<path d="M27.71 261.11 L36.5 261.11 L36.5 256.86 L27.71 256.86 L27.71 261.11" class="st4"/>
+					<path d="M27.71 258.99 L29.98 258.99" class="st4"/>
+					<path d="M29.27 251.05 L34.94 251.05 L34.94 245.38 L29.27 245.38 L29.27 251.05" class="st4"/>
+					<path d="M29.98 259.69 L29.98 258.28" class="st4"/>
+					<path d="M32.1 245.38 L32.1 256.72" class="st4"/>
+					<path d="M36.5 249.28 L36.5 247.15" class="st4"/>
+				</g>
+				<g id="shape4-35" v:mID="4" v:groupContext="shape" transform="translate(66.4724,-141.732)">
+					<title>Лист.4</title>
+					<rect x="0" y="262.104" width="18.4252" height="4.25197" class="st5"/>
+				</g>
+				<g id="shape5-37" v:mID="5" v:groupContext="shape" transform="translate(10.5512,-153.687)">
+					<title>Лист.5</title>
+					<ellipse cx="14.6772" cy="257.852" rx="14.6772" ry="8.50394" class="st6"/>
+				</g>
+				<g id="shape6-39" v:mID="6" v:groupContext="shape" transform="translate(21.2913,-157.214)">
+					<title>Лист.6</title>
+					<path d="M4.72 256.4 L3.15 256.4 L0 256.4 L0 257.98 L3.15 257.98 L3.15 266.36 L4.72 266.36 L4.72 257.98 L7.87
+								 257.98 L7.87 256.4 L4.72 256.4 Z" class="st6"/>
+				</g>
+				<g id="shape7-41" v:mID="7" v:groupContext="shape" transform="translate(0.0708579,-11.9056)">
+					<title>Лист.7</title>
+					<path d="M93.97 257.91 L93.97 265 L88.3 265 L88.3 257.91 L93.97 257.91 ZM12.76 257.91 L12.76 265 L7.09 265 L7.09
+								 257.91 L12.76 257.91 ZM3.19 200.66 L3.19 167.21 L47.13 167.21 L47.13 200.66 L3.19 200.66 ZM7.09
+								 69.01 L7.09 61.92 L12.76 61.92 L12.76 69.01 L7.09 69.01 ZM88.3 69.01 L88.3 61.92 L93.97 61.92 L93.97
+								 69.01 L88.3 69.01 Z" class="st3"/>
+					<path d="M93.97 257.91 L93.97 265 L88.3 265 L88.3 257.91 L93.97 257.91" class="st7"/>
+					<path d="M0.14 266.36 L100.91 266.36" class="st7"/>
+					<path d="M12.76 257.91 L12.76 265 L7.09 265 L7.09 257.91 L12.76 257.91" class="st7"/>
+					<path d="M0.14 256.44 L100.91 256.44" class="st7"/>
+					<path d="M84.76 253.6 L97.51 253.6 L97.51 240.84 L100.91 240.84" class="st7"/>
+					<path d="M67.04 253.6 L67.04 253.6 L54.28 253.6 L34.02 253.6" class="st7"/>
+					<path d="M0.14 240.84 L3.54 240.84 L3.54 253.6 L16.3 253.6 L16.3 253.6" class="st7"/>
+					<path d="M100.91 227.24 L0.14 227.24" class="st7"/>
+					<path d="M3.19 200.66 L3.19 167.21 L47.13 167.21 L47.13 200.66 L3.19 200.66" class="st7"/>
+					<path d="M100.77 99.68 L0 99.68" class="st7"/>
+					<path d="M16.3 73.32 L3.54 73.32 L3.54 86.07 L0.14 86.07" class="st7"/>
+					<path d="M34.02 73.32 L34.02 73.32 L54.28 73.32 L67.04 73.32" class="st7"/>
+					<path d="M100.91 86.07 L97.51 86.07 L97.51 73.32 L84.76 73.32 L84.76 73.32" class="st7"/>
+					<path d="M7.09 69.01 L7.09 61.92 L12.76 61.92 L12.76 69.01 L7.09 69.01" class="st7"/>
+					<path d="M88.3 69.01 L88.3 61.92 L93.97 61.92 L93.97 69.01 L88.3 69.01" class="st7"/>
+					<path d="M100.91 70.48 L0.14 70.48" class="st7"/>
+					<path d="M100.91 60.56 L0.14 60.56" class="st7"/>
+				</g>
+				<g id="shape8-60" v:mID="8" v:groupContext="shape" transform="translate(54.7087,-160.228)">
+					<title>Лист.8</title>
+					<path d="M5.94 255.55 L7.76 255.55 C7.07 257.19 6.31 258.88 4.29 261.46 C4.28 261.47 4.28 261.48 4.25 261.48
+								 C4.23 261.49 4.18 261.45 4.18 261.43 C4.17 261.4 4.18 261.4 4.18 261.39 C5.6 259.02 5.8 257.06 5.94
+								 255.55 ZM9.04 255.57 L10.82 255.57 L10.82 257.35 C7.64 258.97 4.27 262.34 1.98 264.49 C1.96 264.5
+								 1.93 264.55 1.91 264.55 C1.88 264.55 1.87 264.54 1.85 264.53 L1.85 264.53 C1.85 264.53 1.85 264.52
+								 1.85 264.52 C1.85 264.52 1.84 264.52 1.84 264.52 L1.84 264.52 C1.83 264.5 1.82 264.48 1.82 264.46
+								 C1.82 264.44 1.87 264.41 1.88 264.39 C4.03 262.1 7.41 258.74 9.04 255.57 ZM4.96 262.18 C4.95 262.18
+								 4.96 262.18 4.93 262.18 C4.91 262.18 4.87 262.13 4.88 262.1 C4.88 262.08 4.88 262.08 4.89 262.06
+								 C7.49 260.05 9.17 259.29 10.82 258.6 L10.82 260.43 C9.3 260.56 7.34 260.76 4.96 262.18 ZM10.65 263.02
+								 C9.42 262.38 8.02 262.02 6.53 262.02 C6.34 262.02 6.16 262.03 5.97 262.04 C5.96 262.04 5.95 262.04
+								 5.94 262.03 C5.9 262.01 5.9 261.96 5.92 261.93 C5.93 261.93 5.93 261.92 5.94 261.91 L5.96 261.91
+								 C7.71 261.34 9.37 261.4 10.82 261.49 L10.82 263.1 C10.76 263.07 10.71 263.04 10.65 263.02 ZM3.23
+								 255.55 L4.84 255.55 C4.94 257 5 258.65 4.43 260.4 L4.42 260.42 C4.42 260.43 4.41 260.43 4.4 260.44
+								 C4.37 260.46 4.33 260.46 4.31 260.43 C4.3 260.41 4.3 260.4 4.29 260.39 C4.31 260.2 4.31 260.02 4.31
+								 259.83 C4.31 258.35 3.95 256.95 3.32 255.72 C3.29 255.66 3.26 255.61 3.23 255.55 ZM0 266.36 L12.61
+								 266.36 L12.61 253.74 L0 253.74 L0 266.36 Z" class="st8"/>
+				</g>
+				<g id="shape9-62" v:mID="9" v:groupContext="shape" transform="translate(16.3701,-24.6615)">
+					<title>Лист.9</title>
+					<path d="M68.46 86.08 A8.85827 8.85827 0 0 1 59.6 94.93 A8.85827 8.85827 0 0 1 50.74 86.07 L50.74 98.83 L68.46
+								 98.83 L68.46 86.08 ZM17.72 86.08 A8.85827 8.85827 0 0 1 8.86 94.93 A8.85827 8.85827 0 0 1 0 86.07
+								 L0 98.83 L17.72 98.83 L17.72 86.08 ZM50.74 266.35 A8.85827 8.85827 0 0 1 59.6 257.5 A8.85827 8.85827
+								 0 0 1 68.46 266.36 L68.46 253.6 L50.74 253.6 L50.74 266.35 ZM0 266.35 A8.85827 8.85827 0 0 1 8.86
+								 257.5 A8.85827 8.85827 0 0 1 17.72 266.36 L17.72 253.6 L0 253.6 L0 266.35 Z" class="st9"/>
+				</g>
+				<g id="shape10-64" v:mID="10" v:groupContext="shape" transform="translate(60.874,-69.2913)">
+					<title>Лист.10</title>
+					<desc>In I∆</desc>
+					<v:textBlock v:margins="rect(0,0,0,0)" v:tabSpace="42.5197"/>
+					<v:textRect cx="15.8468" cy="256.356" width="31.7" height="20"/>
+					<rect x="0" y="246.356" width="31.6937" height="20" class="st10"/>
+					<text x="0" y="253.86" class="st11" v:langID="1033"><v:paragraph v:spLine="-1"/><v:tabList/>In 16A<v:newlineChar/><tspan
+								x="0" dy="1.667em" class="st12">I</tspan><tspan class="st12">∆ </tspan><tspan class="st12">10mA</tspan></text>				</g>
+				<g id="shape11-70" v:mID="11" v:groupContext="shape" transform="translate(62.6946,-55.1122)">
+					<title>Лист.11</title>
+					<path d="M9.24 260.35 C9.41 260.56 9.65 260.67 9.94 260.67 C10.17 260.67 10.35 260.61 10.5 260.49 C10.65 260.37
+								 10.76 260.2 10.83 259.97 C10.91 259.75 10.94 259.46 10.94 259.1 C10.94 258.79 10.92 258.55 10.87
+								 258.37 C10.83 258.19 10.77 258.04 10.69 257.91 C10.61 257.79 10.5 257.69 10.38 257.62 C10.25 257.56
+								 10.11 257.53 9.94 257.53 C9.72 257.53 9.53 257.58 9.39 257.7 C9.24 257.82 9.13 258 9.05 258.22 C8.98
+								 258.44 8.94 258.73 8.94 259.1 C8.94 259.68 9.04 260.09 9.24 260.35 ZM9.52 258.06 C9.63 257.91 9.76
+								 257.84 9.94 257.84 C10.12 257.84 10.26 257.92 10.38 258.09 C10.5 258.26 10.56 258.59 10.56 259.1
+								 C10.56 259.6 10.5 259.94 10.38 260.11 C10.26 260.28 10.12 260.36 9.94 260.36 C9.77 260.36 9.62 260.28
+								 9.5 260.11 C9.39 259.94 9.33 259.61 9.33 259.1 C9.33 258.59 9.39 258.25 9.52 258.06 ZM6.27 260.35
+								 C6.44 260.56 6.68 260.67 6.97 260.67 C7.2 260.67 7.38 260.61 7.53 260.49 C7.68 260.37 7.79 260.2
+								 7.86 259.97 C7.94 259.75 7.97 259.46 7.97 259.1 C7.97 258.79 7.95 258.55 7.9 258.37 C7.86 258.19
+								 7.8 258.04 7.72 257.91 C7.64 257.79 7.53 257.69 7.41 257.62 C7.28 257.56 7.14 257.53 6.97 257.53
+								 C6.75 257.53 6.56 257.58 6.42 257.7 C6.27 257.82 6.16 258 6.08 258.22 C6.01 258.44 5.97 258.73 5.97
+								 259.1 C5.97 259.68 6.07 260.09 6.27 260.35 ZM6.55 258.06 C6.66 257.91 6.79 257.84 6.97 257.84 C7.14
+								 257.84 7.29 257.92 7.41 258.09 C7.53 258.26 7.59 258.59 7.59 259.1 C7.59 259.6 7.53 259.94 7.41
+								 260.11 C7.29 260.28 7.15 260.36 6.97 260.36 C6.8 260.36 6.65 260.28 6.53 260.11 C6.42 259.94 6.36
+								 259.61 6.36 259.1 C6.36 258.59 6.42 258.25 6.55 258.06 ZM3.3 260.35 C3.47 260.56 3.71 260.67 4 260.67
+								 C4.23 260.67 4.41 260.61 4.56 260.49 C4.71 260.37 4.82 260.2 4.89 259.97 C4.97 259.75 5 259.46 5
+								 259.1 C5 258.79 4.98 258.55 4.93 258.37 C4.89 258.19 4.83 258.04 4.75 257.91 C4.67 257.79 4.56 257.69
+								 4.44 257.62 C4.31 257.56 4.17 257.53 4 257.53 C3.78 257.53 3.59 257.58 3.45 257.7 C3.3 257.82 3.19
+								 258 3.11 258.22 C3.04 258.44 3 258.73 3 259.1 C3 259.68 3.1 260.09 3.3 260.35 ZM3.58 258.06 C3.69
+								 257.91 3.82 257.84 4 257.84 C4.17 257.84 4.32 257.92 4.44 258.09 C4.56 258.26 4.62 258.59 4.62 259.1
+								 C4.62 259.6 4.56 259.94 4.44 260.11 C4.32 260.28 4.18 260.36 4 260.36 C3.83 260.36 3.68 260.28 3.56
+								 260.11 C3.45 259.94 3.39 259.61 3.39 259.1 C3.39 258.59 3.45 258.25 3.58 258.06 ZM1.7 257.73 C1.55
+								 257.59 1.35 257.53 1.11 257.53 C0.78 257.53 0.52 257.64 0.33 257.88 C0.11 258.15 0 258.58 0 259.18
+								 C0 259.71 0.1 260.09 0.3 260.32 C0.5 260.55 0.75 260.67 1.07 260.67 C1.25 260.67 1.42 260.62 1.56
+								 260.54 C1.71 260.45 1.83 260.32 1.91 260.15 C1.99 259.99 2.03 259.81 2.03 259.62 C2.03 259.32 1.94
+								 259.08 1.77 258.9 C1.59 258.71 1.38 258.62 1.12 258.62 C0.98 258.62 0.84 258.65 0.71 258.72 C0.58
+								 258.79 0.47 258.89 0.37 259.03 C0.38 258.72 0.41 258.48 0.48 258.32 C0.55 258.15 0.64 258.02 0.76
+								 257.94 C0.86 257.87 0.96 257.83 1.08 257.83 C1.23 257.83 1.36 257.89 1.46 258 C1.53 258.06 1.57
+								 258.17 1.61 258.32 L1.98 258.29 C1.95 258.05 1.86 257.86 1.7 257.73 ZM0.61 259.14 C0.73 259.01 0.88
+								 258.95 1.05 258.95 C1.22 258.95 1.37 259.01 1.48 259.14 C1.59 259.26 1.65 259.43 1.65 259.64 C1.65
+								 259.86 1.59 260.04 1.48 260.17 C1.36 260.29 1.22 260.36 1.06 260.36 C0.95 260.36 0.85 260.33 0.75
+								 260.26 C0.65 260.2 0.57 260.11 0.52 259.99 C0.46 259.87 0.43 259.75 0.43 259.62 C0.43 259.42 0.49
+								 259.26 0.61 259.14 ZM21.36 153.42 C21.03 153.87 20.75 154.18 20.06 154.26 L19.07 154.26 C19.07 153.38
+								 19.07 152.5 19.07 151.62 L16.28 151.62 L16.28 155.71 C16.28 157.15 16.59 157.82 16.95 158.24 L19.07
+								 158.24 L19.07 155.24 L19.63 155.24 C20.44 155.29 20.73 155.62 21.08 156.09 L22.72 158.24 L25.51
+								 158.24 L23 154.94 L25.51 151.62 L22.72 151.62 L21.36 153.42 ZM28.98 158.24 C28.98 157.24 28.98 156.24
+								 28.98 155.24 L33.5 155.24 L33.5 154.26 L28.98 154.26 L28.98 152.6 L33.97 152.6 L33.97 151.62 L26.19
+								 151.62 L26.19 155.71 C26.19 157.15 26.5 157.82 26.86 158.24 L28.98 158.24 ZM15.33 151.62 L7.55 151.62
+								 L7.55 155.71 C7.55 157.15 7.86 157.82 8.22 158.24 L15.33 158.24 L15.33 157.27 L10.34 157.27 L10.34
+								 155.24 L14.86 155.24 L14.86 154.26 L10.34 154.26 L10.34 152.6 L15.33 152.6 L15.33 151.62 Z"
+							class="st13"/>
+				</g>
+				<g id="shape12-72" v:mID="12" v:groupContext="shape" transform="translate(60.874,-53.8397)">
+					<title>Лист.12</title>
+					<path d="M19.23 257.14 L28.59 256.22 C28.59 256.22 26.77 258.83 23.91 256.64 C21.04 254.44 19.23 257.14 19.23
+								 257.14 ZM17.85 260.67 L17.85 254.98 L30.19 254.98 L30.19 260.67 L17.85 260.67 ZM0 260.67 L0 254.98
+								 L14.59 254.98 L14.59 260.67 L0 260.67 Z" class="st3"/>
+					<path d="M29.02 259.93 A1.7227 1.45777 -90 0 0 26.1 259.93 L21.94 259.93 A1.7227 1.45777 -90 0 0 19.02 259.93"
+							class="st4"/>
+					<path d="" class="st4"/>
+					<path d="M28.59 256.22 C28.59 256.22 26.77 258.83 23.91 256.64 C21.04 254.44 19.23 257.14 19.23 257.14"
+							class="st4"/>
+					<path d="M17.85 260.67 L17.85 254.98 L30.19 254.98 L30.19 260.67 L17.85 260.67" class="st4"/>
+					<path d="M0 260.67 L0 254.98 L14.59 254.98 L14.59 260.67 L0 260.67" class="st4"/>
+				</g>
+				<g id="shape13-79" v:mID="13" v:groupContext="shape" transform="translate(4.66838,-114.055)">
+					<title>Лист.13</title>
+					<desc>ELECTROMAGNETIC</desc>
+					<v:textBlock v:margins="rect(0,0,0,0)" v:tabSpace="42.5197"/>
+					<v:textRect cx="20.56" cy="261.356" width="41.12" height="10"/>
+					<rect x="0" y="256.356" width="41.1199" height="10" class="st10"/>
+					<text x="0" y="264.96" class="st14" v:langID="1033"><v:paragraph/><v:tabList/><v:space/><v:newlineChar/>ELECTROMAGNETIC</text>				</g>
+				<g id="shape14-82" v:mID="14" v:groupContext="shape" transform="translate(6.66144,-137.402)">
+					<title>Лист.14</title>
+					<v:textBlock v:margins="rect(0,0,0,0)" v:tabSpace="42.5197"/>
+					<v:textRect cx="18.5669" cy="256.356" width="37.14" height="20"/>
+					<rect x="0" y="246.356" width="37.1338" height="20" class="st10"/>
+					<text x="0" y="257.63" class="st15" v:langID="1033"><v:paragraph/><v:tabList/>VD-100N/ВД-100N</text>				</g>
+				<g id="shape15-85" v:mID="15" v:groupContext="shape" transform="translate(67.3228,-98.1494)">
+					<title>Лист.15</title>
+					<path d="M7.57 265.86 a0.496063 0.496063 -180 1 0 -0.992126 0 a0.496063 0.496063 -180 1 0 0.992126 0 ZM0.99 265.86
+								 a0.496063 0.496063 -180 1 0 -0.992126 0 a0.496063 0.496063 -180 1 0 0.992126 0 ZM7.57 242.05 a0.496063
+								 0.496063 -180 1 0 -0.992126 0 a0.496063 0.496063 -180 1 0 0.992126 0 ZM0.99 242.05 a0.496063 0.496063
+								 -180 1 0 -0.992126 0 a0.496063 0.496063 -180 1 0 0.992126 0 Z" class="st16"/>
+				</g>
+				<g id="shape16-87" v:mID="16" v:groupContext="shape" transform="translate(67.3228,-102.685)">
+					<title>Лист.16</title>
+					<path d="M9.57 264.87 L11.83 264.87 L11.83 261.18 L9.57 261.18 L9.57 264.87 ZM7.57 260.76 a0.496063 0.496063
+								 -180 1 0 -0.992126 0 a0.496063 0.496063 -180 1 0 0.992126 0 ZM0.99 265.86 a0.496063 0.496063 -180
+								 1 0 -0.992126 0 a0.496063 0.496063 -180 1 0 0.992126 0 Z" class="st17"/>
+				</g>
+				<g id="shape17-89" v:mID="17" v:groupContext="shape" transform="translate(7.08661,-34.5119)">
+					<title>Лист.17</title>
+					<path d="M65.31 202.2 L64.25 202.2 C64.28 202.15 64.32 202.1 64.36 202.06 C64.41 202.01 64.51 201.92 64.67 201.79
+								 C64.86 201.63 64.99 201.5 65.07 201.41 C65.16 201.32 65.21 201.23 65.25 201.15 C65.28 201.06 65.3
+								 200.98 65.3 200.89 C65.3 200.72 65.24 200.58 65.12 200.47 C65 200.35 64.84 200.3 64.63 200.3 C64.43
+								 200.3 64.27 200.35 64.15 200.46 C64.02 200.56 63.95 200.72 63.94 200.92 L64.21 200.95 C64.21 200.81
+								 64.25 200.7 64.32 200.63 C64.4 200.55 64.5 200.51 64.63 200.51 C64.75 200.51 64.84 200.55 64.92
+								 200.62 C64.99 200.69 65.03 200.78 65.03 200.89 C65.03 200.99 64.99 201.09 64.91 201.2 C64.83 201.32
+								 64.67 201.47 64.44 201.66 C64.28 201.78 64.17 201.89 64.09 201.98 C64.01 202.08 63.95 202.17 63.92
+								 202.27 C63.89 202.33 63.88 202.39 63.89 202.45 L65.31 202.45 L65.31 202.2 ZM57.25 202.45 L57.53
+								 202.45 L57.53 200.76 L58.66 202.45 L58.95 202.45 L58.95 200.3 L58.67 200.3 L58.67 201.99 L57.55
+								 200.3 L57.25 200.3 L57.25 202.45 ZM57.25 179.78 L57.53 179.78 L57.53 178.09 L58.66 179.78 L58.95
+								 179.78 L58.95 177.63 L58.67 177.63 L58.67 179.31 L57.55 177.63 L57.25 177.63 L57.25 179.78 ZM64.91
+								 179.78 L64.91 177.62 L64.74 177.62 C64.7 177.71 64.62 177.81 64.51 177.91 C64.4 178 64.27 178.09
+								 64.12 178.16 L64.12 178.41 C64.2 178.38 64.3 178.34 64.4 178.28 C64.5 178.22 64.59 178.16 64.65
+								 178.1 L64.65 179.78 L64.91 179.78 ZM80.5 195.94 L80.79 195.94 L80.79 193.79 L80.5 193.79 L80.5 195.94
+								 ZM82.65 195 L82.65 194.76 L81.22 194.16 L81.22 194.42 L82.35 194.88 L81.22 195.35 L81.22 195.61
+								 L82.65 195 ZM0 111.59 L0.91 111.59 L0.91 105.96 L4.67 111.59 L5.64 111.59 L5.64 104.43 L4.73 104.43
+								 L4.73 110.05 L0.97 104.43 L0 104.43 L0 111.59 ZM0 266.36 L0.91 266.36 L0.91 260.73 L4.67 266.36
+								 L5.64 266.36 L5.64 259.2 L4.73 259.2 L4.73 264.82 L0.97 259.2 L0 259.2 L0 266.36 Z" class="st18"/>
+				</g>
+				<g id="group18-91" transform="translate(1.41732,-59.5276)" v:mID="18" v:groupContext="group">
+					<title>Лист.18</title>
+					<g id="shape19-92" v:mID="19" v:groupContext="shape" transform="translate(9.6378,-13.6063)">
+						<title>Лист.19</title>
+						<rect x="0" y="235.165" width="28.3465" height="31.1909" class="st6"/>
+					</g>
+					<g id="shape20-94" v:mID="20" v:groupContext="shape" transform="translate(13.6447,-30.1506)">
+						<title>Лист.20</title>
+						<v:textBlock v:margins="rect(0,0,0,0)" v:tabSpace="42.5197"/>
+						<v:textRect cx="10.1664" cy="260.455" width="20.34" height="11.8021"/>
+						<rect x="0" y="254.554" width="20.3327" height="11.8021" class="st10"/>
+						<text x="0.84" y="262.26" class="st19" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>O-OFF</text>					</g>
+					<g id="shape21-97" v:mID="21" v:groupContext="shape">
+						<title>Лист.21</title>
+						<path d="M0 266.36 L0 247.08 L47.62 247.08 L47.62 266.36 L0 266.36 Z" class="st20"/>
+						<path d="M37.77 242.83 L9.85 242.83" class="st7"/>
+						<path d="M37.77 238.58 L9.85 238.58" class="st7"/>
+						<path d="M0 266.36 L0 247.08 L47.62 247.08 L47.62 266.36 L0 266.36" class="st7"/>
+						<path d="M47.41 259.84 L0.21 259.84" class="st7"/>
+					</g>
+				</g>
+			</g>
+		</a>
+	</g>
+	<g id="LocalMenus" v:groupContext="localMenu" transform="scale(0.75)" class="st1">
+		<g>
+			<svg id="xlinkMenu1" x="0" y="0" width="176" height="178" style="visibility:hidden" overflow="visible">
+				<rect x="-1000%" y="-1000%" width="2000%" height="2000%" opacity="0" pointer-events="visibleFill"
+						onmouseover="hideHyperlinks(evt, 'xlinkMenu1')"/>
+				<rect x="4" y="4" width="100%" height="100%" fill="#aaa" stroke="none"/>
+				<rect width="100%" height="100%"/>
+				<g style="fill:black;fill-opacity:1.0;stroke:none">
+					<a xlink:href="https://timvisio.ru/" xlink:title="Сайт TimVisio">
+						<text x="4" y="17">Сайт TimVisio</text>
+						<rect x="2" y="2" width="172" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+					<a xlink:href="https://vk.ru/visioforelectrician" xlink:title="Сообщество ВК">
+						<text x="4" y="34">Сообщество ВК</text>
+						<rect x="2" y="19" width="172" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+					<a xlink:href="https://vk.ru/donut/visioforelectrician" xlink:title="ВК Донат">
+						<text x="4" y="51">ВК Донат</text>
+						<rect x="2" y="36" width="172" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+					<a xlink:href="https://max.ru/visioforelectrician" xlink:title="Канал Max">
+						<text x="4" y="68">Канал Max</text>
+						<rect x="2" y="53" width="172" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+					<a xlink:href="https://timvisioshop.molz.io/" xlink:title="Магазин фигур №1">
+						<text x="4" y="85">Магазин фигур №1</text>
+						<rect x="2" y="70" width="172" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+					<a xlink:href="https://timvisioshop.ucoz.net/" xlink:title="Магазин фигур №2">
+						<text x="4" y="102">Магазин фигур №2</text>
+						<rect x="2" y="87" width="172" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+					<a xlink:href="https://dzen.ru/timvisio" xlink:title="Дзен">
+						<text x="4" y="119">Дзен</text>
+						<rect x="2" y="104" width="172" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+					<a xlink:href="https://rutube.ru/channel/23916646/" xlink:title="RuTube">
+						<text x="4" y="136">RuTube</text>
+						<rect x="2" y="121" width="172" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+					<a xlink:href="https://vk.ru/wall-192369772_11529" xlink:title="База ссылок TimVisio">
+						<text x="4" y="153">База ссылок TimVisio</text>
+						<rect x="2" y="138" width="172" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+					<a xlink:href="https://yoomoney.ru/to/4100111902821908" xlink:title="Поддержать автора">
+						<text x="4" y="170">Поддержать автора</text>
+						<rect x="2" y="155" width="172" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+				</g>
+			</svg>
+		</g>
+	</g>
+	<script type="text/ecmascript"><![CDATA[
+// Global Variables
+var scale;
+var transX;
+var transY;
+var svgDoc;
+var svgSVGObj;
+
+// initializeVariables
+function initCoords(evt) {
+	var directTarget = evt.getTarget();
+	if( directTarget.getNodeType() != 9 ) // if not DOCUMENT_NODE
+		svgDoc = directTarget.getOwnerDocument();
+	else
+		svgDoc = directTarget;
+	
+	svgSVGObj = svgDoc.getDocumentElement();
+	resetCoords();
+}
+
+//get current zoom and pan values
+function resetCoords() {
+	scale = svgSVGObj.getCurrentScale();
+	var trans = svgSVGObj.getCurrentTranslate();
+	transX = trans.getX();
+	transY = trans.getY();
+}
+
+// Position and show hyperlinks menu
+function showHyperlinks(evt, MenuID){
+	var menu = svgDoc.getElementById(MenuID);
+	menu.setAttribute('style', 'visibility:visible');
+	var	menuParent = menu.getParentNode();
+	var newScale = 1 / parseFloat(scale);
+	var newTranslateX = (evt.clientX - 4 - transX) * newScale;
+	var newTranslateY = (evt.clientY - 4 - transY) * newScale;
+	newtransform = "translate(" + newTranslateX + " " + newTranslateY + ") " + "scale(" + newScale + ")";
+	menuParent.setAttribute('transform', newtransform);
+}
+
+// Hide hyperlinks menu
+function hideHyperlinks(evt, MenuID){
+	var menu = svgDoc.getElementById(MenuID);
+	menu.setAttribute('style', 'visibility:hidden');
+}
+
+// Update status line for hyperlinks
+function promptHyperlinks(evt){
+	status="Multiple hyperlinks";
+}
+
+]]>	</script>
+</svg>
