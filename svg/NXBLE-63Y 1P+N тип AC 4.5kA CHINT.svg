@@ -1,0 +1,869 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Создано Microsoft Visio, экспорт SVG NXBLE-63Y 1P+N тип AC 4.5kA CHINT.svg Page-1 -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events"
+		xmlns:v="http://schemas.microsoft.com/visio/2003/SVGExtensions/" width="1.95229in" height="3.66002in"
+		viewBox="0 0 140.565 263.522" xml:space="preserve" color-interpolation-filters="sRGB" onzoom="resetCoords()"
+		onscroll="resetCoords()" onload="initCoords(evt)" class="st23">
+	<v:documentProperties v:langID="1049" v:metric="true" v:viewMarkup="false"/>
+
+	<style type="text/css">
+	<![CDATA[
+		.st1 {fill:white;font-family:'Sans Serif';font-size:14;stroke:black;stroke-width:0.75}
+		.st2 {fill:#ffffff;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
+		.st3 {fill:#0070c0;stroke:#0070c0;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
+		.st4 {fill:#ffffff;stroke:none;stroke-linecap:butt;stroke-width:0.75}
+		.st5 {fill:none;stroke:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
+		.st6 {fill:#000000;font-family:Arial;font-size:0.666664em}
+		.st7 {font-size:1em}
+		.st8 {fill:#000000;font-family:Arial;font-size:0.499992em}
+		.st9 {fill:#000000;font-family:Arial;font-size:0.416656em}
+		.st10 {fill:#00b050;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
+		.st11 {fill:#0070c0;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.25}
+		.st12 {fill:#ea700d;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.25}
+		.st13 {fill:none}
+		.st14 {stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.5}
+		.st15 {fill:#000000;fill-opacity:0.5;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
+		.st16 {fill:#d8d8d8;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.25}
+		.st17 {fill:#a5a5a5;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
+		.st18 {stroke:#000000;stroke-linecap:butt;stroke-width:0.35}
+		.st19 {stroke:#000000;stroke-width:0.25}
+		.st20 {fill:#000000;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
+		.st21 {fill:#0070c0;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.5}
+		.st22 {fill:#0070c0}
+		.st23 {fill:none;fill-rule:evenodd;font-size:12px;overflow:visible;stroke-linecap:square;stroke-miterlimit:3}
+	]]>
+	</style>
+
+	<g v:mID="0" v:index="1" v:groupContext="foregroundPage">
+		<title>Страница-1</title>
+		<v:pageProperties v:drawingScale="0.0393701" v:pageScale="0.0393701" v:drawingUnits="24" v:shadowOffsetX="8.50394"
+				v:shadowOffsetY="-8.50394"/>
+		<a xlink:href="#xlinkMenu1" onclick="showHyperlinks(evt, 'xlinkMenu1')" onmousemove="promptHyperlinks(evt)"
+				v:hyperlinks="url(#xlinkMenu1)">
+			<g id="group1-2" transform="translate(20.1429,-18.375)" v:mID="1" v:groupContext="group">
+				<v:custProps>
+					<v:cp v:nameU="Support" v:lbl="Поддержать автора"
+							v:prompt="Вы можете поддержать автора подпиской на ютуб канал, инстаграм или задонатив любую сумму. Если Вам помогли фигуры в работе, в реализации ваших проектов, в учебе. Поддержите автора.Спасибо за поддержку!!!"
+							v:type="1"
+							v:format="TimVisio;Сайт TimVisio;Сообщество ВК;ВК Донат;Канал Max;Магазин фигур №1;Магазин фигур №2;Дзен;RuTube;База ссылок TimVisio;Поддержать автора"
+							v:invis="false" v:ask="false" v:langID="1033" v:val="VT4(TimVisio)"/>
+					<v:cp v:nameU="Leakage" v:lbl="Ток утечки АВДТ " v:prompt="Выберите ток утечки АВДТ." v:type="1"
+							v:format="10mA;30mA" v:ask="false" v:langID="1049" v:val="VT4(30mA)"/>
+					<v:cp v:nameU="Curve" v:lbl="Характеристика АВДТ" v:prompt="Выберите характеристику АВДТ." v:type="1"
+							v:format="C;D" v:ask="false" v:langID="1049" v:val="VT4(C)"/>
+					<v:cp v:nameU="Nominal" v:lbl="Номинал АВДТ" v:prompt="Выберите номинал АВДТ." v:type="1"
+							v:format="6A;10A;16A;20A;25A;32A;40A;50A;63A" v:ask="false" v:langID="1049" v:val="VT4(16A)"/>
+					<v:cp v:nameU="Switch" v:lbl="Положение тумблера" v:prompt="Выберите положение тумблера." v:type="1"
+							v:format="On;Off" v:ask="false" v:langID="1049" v:val="VT4(Off)"/>
+					<v:cp v:nameU="Name" v:lbl="Наименование" v:prompt="Наименование оборудования." v:type="0" v:invis="false"
+							v:ask="false" v:langID="1049"
+							v:val="VT4(Дифференциальный автомат NXBLE-63Y 1P+N C16 30mA тип AC 4.5kA CHINT)"/>
+					<v:cp v:nameU="Article" v:lbl="Артикул" v:prompt="Артикул оборудования." v:type="0" v:invis="false"
+							v:ask="false" v:langID="1049" v:val="VT4(105542)"/>
+				</v:custProps>
+				<v:userDefs>
+					<v:ud v:nameU="Support" v:prompt="" v:val="VT0(0):5"/>
+					<v:ud v:nameU="AntiScale" v:prompt="" v:val="VT0(1):26"/>
+					<v:ud v:nameU="Scale" v:prompt="" v:val="VT0(1):26"/>
+					<v:ud v:nameU="TextSize" v:prompt="" v:val="VT0(1):26"/>
+					<v:ud v:nameU="Name" v:prompt=""
+							v:val="VT4(Дифференциальный автомат NXBLE-63Y 1P+N C16 30mA тип AC 4.5kA CHINT)"/>
+					<v:ud v:nameU="Article" v:prompt="105540;105541;105542;105543;105544;105545;105546;105547;105548"
+							v:val="VT4(105542)"/>
+				</v:userDefs>
+				<title>NXBLE-63Y 1P+N тип AC 4.5kA CHINT</title>
+				<g id="shape2-3" v:mID="2" v:groupContext="shape">
+					<title>Лист.2</title>
+					<path d="M2.83 263.52 A2.83465 2.83465 0 0 1 -0 260.69 L0 39.58 A2.83465 2.83465 0 0 1 2.83 36.75 L99.21 36.75
+								 A2.83464 2.83464 0 0 1 102.05 39.58 L102.05 260.69 A2.83464 2.83464 0 0 1 99.21 263.52 L2.83 263.52
+								 Z" class="st2"/>
+				</g>
+				<g id="shape3-5" v:mID="3" v:groupContext="shape" transform="translate(2.83465,-160.157)">
+					<title>Лист.3</title>
+					<path d="M45.35 257.09 L45.35 250.77 A1.41732 1.41732 -180 0 0 43.94 249.35 L1.42 249.35 A1.41732 1.41732 -180
+								 0 0 -0 250.77 L0 262.1 A1.41732 1.41732 -180 0 0 1.42 263.52 L38.93 263.52 L45.35 257.09 Z"
+							class="st3"/>
+				</g>
+				<g id="shape4-7" v:mID="4" v:groupContext="shape" transform="translate(5.66929,-162.992)">
+					<title>Логоо.505</title>
+					<path d="M15.93 255.02 C15.74 255.02 15.58 255.18 15.58 255.37 L15.58 256.79 C15.58 256.99 15.74 257.14 15.93
+								 257.14 L17.36 257.14 C17.55 257.14 17.71 256.99 17.71 256.79 L17.71 255.37 C17.71 255.18 17.55 255.02
+								 17.36 255.02 L15.93 255.02 ZM9.6 255.02 C9.41 255.02 9.25 255.18 9.25 255.37 L9.25 263.17 C9.25
+								 263.36 9.41 263.52 9.6 263.52 L11.02 263.52 C11.22 263.52 11.37 263.36 11.37 263.17 L11.37 259.91
+								 L15.58 259.91 L15.58 263.17 C15.58 263.36 15.74 263.52 15.93 263.52 L17.36 263.52 C17.55 263.52
+								 17.71 263.36 17.71 263.17 L17.71 258.46 C17.71 258.32 17.6 258.21 17.45 258.21 L11.37 258.21 L11.37
+								 255.37 C11.37 255.18 11.22 255.02 11.02 255.02 L9.6 255.02 ZM6.38 257.86 L6.38 257.43 C6.38 257.04
+								 6.06 256.72 5.66 256.72 L2.84 256.72 C2.45 256.72 2.13 257.04 2.13 257.43 L2.13 261.11 C2.13 261.5
+								 2.45 261.82 2.84 261.82 L5.66 261.82 C6.06 261.82 6.38 261.5 6.38 261.11 L6.38 260.3 C6.38 260.11
+								 6.54 259.95 6.73 259.95 L8.15 259.95 C8.35 259.95 8.5 260.11 8.5 260.3 L8.5 261.33 C8.5 262.53 7.49
+								 263.52 6.25 263.52 L2.26 263.52 C1.02 263.52 0 262.53 0 261.33 L0 257.21 C0 256.01 1.02 255.02 2.26
+								 255.02 L6.25 255.02 C7.49 255.02 8.5 256.01 8.5 257.21 L8.5 257.86 C8.5 258.05 8.35 258.21 8.15
+								 258.21 L6.73 258.21 C6.54 258.21 6.38 258.05 6.38 257.86 ZM19.12 255.02 C18.93 255.02 18.77 255.18
+								 18.77 255.37 L18.77 263.17 C18.77 263.36 18.93 263.52 19.12 263.52 L20.55 263.52 C20.74 263.52 20.9
+								 263.36 20.9 263.17 L20.9 258.19 L24.8 262.94 C25.1 263.29 25.54 263.52 26.04 263.52 L26.88 263.52
+								 C27.08 263.52 27.23 263.36 27.23 263.17 L27.23 255.37 C27.23 255.18 27.08 255.02 26.88 255.02 L25.46
+								 255.02 C25.27 255.02 25.11 255.18 25.11 255.37 L25.11 260.35 L21.2 255.61 C20.91 255.25 20.47 255.02
+								 19.97 255.02 L19.12 255.02 ZM36.44 255.37 C36.44 255.18 36.28 255.02 36.09 255.02 L28.33 255.02
+								 C28.14 255.02 27.98 255.18 27.98 255.37 L27.98 256.37 C27.98 256.56 28.14 256.72 28.33 256.72 L31.15
+								 256.72 L31.15 263.17 C31.15 263.36 31.3 263.52 31.5 263.52 L32.92 263.52 C33.11 263.52 33.27 263.36
+								 33.27 263.17 L33.27 256.72 L36.09 256.72 C36.28 256.72 36.44 256.56 36.44 256.37 L36.44 255.37 Z"
+							class="st4"/>
+				</g>
+				<g id="shape5-9" v:mID="5" v:groupContext="shape" transform="translate(-1.76794,-138.047)">
+					<title>Лист.5</title>
+					<desc>NXBLE-63Y</desc>
+					<v:textBlock v:margins="rect(4,4,4,4)" v:tabSpace="42.5197"/>
+					<v:textRect cx="26.6792" cy="253.522" width="53.36" height="20"/>
+					<rect x="0" y="243.522" width="53.3585" height="20" class="st5"/>
+					<text x="4" y="251.12" class="st6" v:langID="1033"><v:paragraph/><v:tabList/>NXBLE-63Y<v:newlineChar/><tspan
+								x="4" dy="1.2em" class="st7">C16</tspan></text>				</g>
+				<g id="shape6-13" v:mID="6" v:groupContext="shape" transform="translate(-1.76794,-104.157)">
+					<title>Лист.6</title>
+					<v:textBlock v:margins="rect(4,4,4,4)" v:tabSpace="42.5197"/>
+					<v:textRect cx="14.8457" cy="253.522" width="29.7" height="20"/>
+					<rect x="0" y="243.522" width="29.6914" height="20" class="st5"/>
+					<text x="4" y="255.32" class="st8" v:langID="1033"><v:paragraph/><v:tabList/>105542</text>				</g>
+				<g id="shape7-16" v:mID="7" v:groupContext="shape" transform="translate(-1.36963,-118.331)">
+					<title>Лист.7</title>
+					<desc>230V~ 50/60Hz 4500A</desc>
+					<v:textBlock v:margins="rect(4,4,4,4)" v:tabSpace="42.5197"/>
+					<v:textRect cx="14.0076" cy="253.522" width="28.02" height="20"/>
+					<rect x="0" y="243.522" width="28.0152" height="20" class="st5"/>
+					<text x="4" y="249.77" class="st9" v:langID="1033"><v:paragraph v:spLine="-1"/><v:tabList/>230V~<v:newlineChar/><tspan
+								x="4" dy="1em" class="st7">50/60Hz<v:newlineChar/></tspan><tspan x="4" dy="1em" class="st7">4500A</tspan></text>				</g>
+				<g id="shape8-21" v:mID="8" v:groupContext="shape" transform="translate(51.3328,-77.7952)">
+					<title>Лист.8</title>
+					<desc>I∆n t ≤ 0.1s</desc>
+					<v:textBlock v:margins="rect(4,4,4,4)" v:tabSpace="42.5197"/>
+					<v:textRect cx="17.8455" cy="253.522" width="35.7" height="20"/>
+					<rect x="0" y="243.522" width="35.6911" height="20" class="st5"/>
+					<text x="4" y="251.72" class="st8" v:langID="1033"><v:paragraph/><v:tabList/>I∆n 0.03A<v:newlineChar/><tspan
+								x="4" dy="1.2em" class="st7">t </tspan>≤ 0.1s</text>				</g>
+				<g id="shape9-25" v:mID="9" v:groupContext="shape" transform="translate(31.1811,-135.78)">
+					<title>Лист.9</title>
+					<path d="M0.85 263.52 a0.850394 0.850394 0 0 1 -0.850394 -0.850394 L0 258.7 a0.850394 0.850394 0 0 1 0.850394
+								 -0.850394 L7.65 257.85 a0.850394 0.850394 0 0 1 0.850394 0.850394 L8.5 262.67 a0.850394 0.850394
+								 0 0 1 -0.850394 0.850394 L0.85 263.52 Z" class="st10"/>
+				</g>
+				<g id="shape10-27" v:mID="10" v:groupContext="shape" transform="translate(53.8583,-127.276)">
+					<title>Лист.10</title>
+					<path d="M1.42 263.52 A1.41732 1.41732 0 0 1 0 262.1 L0 250.77 A1.41732 1.41732 0 0 1 1.42 249.35 L12.76 249.35
+								 A1.41732 1.41732 0 0 1 14.17 250.77 L14.17 262.1 A1.41732 1.41732 0 0 1 12.76 263.52 L1.42 263.52
+								 Z" class="st11"/>
+				</g>
+				<g id="shape11-29" v:mID="11" v:groupContext="shape" transform="translate(59.5276,-149.578)">
+					<title>Лист.11</title>
+					<path d="M1.42 263.52 A1.41732 1.41732 0 0 1 0 262.1 L0 247.93 A1.41732 1.41732 0 0 1 1.42 246.51 L15.59 246.51
+								 A1.41732 1.41732 0 0 1 17.01 247.93 L17.01 262.1 A1.41732 1.41732 0 0 1 15.59 263.52 L1.42 263.52
+								 Z" class="st12"/>
+				</g>
+				<g id="shape12-31" v:mID="12" v:groupContext="shape" transform="translate(0.212598,-4.25196)">
+					<title>Лист.12</title>
+					<path d="M85.34 241.75 A12.7559 12.7559 -45 1 1 67.3 259.79 A12.7559 12.7559 -45 1 1 85.34 241.75 ZM34.32 241.75
+								 A12.7559 12.7559 -45 1 1 16.28 259.79 A12.7559 12.7559 -45 1 1 34.32 241.75 ZM45.14 235.6 L50.81
+								 250.77 L56.48 235.6 L45.14 235.6 ZM85.34 48.99 A12.7559 12.7559 -45 1 1 67.3 67.03 A12.7559 12.7559
+								 -45 1 1 85.34 48.99 ZM34.32 48.99 A12.7559 12.7559 -45 1 1 16.28 67.03 A12.7559 12.7559 -45 1 1
+								 34.32 48.99 Z" class="st13"/>
+					<path d="M85.34 241.75 A12.7559 12.7559 -45 1 1 67.3 259.79 A12.7559 12.7559 -45 1 1 85.34 241.75" class="st14"/>
+					<path d="M34.32 241.75 A12.7559 12.7559 -45 1 1 16.28 259.79 A12.7559 12.7559 -45 1 1 34.32 241.75"
+							class="st14"/>
+					<path d="M45.14 235.6 L50.81 250.77 L56.48 235.6 L45.14 235.6" class="st14"/>
+					<path d="M0.07 200.03 L50.81 200.03 L50.81 160.34 L0.07 160.34" class="st14"/>
+					<path d="M101.62 93.44 A2.82283 2.83465 -180 0 0 98.8 90.61 L2.82 90.61 A2.82283 2.83464 -180 0 0 0 93.44"
+							class="st14"/>
+					<path d="M0 215.33 A2.82283 2.83465 -180 0 0 2.82 218.17 L98.8 218.17 A2.82283 2.83465 -180 0 0 101.62 215.33"
+							class="st14"/>
+					<path d="M32.47 156.03 L32.47 152.06" class="st14"/>
+					<path d="M19.2 147.7 L2.62 147.7" class="st14"/>
+					<path d="M19.2 129.73 L2.62 129.73" class="st14"/>
+					<path d="M85.34 48.99 A12.7559 12.7559 -45 1 1 67.3 67.03 A12.7559 12.7559 -45 1 1 85.34 48.99" class="st14"/>
+					<path d="M34.32 48.99 A12.7559 12.7559 -45 1 1 16.28 67.03 A12.7559 12.7559 -45 1 1 34.32 48.99" class="st14"/>
+				</g>
+				<g id="shape13-44" v:mID="13" v:groupContext="shape" transform="translate(55.2756,-128.693)">
+					<title>Лист.13</title>
+					<path d="M13.83 230.36 L16.52 230.36 L16.52 232.52 L13.83 232.52 L13.83 237.9 L11.68 237.9 L11.68 232.52 L8.99
+								 232.52 L8.99 230.36 L13.83 230.36 ZM0.5 253.18 a0.496063 0.496063 0 0 1 -0.496063 -0.496063 a0.496063
+								 0.496063 0 0 1 0.496063 -0.496063 L10.84 252.18 a0.496063 0.496063 0 0 1 0.496063 0.496063 a0.496063
+								 0.496063 0 0 1 -0.496063 0.496063 L0.5 253.18 ZM0.5 255.24 a0.496063 0.496063 0 0 1 -0.496063 -0.496063
+								 a0.496063 0.496063 0 0 1 0.496063 -0.496063 L10.84 254.25 a0.496063 0.496063 0 0 1 0.496063 0.496063
+								 a0.496063 0.496063 0 0 1 -0.496063 0.496063 L0.5 255.24 ZM0.5 257.31 a0.496063 0.496063 0 0 1 -0.496063
+								 -0.496063 a0.496063 0.496063 0 0 1 0.496063 -0.496063 L10.84 256.32 a0.496063 0.496063 0 0 1 0.496063
+								 0.496063 a0.496063 0.496063 0 0 1 -0.496063 0.496063 L0.5 257.31 ZM0.5 259.38 a0.496063 0.496063
+								 0 0 1 -0.496063 -0.496063 a0.496063 0.496063 0 0 1 0.496063 -0.496063 L10.84 258.39 a0.496063 0.496063
+								 0 0 1 0.496063 0.496063 a0.496063 0.496063 0 0 1 -0.496063 0.496063 L0.5 259.38 ZM0.5 261.45 a0.496063
+								 0.496063 0 0 1 -0.496063 -0.496063 a0.496063 0.496063 0 0 1 0.496063 -0.496063 L10.84 260.46 a0.496063
+								 0.496063 0 0 1 0.496063 0.496063 a0.496063 0.496063 0 0 1 -0.496063 0.496063 L0.5 261.45 ZM0.5 263.52
+								 a0.496063 0.496063 0 0 1 -0.496063 -0.496063 a0.496063 0.496063 0 0 1 0.496063 -0.496063 L10.84
+								 262.53 a0.496063 0.496063 0 0 1 0.496063 0.496063 a0.496063 0.496063 0 0 1 -0.496063 0.496063 L0.5
+								 263.52 Z" class="st15"/>
+				</g>
+				<g id="shape14-46" v:mID="14" v:groupContext="shape" transform="translate(15.5906,-7.08661)">
+					<title>Лист.14</title>
+					<path d="M67.96 246.59 A9.92126 9.92126 -45 1 1 53.93 260.62 A9.92126 9.92126 -45 1 1 67.96 246.59 ZM16.94 246.59
+								 A9.92126 9.92126 -45 1 1 2.91 260.62 A9.92126 9.92126 -45 1 1 16.94 246.59 ZM67.96 53.83 A9.92126
+								 9.92126 -45 1 1 53.93 67.86 A9.92126 9.92126 -45 1 1 67.96 53.83 ZM16.94 53.83 A9.92126 9.92126
+								 -45 1 1 2.91 67.86 A9.92126 9.92126 -45 1 1 16.94 53.83 Z" class="st16"/>
+				</g>
+				<g id="shape15-48" v:mID="15" v:groupContext="shape" transform="translate(16.492,-7.98808)">
+					<title>Лист.15</title>
+					<path d="M62.32 254.23 L65.56 250.99 L63.55 248.99 L60.31 252.23 L60.04 245.48 L59.77 252.23 L54.03 246.48 L52.03
+								 248.49 L57.77 254.23 L51.02 254.5 L57.77 254.77 L54.53 258.01 L56.54 260.01 L59.77 256.78 L60.04
+								 263.52 L60.31 256.78 L66.06 262.52 L68.06 260.52 L62.32 254.77 L69.06 254.5 L62.32 254.23 ZM11.29
+								 254.23 L14.53 250.99 L12.53 248.99 L9.29 252.23 L9.02 245.48 L8.75 252.23 L3.01 246.48 L1 248.49
+								 L6.75 254.23 L0 254.5 L6.75 254.77 L3.51 258.01 L5.51 260.01 L8.75 256.78 L9.02 263.52 L9.29 256.78
+								 L15.03 262.52 L17.04 260.52 L11.29 254.77 L18.04 254.5 L11.29 254.23 ZM11.29 61.48 L14.53 58.24
+								 L12.53 56.23 L9.29 59.47 L9.02 52.73 L8.75 59.47 L3.01 53.73 L1 55.73 L6.75 61.48 L0 61.75 L6.75
+								 62.02 L3.51 65.25 L5.51 67.26 L8.75 64.02 L9.02 70.77 L9.29 64.02 L15.03 69.76 L17.04 67.76 L11.29
+								 62.02 L18.04 61.75 L11.29 61.48 ZM62.32 61.48 L65.56 58.24 L63.55 56.23 L60.31 59.47 L60.04 52.73
+								 L59.77 59.47 L54.03 53.73 L52.03 55.73 L57.77 61.48 L51.02 61.75 L57.77 62.02 L54.53 65.25 L56.54
+								 67.26 L59.77 64.02 L60.04 70.77 L60.31 64.02 L66.06 69.76 L68.06 67.76 L62.32 62.02 L69.06 61.75
+								 L62.32 61.48 Z" class="st17"/>
+				</g>
+				<g id="shape16-50" v:mID="16" v:groupContext="shape" transform="translate(35.3622,-110.798)">
+					<title>Лист.16</title>
+					<path d="M2.13 262.46 A1.06299 1.06299 0 1 1 0 262.46 A1.06299 1.06299 0 1 1 2.13 262.46 Z" class="st13"/>
+					<path d="M2.13 262.46 A1.06299 1.06299 0 1 1 0 262.46 A1.06299 1.06299 0 1 1 2.13 262.46" class="st18"/>
+					<path d="M1.06 258.57 L1.06 256.45" class="st18"/>
+				</g>
+				<g id="shape17-54" v:mID="17" v:groupContext="shape" transform="translate(52.9797,-52.7554)">
+					<title>Лист.17</title>
+					<path d="M44.82 208.38 L39.15 208.38 L39.15 206.26 L44.82 206.26 L44.82 208.38 ZM29.23 204.49 A2.55118 2.55118
+								 0 0 1 26.67 201.93 A2.55118 2.55118 0 0 1 29.23 199.38 L36.6 199.38 A2.55118 2.55118 0 0 1 39.15
+								 201.93 A2.55118 2.55118 0 0 1 36.6 204.49 L29.23 204.49 ZM24.87 206.79 L21.14 206.79 L21.14 204.66
+								 L24.87 204.66 L24.87 206.79 ZM19.33 203 L15.61 203 L15.61 200.87 L19.33 200.87 L19.33 203 ZM3.85
+								 218.77 L10.09 218.25 C10.09 218.25 8.88 219.72 6.97 218.48 C5.06 217.24 3.85 218.77 3.85 218.77
+								 ZM2.86 220.09 L2.86 216.88 L11.08 216.88 L11.08 220.09 L2.86 220.09 ZM23.56 263.52 L17.89 255.65
+								 L20.72 255.65 L20.72 238.64 L26.39 238.64 L26.39 255.65 L29.22 255.65 L23.56 263.52 Z"
+							class="st13"/>
+					<path d="M45.67 197.51 L46.8 199.21 L46.8 207.32 L44.82 207.32" class="st19"/>
+					<path d="M46.8 201.93 L45.38 201.93" class="st19"/>
+					<path d="M43.59 198.19 L46.14 198.19" class="st19"/>
+					<path d="M44.41 199.21 L43.59 199.21 L43.59 197.17 L44.41 197.17" class="st19"/>
+					<path d="M44.2 201.93 L42.78 201.93" class="st19"/>
+					<path d="M41.6 201.93 L40.18 201.93" class="st19"/>
+					<path d="M44.82 208.38 L39.15 208.38 L39.15 206.26 L44.82 206.26 L44.82 208.38" class="st19"/>
+					<path d="M38.99 201.93 L37.58 201.93" class="st19"/>
+					<path d="M36.39 201.93 L34.98 201.93" class="st19"/>
+					<path d="M34.89 192.69 L34.89 213.56" class="st19"/>
+					<path d="M33.79 201.93 L32.37 201.93" class="st19"/>
+					<path d="M39.15 207.32 L30.93 207.32" class="st19"/>
+					<path d="M30.93 192.69 L30.93 213.56" class="st19"/>
+					<path d="M31.19 201.93 L29.77 201.93" class="st19"/>
+					<path d="M28.59 201.93 L27.17 201.93" class="st19"/>
+					<path d="M29.23 204.49 A2.55118 2.55118 0 0 1 26.67 201.93 A2.55118 2.55118 0 0 1 29.23 199.38 L36.6 199.38 A2.55118
+								 2.55118 0 0 1 39.15 201.93 A2.55118 2.55118 0 0 1 36.6 204.49 L29.23 204.49" class="st19"/>
+					<path d="M25.99 201.93 L24.57 201.93" class="st19"/>
+					<path d="M30.64 207.32 L24.12 207.32 L24.12 206.79" class="st19"/>
+					<path d="M26.67 201.87 L23 203.46 L23 204.66" class="st19"/>
+					<path d="M23.38 201.93 L21.97 201.93" class="st19"/>
+					<path d="M34.89 208.91 L21.86 208.91 L21.86 206.79" class="st19"/>
+					<path d="M24.87 206.79 L21.14 206.79 L21.14 204.66 L24.87 204.66 L24.87 206.79" class="st19"/>
+					<path d="M20.78 201.93 L19.36 201.93" class="st19"/>
+					<path d="M21.14 205.73 L17.47 205.73 L17.47 203" class="st19"/>
+					<path d="M18.18 201.93 L16.76 201.93" class="st19"/>
+					<path d="M19.33 203 L15.61 203 L15.61 200.87 L19.33 200.87 L19.33 203" class="st19"/>
+					<path d="M15.58 201.93 L14.16 201.93" class="st19"/>
+					<path d="M12.98 201.93 L11.56 201.93" class="st19"/>
+					<path d="M10.37 201.93 L8.96 201.93" class="st19"/>
+					<path d="M46.8 196.37 L46.8 194.21 L7.97 194.21" class="st19"/>
+					<path d="M7.95 213.56 L7.95 201.56 L6.82 199.86" class="st19"/>
+					<path d="M7.95 197.75 L7.95 192.69" class="st19"/>
+					<path d="M8.46 196.48 L7.45 195.48" class="st19"/>
+					<path d="M8.46 195.48 L7.45 196.48" class="st19"/>
+					<path d="M8.66 197.75 L7.25 197.75" class="st19"/>
+					<path d="M7.77 201.93 L6.35 201.93" class="st19"/>
+					<path d="M5.17 201.93 L3.75 201.93" class="st19"/>
+					<path d="M1.15 197.75 L1.15 192.69" class="st19"/>
+					<path d="M2.57 201.93 L1.15 201.93" class="st19"/>
+					<path d="M1.65 195.48 L0.65 196.48" class="st19"/>
+					<path d="M1.65 196.48 L0.65 195.48" class="st19"/>
+					<path d="M1.86 197.75 L0.44 197.75" class="st19"/>
+					<path d="M0 199.86 L1.13 201.56 L1.13 203.4 L2.55 203.4 L2.55 205.53 L1.13 205.53 L1.13 206.66 A1.41732 1.41732
+								 104.28 0 1 1.13 209.49 L1.13 213.56" class="st19"/>
+					<path d="" class="st19"/>
+					<path d="M10.09 218.25 C10.09 218.25 8.88 219.72 6.97 218.48 C5.06 217.24 3.85 218.77 3.85 218.77" class="st19"/>
+					<path d="M2.86 220.09 L2.86 216.88 L11.08 216.88 L11.08 220.09 L2.86 220.09" class="st19"/>
+					<path d="M23.56 263.52 L17.89 255.65 L20.72 255.65 L20.72 238.64 L26.39 238.64 L26.39 255.65 L29.22 255.65 L23.56
+								 263.52" class="st19"/>
+				</g>
+				<g id="shape18-103" v:mID="18" v:groupContext="shape" transform="translate(39.4443,-3.13225)">
+					<title>Лист.18</title>
+					<rect v:rectContext="foreign" x="0" y="43.0146" width="60.0094" height="220.507" class="st5"/>
+					<switch>
+						<foreignObject x="0" y="43.0146" width="60.0094" height="220.507"
+								requiredExtensions="http://schemas.microsoft.com/visio/2003/SVGExtensions/">
+							<v:foreignData v:orgSize="41928" v:data="data:metafile;base64,eNrlvQd4FVW7PT7JzOHkQEIHqQmEFkA6oZ1CEn
+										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
+										8/vvKBsw=="/>
+						</foreignObject>
+						<!-- Unsupported Record: EmfPlusRecordTypeSetPixelOffsetMode  -->
+						<svg viewBox="-0.51006 -0.51081 80.006 294.01" height="220.507" preserveAspectRatio="none" width="60.0094"
+								x="0" y="43.0146">
+							<clipPath id="mfid1">
+								<rect x="-0.51006" y="-0.51081" width="80.006" height="294.01" id="mfid2"/>
+							</clipPath>
+							<g clip-path="url(#mfid1)">
+								<mask id="mfid3">
+									<rect width="80" height="294" fill="white" stroke="none"/>
+								</mask>
+								<mask id="mfid4" fill="white" stroke="none">
+									<g>
+										<g mask="url(#mfid3)">
+											<use xlink:href="#mfid2"/>
+										</g>
+									</g>
+								</mask>
+								<!-- GetDC -->
+								<mask id="mfid5" fill-rule="evenodd" fill="white" stroke="none">
+									<rect x="0" y="0" width="80" height="294"/>
+								</mask>
+								<!-- Released DC -->
+								<defs>
+									<path id="mfid6"
+											d="M0.00000000000000088818,-0.082091 C0.00000000000000088839,-0.088681 0.0017795,-0.09385 0.0053268,-0.097579 C0.0088701,-0.10131 0.013445,-0.10317 0.019055,-0.10317 C0.022732,-0.10317 0.026039,-0.10229 0.028992,-0.10054 C0.031937,-0.098791 0.034185,-0.09635 0.035732,-0.093209 C0.03728,-0.090079 0.038055,-0.086524 0.038055,-0.082551 C0.038055,-0.078524 0.03724,-0.074913 0.03561,-0.071736 C0.033984,-0.068551 0.031677,-0.066146 0.028697,-0.064516 C0.025705,-0.062878 0.022484,-0.062063 0.019028,-0.062063 C0.01528,-0.062063 0.011937,-0.062969 0.0089843,-0.064776 C0.0060394,-0.066579 0.0037992,-0.069043 0.0022795,-0.072173 C0.00075984,-0.075291 0.00000000000000000040658,-0.078598 0,-0.082091 Z M0.0054449,-0.081996 C0.0054449,-0.077209 0.0067323,-0.073441 0.0093071,-0.070693 C0.011882,-0.067941 0.015114,-0.066563 0.019,-0.066563 C0.022965,-0.066563 0.026213,-0.067949 0.02878,-0.070728 C0.031335,-0.073508 0.03261,-0.077449 0.03261,-0.082563 C0.03261,-0.085791 0.032067,-0.088618 0.030972,-0.091024 C0.029882,-0.093433 0.02828,-0.095303 0.026177,-0.096626 C0.024067,-0.097949 0.021705,-0.098618 0.019083,-0.098618 C0.015362,-0.098618 0.012157,-0.097339 0.0094724,-0.094783 C0.0067874,-0.092228 0.0054449,-0.087969 0.0054449,-0.081996 Z M0.044768,-0.062728 L0.044768,-0.1025 L0.050177,-0.1025 L0.071047,-0.071283 L0.071047,-0.1025 L0.076102,-0.1025 L0.076102,-0.062728 L0.070697,-0.062728 L0.049827,-0.093949 L0.049827,-0.062728 L0.044768,-0.062728 Z M0.00000000000000088818,-0.020028 C0.00000000000000088839,-0.026618 0.0017795,-0.031787 0.0053268,-0.035516 C0.0088701,-0.039248 0.013445,-0.04111 0.019055,-0.04111 C0.022732,-0.04111 0.026039,-0.040228 0.028992,-0.03848 C0.031937,-0.036728 0.034185,-0.034287 0.035732,-0.031146 C0.03728,-0.028016 0.038055,-0.024461 0.038055,-0.020488 C0.038055,-0.016461 0.03724,-0.01285 0.03561,-0.0096732 C0.033984,-0.0064882 0.031677,-0.0040827 0.028697,-0.0024528 C0.025705,-0.00081496 0.022484,-0.0000000000000000024395 0.019028,0 C0.01528,-0.0000000000000000039641 0.011937,-0.00090551 0.0089843,-0.0027126 C0.0060394,-0.0045157 0.0037992,-0.0069803 0.0022795,-0.01011 C0.00075984,-0.013228 0.00000000000000000040658,-0.016535 0,-0.020028 Z M0.0054449,-0.019933 C0.0054449,-0.015146 0.0067323,-0.011378 0.0093071,-0.0086299 C0.011882,-0.005878 0.015114,-0.0045 0.019,-0.0045 C0.022965,-0.0045 0.026213,-0.0058858 0.02878,-0.0086654 C0.031335,-0.011445 0.03261,-0.015386 0.03261,-0.0205 C0.03261,-0.023728 0.032067,-0.026555 0.030972,-0.028961 C0.029882,-0.03137 0.02828,-0.03324 0.026177,-0.034563 C0.024067,-0.035886 0.021705,-0.036555 0.019083,-0.036555 C0.015362,-0.036555 0.012157,-0.035276 0.0094724,-0.03272 C0.0067874,-0.030165 0.0054449,-0.025906 0.0054449,-0.019933 Z M0.045102,-0.00066535 L0.045102,-0.040441 L0.071937,-0.040441 L0.071937,-0.035776 L0.050382,-0.035776 L0.050382,-0.023386 L0.069047,-0.023386 L0.069047,-0.01872 L0.050382,-0.01872 L0.050382,-0.00066535 L0.045102,-0.00066535 Z M0.079035,-0.00066535 L0.079035,-0.040441 L0.10587,-0.040441 L0.10587,-0.035776 L0.084315,-0.035776 L0.084315,-0.023386 L0.10298,-0.023386 L0.10298,-0.01872 L0.084315,-0.01872 L0.084315,-0.00066535 L0.079035,-0.00066535 Z"/>
+								</defs>
+								<g mask="url(#mfid4)">
+									<g transform="matrix(96, 0, 0, 96, 1.5, 150.94)">
+										<g fill="#000000">
+											<use xlink:href="#mfid6" fill-rule="evenodd" stroke="none"/>
+											<defs>
+												<path id="mfid7"
+														d="M0,0.0000000000000021978 L0,-0.098425 L0.013386,-0.098425 L0.065029,-0.02117 L0.065029,-0.098425 L0.077538,-0.098425 L0.077538,0.0000000000000021927 L0.064162,0.0000000000000021978 L0.012519,-0.077255 L0.012519,0.0000000000000021927 L0,0.0000000000000021978 Z"/>
+											</defs>
+										</g>
+									</g>
+									<g transform="matrix(96, 0, 0, 96, 71.269, 10.949)">
+										<g fill="#000000">
+											<use xlink:href="#mfid7" fill-rule="evenodd" stroke="none"/>
+											<defs>
+												<path id="mfid8"
+														d="M0,0.0000000000000021978 L0,-0.098425 L0.013386,-0.098425 L0.065029,-0.02117 L0.065029,-0.098425 L0.077538,-0.098425 L0.077538,0.0000000000000021927 L0.064162,0.0000000000000021978 L0.012519,-0.077255 L0.012519,0.0000000000000021927 L0,0.0000000000000021978 Z"/>
+											</defs>
+										</g>
+									</g>
+									<g transform="matrix(96, 0, 0, 96, 71.269, 292.52)">
+										<g fill="#000000">
+											<use xlink:href="#mfid8" fill-rule="evenodd" stroke="none"/>
+											<defs>
+												<path id="mfid9"
+														d="M0,0 L0,-0.039776 L0.0054094,-0.039776 L0.02628,-0.0085551 L0.02628,-0.039776 L0.031335,-0.039776 L0.031335,0 L0.025929,0 L0.0050591,-0.03122 L0.0050591,0 L0,0 Z"/>
+											</defs>
+										</g>
+									</g>
+									<g transform="matrix(96, 0, 0, 96, 60.456, 161.23)">
+										<g fill="#000000">
+											<use xlink:href="#mfid9" fill-rule="evenodd" stroke="none"/>
+											<defs>
+												<path id="mfid10"
+														d="M0.026257,-0.0046472 L0.026257,0 L0.000036592,0 C0.00000000000000000006861,-0.0011709 0.00019342,-0.0022948 0.00060638,-0.0033822 C0.0012807,-0.0051647 0.0023576,-0.0069264 0.0038422,-0.0086462 C0.0053268,-0.010371 0.0074491,-0.012363 0.010204,-0.014621 C0.014496,-0.018155 0.017407,-0.020946 0.018929,-0.023016 C0.02046,-0.025081 0.021223,-0.027036 0.021223,-0.028876 C0.021223,-0.030805 0.020533,-0.032426 0.019148,-0.033754 C0.017768,-0.035076 0.015959,-0.03574 0.013738,-0.03574 C0.011385,-0.03574 0.0095035,-0.03504 0.0080921,-0.033633 C0.0066859,-0.032243 0.005975,-0.030309 0.0059541,-0.027826 L0.00097753,-0.028322 C0.0013173,-0.032049 0.0026085,-0.034888 0.0048406,-0.036843 C0.007078,-0.038798 0.010079,-0.039776 0.013847,-0.039776 C0.017648,-0.039776 0.020664,-0.038725 0.022875,-0.036613 C0.025097,-0.034501 0.026205,-0.031882 0.026205,-0.028767 C0.026205,-0.027183 0.025881,-0.025625 0.025228,-0.024093 C0.024579,-0.022551 0.023503,-0.020941 0.021997,-0.019242 C0.020486,-0.017554 0.017988,-0.015222 0.014501,-0.012274 C0.011579,-0.0098171 0.0096969,-0.00816 0.008871,-0.0072818 C0.0080398,-0.0064088 0.007355,-0.0055306 0.0068114,-0.0046472 L0.026257,-0.0046472 Z"/>
+											</defs>
+										</g>
+									</g>
+									<g transform="matrix(96, 0, 0, 96, 55.905, 161.23)">
+										<g fill="#000000">
+											<use xlink:href="#mfid10" fill-rule="evenodd" stroke="none"/>
+											<defs>
+												<path id="mfid11"
+														d="M0.014605,0 L0.0097387,0 L0.0097387,-0.030999 C0.0085678,-0.029875 0.0070257,-0.028756 0.0051281,-0.027643 C0.0032253,-0.026529 0.0015107,-0.025688 0,-0.025134 L0,-0.029838 C0.0027183,-0.031108 0.0050968,-0.032656 0.0071355,-0.034485 C0.0091742,-0.036299 0.010622,-0.038061 0.011469,-0.039776 L0.014605,-0.039776 L0.014605,0 Z"/>
+											</defs>
+										</g>
+									</g>
+									<g transform="matrix(96, 0, 0, 96, 15.133, 139.26)">
+										<g fill="#000000">
+											<use xlink:href="#mfid11" fill-rule="evenodd" stroke="none"/>
+											<defs>
+												<path id="mfid12"
+														d="M0,0 L0,-0.039776 L0.0054094,-0.039776 L0.02628,-0.0085551 L0.02628,-0.039776 L0.031335,-0.039776 L0.031335,0 L0.025929,0 L0.0050591,-0.03122 L0.0050591,0 L0,0 Z"/>
+											</defs>
+										</g>
+									</g>
+									<g transform="matrix(96, 0, 0, 96, 23.227, 139.26)">
+										<g fill="#000000">
+											<use xlink:href="#mfid12" fill-rule="evenodd" stroke="none"/>
+											<defs>
+												<path id="mfid13"
+														d="M0.01311,0 L0.01311,-0.03511 L0,-0.03511 L0,-0.039776 L0.031496,-0.039776 L0.031496,-0.03511 L0.018386,-0.03511 L0.018386,0 L0.01311,0 Z"/>
+											</defs>
+										</g>
+									</g>
+									<g transform="matrix(96, 0, 0, 96, 72.535, 142.5)">
+										<g fill="#000000">
+											<use xlink:href="#mfid13" fill-rule="evenodd" stroke="none"/>
+											<defs>
+												<path id="mfid14"
+														d="M0.0003937,-0.19331 L0.040157,-0.19331 L0.040157,-0.1878 L0.0051181,-0.1878 L0.0051181,-0.16811 L0.0003937,-0.16811 L0.0003937,-0.19331 Z M0.034646,-0.1626 L0.040157,-0.1626 L0.040157,-0.15788 L0.034646,-0.15788 L0.034646,-0.1626 Z M0.0003937,-0.1626 L0.029527,-0.1626 L0.029527,-0.15788 L0.0003937,-0.15788 L0.0003937,-0.1626 Z M0.0003937,-0.1504 L0.029527,-0.1504 L0.029527,-0.14607 L0.025197,-0.14607 C0.028346,-0.1437 0.029921,-0.14055 0.029921,-0.13662 C0.029921,-0.13504 0.029527,-0.13347 0.029134,-0.13189 C0.028346,-0.13032 0.027559,-0.12953 0.026772,-0.12874 C0.02559,-0.12795 0.024409,-0.12756 0.022835,-0.12717 C0.022047,-0.12677 0.020472,-0.12677 0.01811,-0.12677 L0.0003937,-0.12677 L0.0003937,-0.13189 L0.01811,-0.13189 C0.020079,-0.13189 0.021653,-0.13189 0.022441,-0.13229 C0.023622,-0.13268 0.024409,-0.13347 0.024803,-0.13425 C0.02559,-0.13544 0.025984,-0.13662 0.025984,-0.1378 C0.025984,-0.13977 0.025197,-0.14173 0.023622,-0.14331 C0.022441,-0.14449 0.020079,-0.14528 0.016142,-0.14528 L0.0003937,-0.14528 L0.0003937,-0.1504 Z M0.0098425,-0.099608 L0.0090551,-0.09449 C0.0062992,-0.095277 0.003937,-0.096852 0.0023622,-0.099214 C0.0007874,-0.10118 0.00000000000000000016263,-0.10394 0,-0.10709 C0.00000000000000000024395,-0.11142 0.0011811,-0.11496 0.003937,-0.11732 C0.0062992,-0.11969 0.010236,-0.12087 0.014567,-0.12087 C0.019685,-0.12087 0.023228,-0.11969 0.025984,-0.11732 C0.02874,-0.11457 0.029921,-0.11142 0.029921,-0.10748 C0.029921,-0.10354 0.02874,-0.1004 0.025984,-0.098033 C0.023622,-0.095671 0.019685,-0.09449 0.014961,-0.09449 C0.014567,-0.09449 0.014173,-0.09449 0.013779,-0.09449 L0.013779,-0.11614 C0.01063,-0.11575 0.0082677,-0.11496 0.0062992,-0.11339 C0.0047244,-0.11181 0.003937,-0.10984 0.003937,-0.10709 C0.003937,-0.10551 0.0043307,-0.10394 0.0055118,-0.10276 C0.0062992,-0.10158 0.007874,-0.1004 0.0098425,-0.099608 Z M0.017716,-0.11575 L0.017716,-0.099608 C0.020079,-0.1 0.022047,-0.1004 0.023228,-0.10158 C0.025197,-0.10315 0.025984,-0.10512 0.025984,-0.10748 C0.025984,-0.10984 0.025197,-0.11181 0.023622,-0.11299 C0.022441,-0.11457 0.020079,-0.11536 0.017716,-0.11575 Z M0.014961,-0.074804 C0.020472,-0.074804 0.024409,-0.073229 0.026772,-0.070473 C0.029134,-0.068111 0.029921,-0.064962 0.029921,-0.061418 C0.029921,-0.057481 0.02874,-0.054332 0.025984,-0.051576 C0.023622,-0.049213 0.020079,-0.048032 0.015354,-0.048032 C0.011811,-0.048032 0.0086614,-0.048426 0.0066929,-0.049607 C0.0047244,-0.050788 0.0027559,-0.052363 0.0015748,-0.054332 C0.0003937,-0.056694 0,-0.058662 0,-0.061418 C0.00000000000000000024395,-0.065355 0.0011811,-0.068505 0.003937,-0.071261 C0.0062992,-0.073623 0.010236,-0.074804 0.014961,-0.074804 Z M0.014961,-0.069686 C0.011417,-0.069686 0.0086614,-0.068899 0.0066929,-0.067324 C0.0047244,-0.065749 0.003937,-0.06378 0.003937,-0.061418 C0.003937,-0.059056 0.0047244,-0.057087 0.0066929,-0.055119 C0.0086614,-0.053544 0.011417,-0.052757 0.014961,-0.052757 C0.018504,-0.052757 0.02126,-0.053544 0.023228,-0.055119 C0.025197,-0.057087 0.025984,-0.059056 0.025984,-0.061418 C0.025984,-0.06378 0.025197,-0.065749 0.023228,-0.067324 C0.02126,-0.068899 0.018504,-0.069686 0.014961,-0.069686 Z M0.0003937,-0.023229 L0.0047244,-0.023229 C0.0015748,-0.025591 0.00000000000000000032526,-0.028741 0,-0.032284 C0.000000000000000000015247,-0.034252 0.0003937,-0.035827 0.0007874,-0.037008 C0.0015748,-0.038583 0.0023622,-0.039764 0.0035433,-0.040552 C0.0043307,-0.041339 0.0055118,-0.041733 0.0070866,-0.042127 C0.007874,-0.042127 0.0094488,-0.042127 0.011417,-0.042127 L0.029527,-0.042127 L0.029527,-0.037402 L0.013386,-0.037402 C0.011024,-0.037402 0.0090551,-0.037402 0.0082677,-0.037008 C0.0070866,-0.036615 0.0059055,-0.036221 0.0051181,-0.03504 C0.0047244,-0.034252 0.0043307,-0.033071 0.0043307,-0.031497 C0.0043307,-0.029922 0.0047244,-0.028741 0.0051181,-0.027166 C0.0059055,-0.025985 0.0070866,-0.025197 0.0082677,-0.02441 C0.0098425,-0.024016 0.011417,-0.023622 0.014173,-0.023622 L0.029527,-0.023622 L0.029527,-0.018898 L0.0003937,-0.018898 L0.0003937,-0.023229 Z M0.0051181,-0.00078741 L0.0007874,0 C0.0003937,-0.0011811 0.000000000000000000081315,-0.0023622 0,-0.0035434 C-0.0000000000000000012197,-0.0055119 0.0003937,-0.006693 0.0011811,-0.0078741 C0.0015748,-0.0086615 0.0023622,-0.009449 0.0031496,-0.0098427 C0.0043307,-0.010236 0.0059055,-0.010236 0.0090551,-0.010236 L0.02559,-0.010236 L0.02559,-0.014173 L0.029527,-0.014173 L0.029527,-0.010236 L0.036614,-0.010236 L0.03937,-0.0055119 L0.029527,-0.0055119 L0.029527,-0.00078741 L0.02559,-0.00078741 L0.02559,-0.0055119 L0.0086614,-0.0055119 C0.0074803,-0.0055119 0.0062992,-0.0055119 0.0059055,-0.0051182 C0.0055118,-0.0051182 0.0055118,-0.0047245 0.0051181,-0.0043308 C0.0047244,-0.0039371 0.0047244,-0.0035434 0.0047244,-0.0027559 C0.0047244,-0.0023622 0.0047244,-0.0015748 0.0051181,-0.00078741 Z"/>
+											</defs>
+										</g>
+									</g>
+									<g transform="matrix(96, 0, 0, 96, 47.892, 215.8)">
+										<g fill="#000000">
+											<use xlink:href="#mfid14" fill-rule="evenodd" stroke="none"/>
+											<defs>
+												<path id="mfid15"
+														d="M0.11535,-0.082678 L0.11614,-0.078348 C0.11496,-0.077954 0.11339,-0.077954 0.1126,-0.077954 C0.11063,-0.077954 0.10945,-0.077954 0.10827,-0.078741 C0.10748,-0.079135 0.10669,-0.079922 0.1063,-0.08071 C0.10591,-0.081891 0.10591,-0.08386 0.10591,-0.086615 L0.10591,-0.10315 L0.10197,-0.10315 L0.10197,-0.10709 L0.10591,-0.10709 L0.10591,-0.11417 L0.11063,-0.11693 L0.11063,-0.10709 L0.11535,-0.10709 L0.11535,-0.10315 L0.11063,-0.10315 L0.11063,-0.086222 C0.11063,-0.085041 0.11063,-0.08386 0.11102,-0.083466 C0.11102,-0.083072 0.11142,-0.083072 0.11181,-0.082678 C0.1122,-0.082285 0.1126,-0.082285 0.11339,-0.082285 C0.11378,-0.082285 0.11457,-0.082285 0.11535,-0.082678 Z M0.14016,-0.087403 L0.14488,-0.087009 C0.14409,-0.08386 0.14291,-0.081497 0.14055,-0.079922 C0.13858,-0.078348 0.13583,-0.07756 0.13228,-0.07756 C0.12835,-0.07756 0.1248,-0.078741 0.12244,-0.081497 C0.12008,-0.08386 0.1189,-0.087797 0.1189,-0.092521 C0.1189,-0.097246 0.12008,-0.10079 0.12244,-0.10354 C0.1248,-0.1063 0.12835,-0.10748 0.13228,-0.10748 C0.13583,-0.10748 0.13898,-0.1063 0.14173,-0.10354 C0.14409,-0.10118 0.14528,-0.097246 0.14528,-0.092521 C0.14528,-0.092521 0.14528,-0.091734 0.14528,-0.09134 L0.12362,-0.09134 C0.12402,-0.08819 0.1248,-0.085828 0.12638,-0.084253 C0.12795,-0.082285 0.12992,-0.081497 0.13228,-0.081497 C0.13425,-0.081497 0.13583,-0.081891 0.13701,-0.083072 C0.13819,-0.08386 0.13937,-0.085434 0.14016,-0.087403 Z M0.12402,-0.095277 L0.14016,-0.095277 C0.13976,-0.097639 0.13937,-0.099608 0.13819,-0.10079 C0.13661,-0.10276 0.13465,-0.10354 0.13228,-0.10354 C0.12992,-0.10354 0.12795,-0.10276 0.12638,-0.10118 C0.1252,-0.1 0.12402,-0.098033 0.12402,-0.095277 Z M0.14921,-0.086615 L0.15394,-0.087403 C0.15433,-0.085434 0.15512,-0.084253 0.1563,-0.083072 C0.15748,-0.081891 0.15945,-0.081497 0.16142,-0.081497 C0.16378,-0.081497 0.16535,-0.081891 0.16653,-0.083072 C0.16772,-0.08386 0.16811,-0.085041 0.16811,-0.086222 C0.16811,-0.087403 0.16772,-0.08819 0.16693,-0.088584 C0.16614,-0.089371 0.16457,-0.089765 0.16181,-0.090553 C0.15827,-0.09134 0.15591,-0.092127 0.15433,-0.092915 C0.15315,-0.093308 0.15197,-0.09449 0.15118,-0.095671 C0.15039,-0.096458 0.15,-0.098033 0.15,-0.099214 C0.15,-0.10079 0.15039,-0.10197 0.15118,-0.10276 C0.15157,-0.10394 0.15236,-0.10473 0.15354,-0.10551 C0.15433,-0.1063 0.15512,-0.10669 0.15669,-0.10709 C0.15787,-0.10748 0.15905,-0.10748 0.16063,-0.10748 C0.16299,-0.10748 0.16496,-0.10748 0.16653,-0.10669 C0.1685,-0.10591 0.16968,-0.10512 0.17047,-0.10394 C0.17126,-0.10276 0.17165,-0.10118 0.17205,-0.099608 L0.16732,-0.09882 C0.16732,-0.1004 0.16653,-0.10158 0.16535,-0.10236 C0.16457,-0.10315 0.16299,-0.10354 0.16102,-0.10354 C0.15866,-0.10354 0.15709,-0.10315 0.1563,-0.10236 C0.15551,-0.10158 0.15472,-0.10079 0.15472,-0.1 C0.15472,-0.099214 0.15512,-0.09882 0.15551,-0.098033 C0.15591,-0.097639 0.1563,-0.097246 0.15748,-0.096852 C0.15787,-0.096852 0.15905,-0.096458 0.16181,-0.095671 C0.16496,-0.094883 0.16732,-0.094096 0.1689,-0.093308 C0.17008,-0.092915 0.17126,-0.092127 0.17205,-0.090946 C0.17283,-0.089765 0.17323,-0.08819 0.17323,-0.086615 C0.17323,-0.085041 0.17283,-0.083466 0.17165,-0.081891 C0.17087,-0.08071 0.16968,-0.079529 0.16772,-0.078741 C0.16575,-0.077954 0.16378,-0.07756 0.16181,-0.07756 C0.15787,-0.07756 0.15512,-0.078348 0.15315,-0.079922 C0.15118,-0.081497 0.15,-0.08386 0.14921,-0.086615 Z M0.18976,-0.082678 L0.19016,-0.078348 C0.18898,-0.077954 0.18779,-0.077954 0.18661,-0.077954 C0.18504,-0.077954 0.18346,-0.077954 0.18268,-0.078741 C0.1815,-0.079135 0.18071,-0.079922 0.18031,-0.08071 C0.17992,-0.081891 0.17992,-0.08386 0.17992,-0.086615 L0.17992,-0.10315 L0.17638,-0.10315 L0.17638,-0.10709 L0.17992,-0.10709 L0.17992,-0.11417 L0.18465,-0.11693 L0.18465,-0.10709 L0.18976,-0.10709 L0.18976,-0.10315 L0.18465,-0.10315 L0.18465,-0.086222 C0.18465,-0.085041 0.18465,-0.08386 0.18504,-0.083466 C0.18504,-0.083072 0.18543,-0.083072 0.18583,-0.082678 C0.18622,-0.082285 0.18661,-0.082285 0.1874,-0.082285 C0.18819,-0.082285 0.18858,-0.082285 0.18976,-0.082678 Z M0,-0.011417 L0,-0.040158 L0.0043307,-0.040158 L0.0043307,-0.036221 C0.0051181,-0.037796 0.0062992,-0.038977 0.007874,-0.039764 C0.0094488,-0.040552 0.011024,-0.040945 0.012992,-0.040945 C0.014961,-0.040945 0.016929,-0.040552 0.01811,-0.039764 C0.019685,-0.038583 0.020472,-0.037402 0.02126,-0.035827 C0.023228,-0.039371 0.026378,-0.040945 0.029921,-0.040945 C0.033071,-0.040945 0.035039,-0.040158 0.036614,-0.038583 C0.038189,-0.037008 0.038976,-0.034646 0.038976,-0.031103 L0.038976,-0.011417 L0.034252,-0.011417 L0.034252,-0.029528 C0.034252,-0.031497 0.033858,-0.033071 0.033464,-0.033859 C0.033464,-0.034646 0.032677,-0.035434 0.03189,-0.035827 C0.031102,-0.036615 0.029921,-0.036615 0.029134,-0.036615 C0.026772,-0.036615 0.025197,-0.036221 0.024016,-0.034646 C0.022441,-0.033465 0.022047,-0.031103 0.022047,-0.028347 L0.022047,-0.011417 L0.016929,-0.011417 L0.016929,-0.030315 C0.016929,-0.032284 0.016535,-0.033859 0.015748,-0.03504 C0.014961,-0.036221 0.013779,-0.036615 0.011811,-0.036615 C0.01063,-0.036615 0.0094488,-0.036221 0.0082677,-0.035827 C0.0070866,-0.03504 0.0059055,-0.033859 0.0055118,-0.032284 C0.0051181,-0.031103 0.0047244,-0.029134 0.0047244,-0.026378 L0.0047244,-0.011417 L0,-0.011417 Z M0.044488,-0.025985 C0.044488,-0.031103 0.045669,-0.03504 0.048819,-0.037796 C0.051181,-0.039764 0.054331,-0.040945 0.057874,-0.040945 C0.061811,-0.040945 0.06496,-0.039764 0.067716,-0.037008 C0.070079,-0.034646 0.07126,-0.030709 0.07126,-0.026378 C0.07126,-0.022441 0.070866,-0.019685 0.069685,-0.017717 C0.068504,-0.015355 0.066929,-0.01378 0.06496,-0.012599 C0.062598,-0.011417 0.060236,-0.011024 0.057874,-0.011024 C0.053937,-0.011024 0.050394,-0.012205 0.048031,-0.014567 C0.045669,-0.017323 0.044488,-0.02126 0.044488,-0.025985 Z M0.049212,-0.025985 C0.049212,-0.022048 0.05,-0.019292 0.051575,-0.017717 C0.053543,-0.015748 0.055512,-0.014961 0.057874,-0.014961 C0.060236,-0.014961 0.062205,-0.015748 0.063779,-0.017717 C0.065354,-0.019685 0.066142,-0.022441 0.066142,-0.025985 C0.066142,-0.029528 0.065354,-0.032284 0.063779,-0.034252 C0.062205,-0.035827 0.060236,-0.037008 0.057874,-0.037008 C0.055512,-0.037008 0.053543,-0.035827 0.051575,-0.034252 C0.05,-0.032284 0.049212,-0.029528 0.049212,-0.025985 Z M0.077165,-0.011417 L0.077165,-0.040158 L0.081496,-0.040158 L0.081496,-0.036221 C0.083464,-0.039371 0.086614,-0.040945 0.090551,-0.040945 C0.092519,-0.040945 0.094094,-0.040552 0.095275,-0.040158 C0.09685,-0.039371 0.098031,-0.038583 0.098819,-0.037402 C0.099212,-0.036615 0.1,-0.035434 0.1,-0.033859 C0.10039,-0.033071 0.10039,-0.031497 0.10039,-0.029134 L0.10039,-0.011417 L0.095669,-0.011417 L0.095669,-0.029134 C0.095669,-0.031103 0.095275,-0.032678 0.094882,-0.033465 C0.094488,-0.034646 0.094094,-0.035434 0.092913,-0.035827 C0.092126,-0.036615 0.090945,-0.036615 0.089764,-0.036615 C0.087401,-0.036615 0.085827,-0.036221 0.084252,-0.034646 C0.082677,-0.033465 0.08189,-0.031103 0.08189,-0.027166 L0.08189,-0.011417 L0.077165,-0.011417 Z M0.1185,-0.015748 L0.11929,-0.011417 C0.11772,-0.011417 0.11654,-0.011024 0.11575,-0.011024 C0.11378,-0.011024 0.1126,-0.011417 0.11142,-0.011811 C0.11063,-0.012599 0.10984,-0.013386 0.10945,-0.014173 C0.10905,-0.014961 0.10866,-0.016929 0.10866,-0.020079 L0.10866,-0.036615 L0.10512,-0.036615 L0.10512,-0.040158 L0.10866,-0.040158 L0.10866,-0.047639 L0.11378,-0.050394 L0.11378,-0.040158 L0.1185,-0.040158 L0.1185,-0.036615 L0.11378,-0.036615 L0.11378,-0.019685 C0.11378,-0.018111 0.11378,-0.017323 0.11378,-0.016929 C0.11417,-0.016536 0.11457,-0.016142 0.11496,-0.016142 C0.11535,-0.015748 0.11575,-0.015748 0.11654,-0.015748 C0.11693,-0.015748 0.11772,-0.015748 0.1185,-0.015748 Z M0.12323,-0.011417 L0.12323,-0.051182 L0.12835,-0.051182 L0.12835,-0.037008 C0.13071,-0.039764 0.13346,-0.040945 0.13701,-0.040945 C0.13898,-0.040945 0.14094,-0.040552 0.14252,-0.039764 C0.14409,-0.038977 0.14528,-0.037796 0.14567,-0.036221 C0.14646,-0.034646 0.14685,-0.032678 0.14685,-0.029922 L0.14685,-0.011417 L0.14173,-0.011417 L0.14173,-0.029922 C0.14173,-0.032284 0.14134,-0.033859 0.14016,-0.03504 C0.13937,-0.036221 0.13779,-0.036615 0.13583,-0.036615 C0.13425,-0.036615 0.13307,-0.036221 0.13189,-0.035434 C0.13071,-0.03504 0.12953,-0.033859 0.12913,-0.032678 C0.12874,-0.031103 0.12835,-0.029528 0.12835,-0.027166 L0.12835,-0.011417 L0.12323,-0.011417 Z M0.15433,-0.011417 L0.15433,-0.051182 L0.15905,-0.051182 L0.15905,-0.011417 L0.15433,-0.011417 Z M0.16653,-0.00039371 L0.16575,-0.0051182 C0.16693,-0.0047245 0.16772,-0.0043308 0.1685,-0.0043308 C0.16968,-0.0043308 0.17047,-0.0047245 0.17126,-0.0051182 C0.17205,-0.0055119 0.17244,-0.0059056 0.17283,-0.006693 C0.17323,-0.0070867 0.17362,-0.0082678 0.17441,-0.010236 C0.17441,-0.01063 0.1748,-0.011024 0.1748,-0.011417 L0.16378,-0.040158 L0.1689,-0.040158 L0.1752,-0.023622 C0.17598,-0.021654 0.17677,-0.019292 0.17716,-0.016929 C0.17795,-0.019292 0.17835,-0.02126 0.17913,-0.023622 L0.18543,-0.040158 L0.19016,-0.040158 L0.17953,-0.011024 C0.17835,-0.0078741 0.17716,-0.0055119 0.17677,-0.0043308 C0.17559,-0.0027559 0.1748,-0.0015748 0.17362,-0.00078741 C0.17244,-0.00039371 0.17126,-0.00000000000000000081315 0.16968,0 C0.1685,0 0.16772,0 0.16653,-0.00039371 Z"/>
+											</defs>
+										</g>
+									</g>
+									<g transform="matrix(96, 0, 0, 96, 55.149, 96.329)">
+										<g fill="#000000">
+											<use xlink:href="#mfid15" fill-rule="evenodd" stroke="none"/>
+											<defs>
+												<path id="mfid16"
+														d="M0,-0.059056 L0,-0.088978 L0.011024,-0.088978 C0.012992,-0.088978 0.014567,-0.088584 0.015748,-0.088584 C0.016929,-0.08819 0.018504,-0.087797 0.019291,-0.087009 C0.020472,-0.086615 0.02126,-0.085434 0.021653,-0.084253 C0.022441,-0.083072 0.022441,-0.081497 0.022441,-0.080316 C0.022441,-0.07756 0.021653,-0.075592 0.020079,-0.073623 C0.018504,-0.072048 0.015748,-0.071261 0.011417,-0.071261 L0.003937,-0.071261 L0.003937,-0.059056 L0,-0.059056 Z M0.003937,-0.074804 L0.011417,-0.074804 C0.014173,-0.074804 0.015748,-0.075198 0.016929,-0.075985 C0.01811,-0.077166 0.018504,-0.078348 0.018504,-0.079922 C0.018504,-0.081104 0.01811,-0.082285 0.017716,-0.083072 C0.016929,-0.084253 0.016142,-0.084647 0.014961,-0.085041 C0.014567,-0.085041 0.013386,-0.085434 0.011417,-0.085434 L0.003937,-0.085434 L0.003937,-0.074804 Z M0.027165,-0.059056 L0.027165,-0.08071 L0.030315,-0.08071 L0.030315,-0.077166 C0.031102,-0.078741 0.03189,-0.079922 0.032677,-0.080316 C0.033464,-0.08071 0.034252,-0.081104 0.035039,-0.081104 C0.03622,-0.081104 0.037795,-0.08071 0.038976,-0.079922 L0.037401,-0.076379 C0.036614,-0.077166 0.035827,-0.077166 0.035039,-0.077166 C0.034252,-0.077166 0.033464,-0.077166 0.032677,-0.076379 C0.032283,-0.075985 0.031496,-0.075198 0.031496,-0.074411 C0.031102,-0.073229 0.030709,-0.071655 0.030709,-0.07008 L0.030709,-0.059056 L0.027165,-0.059056 Z M0.055905,-0.066143 L0.059449,-0.065355 C0.059055,-0.063387 0.057874,-0.061418 0.056299,-0.060237 C0.054724,-0.059056 0.052756,-0.058662 0.05,-0.058662 C0.04685,-0.058662 0.044488,-0.05945 0.04252,-0.061418 C0.040945,-0.063387 0.039764,-0.066143 0.039764,-0.069686 C0.039764,-0.073229 0.040945,-0.075985 0.04252,-0.077954 C0.044488,-0.079922 0.04685,-0.081104 0.05,-0.081104 C0.052756,-0.081104 0.055118,-0.079922 0.057086,-0.077954 C0.058661,-0.075985 0.059842,-0.073229 0.059842,-0.069686 C0.059842,-0.069686 0.059842,-0.069292 0.059842,-0.068899 L0.043701,-0.068899 C0.043701,-0.066536 0.044488,-0.064568 0.045669,-0.063387 C0.04685,-0.062206 0.048425,-0.061418 0.05,-0.061418 C0.051575,-0.061418 0.052756,-0.061812 0.053543,-0.062599 C0.054331,-0.063387 0.055118,-0.064568 0.055905,-0.066143 Z M0.043701,-0.071655 L0.055905,-0.071655 C0.055512,-0.073623 0.055118,-0.075198 0.054331,-0.075985 C0.053149,-0.077166 0.051968,-0.077954 0.05,-0.077954 C0.048425,-0.077954 0.04685,-0.07756 0.045669,-0.076379 C0.044488,-0.075198 0.044094,-0.073623 0.043701,-0.071655 Z M0.062598,-0.065355 L0.066535,-0.066143 C0.066535,-0.064568 0.067323,-0.063387 0.06811,-0.062599 C0.068897,-0.061812 0.070472,-0.061418 0.072047,-0.061418 C0.073622,-0.061418 0.074803,-0.061812 0.07559,-0.062599 C0.076378,-0.063387 0.077165,-0.064174 0.077165,-0.064962 C0.077165,-0.065749 0.076771,-0.066536 0.075984,-0.06693 C0.075197,-0.067324 0.074016,-0.067718 0.072047,-0.068111 C0.069291,-0.068899 0.067716,-0.069292 0.066535,-0.069686 C0.065354,-0.070473 0.064567,-0.070867 0.064173,-0.072048 C0.063779,-0.072836 0.063386,-0.073623 0.063386,-0.074804 C0.063386,-0.075592 0.063779,-0.076773 0.064173,-0.07756 C0.064567,-0.078348 0.06496,-0.079135 0.065748,-0.079529 C0.066535,-0.079922 0.067323,-0.080316 0.06811,-0.08071 C0.069291,-0.08071 0.070079,-0.081104 0.07126,-0.081104 C0.072834,-0.081104 0.074409,-0.08071 0.075984,-0.080316 C0.077165,-0.079922 0.077953,-0.079135 0.07874,-0.078348 C0.079134,-0.07756 0.079527,-0.076379 0.079921,-0.074804 L0.076378,-0.074411 C0.075984,-0.075592 0.07559,-0.076379 0.074803,-0.077166 C0.074016,-0.07756 0.072834,-0.077954 0.071653,-0.077954 C0.070079,-0.077954 0.068897,-0.07756 0.06811,-0.077166 C0.067323,-0.076773 0.066929,-0.075985 0.066929,-0.075198 C0.066929,-0.074804 0.066929,-0.074411 0.067323,-0.074017 C0.067716,-0.073623 0.06811,-0.073229 0.068897,-0.072836 C0.069291,-0.072836 0.070079,-0.072442 0.072047,-0.072048 C0.074409,-0.071261 0.076378,-0.070867 0.077559,-0.070473 C0.078346,-0.07008 0.079134,-0.069292 0.079921,-0.068505 C0.080315,-0.067718 0.080708,-0.066536 0.080708,-0.065355 C0.080708,-0.064174 0.080315,-0.062993 0.079527,-0.061812 C0.07874,-0.060631 0.077953,-0.059843 0.076378,-0.05945 C0.075197,-0.058662 0.073622,-0.058662 0.072047,-0.058662 C0.069291,-0.058662 0.066929,-0.059056 0.065748,-0.060237 C0.064173,-0.061418 0.062992,-0.062993 0.062598,-0.065355 Z M0.083464,-0.065355 L0.087401,-0.066143 C0.087401,-0.064568 0.088189,-0.063387 0.088976,-0.062599 C0.089764,-0.061812 0.091338,-0.061418 0.092913,-0.061418 C0.094488,-0.061418 0.095669,-0.061812 0.096456,-0.062599 C0.097244,-0.063387 0.097637,-0.064174 0.097637,-0.064962 C0.097637,-0.065749 0.097244,-0.066536 0.09685,-0.06693 C0.096063,-0.067324 0.094882,-0.067718 0.092913,-0.068111 C0.090157,-0.068899 0.088582,-0.069292 0.087401,-0.069686 C0.08622,-0.070473 0.085433,-0.070867 0.085039,-0.072048 C0.084645,-0.072836 0.084252,-0.073623 0.084252,-0.074804 C0.084252,-0.075592 0.084252,-0.076773 0.085039,-0.07756 C0.085433,-0.078348 0.085827,-0.079135 0.086614,-0.079529 C0.087401,-0.079922 0.088189,-0.080316 0.088976,-0.08071 C0.090157,-0.08071 0.090945,-0.081104 0.092126,-0.081104 C0.093701,-0.081104 0.095275,-0.08071 0.096456,-0.080316 C0.098031,-0.079922 0.098819,-0.079135 0.099606,-0.078348 C0.1,-0.07756 0.10039,-0.076379 0.10079,-0.074804 L0.097244,-0.074411 C0.09685,-0.075592 0.096456,-0.076379 0.095669,-0.077166 C0.094882,-0.07756 0.093701,-0.077954 0.092519,-0.077954 C0.090945,-0.077954 0.08937,-0.07756 0.088976,-0.077166 C0.088189,-0.076773 0.087795,-0.075985 0.087795,-0.075198 C0.087795,-0.074804 0.087795,-0.074411 0.088189,-0.074017 C0.088582,-0.073623 0.088976,-0.073229 0.089764,-0.072836 C0.090157,-0.072836 0.090945,-0.072442 0.092913,-0.072048 C0.095275,-0.071261 0.097244,-0.070867 0.098425,-0.070473 C0.099212,-0.07008 0.1,-0.069292 0.10079,-0.068505 C0.10118,-0.067718 0.10157,-0.066536 0.10157,-0.065355 C0.10157,-0.064174 0.10118,-0.062993 0.10039,-0.061812 C0.099606,-0.060631 0.098819,-0.059843 0.097244,-0.05945 C0.096063,-0.058662 0.094488,-0.058662 0.092913,-0.058662 C0.090157,-0.058662 0.087795,-0.059056 0.08622,-0.060237 C0.085039,-0.061418 0.083858,-0.062993 0.083464,-0.065355 Z M0.12559,-0.062206 L0.12598,-0.059056 C0.1248,-0.058662 0.12402,-0.058662 0.12323,-0.058662 C0.12165,-0.058662 0.12087,-0.059056 0.12008,-0.05945 C0.11929,-0.059843 0.1189,-0.060237 0.1185,-0.061025 C0.11811,-0.061812 0.11811,-0.062993 0.11811,-0.065355 L0.11811,-0.07756 L0.11535,-0.07756 L0.11535,-0.08071 L0.11811,-0.08071 L0.11811,-0.085828 L0.12165,-0.08819 L0.12165,-0.08071 L0.12559,-0.08071 L0.12559,-0.07756 L0.12165,-0.07756 L0.12165,-0.064962 C0.12165,-0.064174 0.12165,-0.063387 0.12205,-0.062993 C0.12205,-0.062599 0.12244,-0.062599 0.12244,-0.062206 C0.12283,-0.062206 0.12323,-0.062206 0.12402,-0.062206 C0.12441,-0.062206 0.1248,-0.062206 0.12559,-0.062206 Z M0.12913,-0.059056 L0.12913,-0.088978 L0.13268,-0.088978 L0.13268,-0.077954 C0.13425,-0.079922 0.13661,-0.081104 0.13898,-0.081104 C0.14094,-0.081104 0.14213,-0.08071 0.14331,-0.079922 C0.14449,-0.079529 0.14528,-0.078741 0.14567,-0.07756 C0.14646,-0.076379 0.14646,-0.074804 0.14646,-0.072442 L0.14646,-0.059056 L0.14291,-0.059056 L0.14291,-0.072442 C0.14291,-0.074411 0.14252,-0.075592 0.14173,-0.076773 C0.14094,-0.07756 0.13976,-0.077954 0.13858,-0.077954 C0.1374,-0.077954 0.13622,-0.07756 0.13543,-0.077166 C0.13425,-0.076379 0.13386,-0.075592 0.13346,-0.074804 C0.13307,-0.073623 0.13268,-0.072442 0.13268,-0.070867 L0.13268,-0.059056 L0.12913,-0.059056 Z M0.16693,-0.066143 L0.17087,-0.065355 C0.17008,-0.063387 0.1689,-0.061418 0.16732,-0.060237 C0.16575,-0.059056 0.16378,-0.058662 0.16142,-0.058662 C0.15827,-0.058662 0.15551,-0.05945 0.15394,-0.061418 C0.15197,-0.063387 0.15118,-0.066143 0.15118,-0.069686 C0.15118,-0.073229 0.15197,-0.075985 0.15394,-0.077954 C0.15551,-0.079922 0.15827,-0.081104 0.16102,-0.081104 C0.16378,-0.081104 0.16614,-0.079922 0.16811,-0.077954 C0.17008,-0.075985 0.17087,-0.073229 0.17087,-0.069686 C0.17087,-0.069686 0.17087,-0.069292 0.17087,-0.068899 L0.15472,-0.068899 C0.15472,-0.066536 0.15551,-0.064568 0.15669,-0.063387 C0.15787,-0.062206 0.15945,-0.061418 0.16142,-0.061418 C0.1626,-0.061418 0.16378,-0.061812 0.16457,-0.062599 C0.16575,-0.063387 0.16653,-0.064568 0.16693,-0.066143 Z M0.15512,-0.071655 L0.16693,-0.071655 C0.16693,-0.073623 0.16653,-0.075198 0.16575,-0.075985 C0.16457,-0.077166 0.16299,-0.077954 0.16102,-0.077954 C0.15945,-0.077954 0.15787,-0.07756 0.15669,-0.076379 C0.15591,-0.075198 0.15512,-0.073623 0.15512,-0.071655 Z M0.19016,-0.059056 L0.18701,-0.059056 L0.18701,-0.088978 L0.19055,-0.088978 L0.19055,-0.077954 C0.19213,-0.079922 0.19409,-0.081104 0.19646,-0.081104 C0.19803,-0.081104 0.19921,-0.08071 0.20039,-0.080316 C0.20157,-0.079529 0.20236,-0.079135 0.20315,-0.077954 C0.20394,-0.077166 0.20472,-0.075985 0.20512,-0.074411 C0.20551,-0.073229 0.20551,-0.071655 0.20551,-0.07008 C0.20551,-0.066536 0.20472,-0.063387 0.20276,-0.061418 C0.20118,-0.05945 0.19882,-0.058662 0.19646,-0.058662 C0.1937,-0.058662 0.19173,-0.05945 0.19016,-0.061812 L0.19016,-0.059056 Z M0.19016,-0.07008 C0.19016,-0.067324 0.19055,-0.065355 0.19134,-0.064174 C0.19252,-0.062599 0.19409,-0.061418 0.19606,-0.061418 C0.19764,-0.061418 0.19921,-0.062206 0.2,-0.063387 C0.20118,-0.064962 0.20197,-0.06693 0.20197,-0.069686 C0.20197,-0.072442 0.20118,-0.074804 0.20039,-0.075985 C0.19921,-0.077166 0.19764,-0.077954 0.19606,-0.077954 C0.19449,-0.077954 0.19331,-0.077166 0.19213,-0.075985 C0.19094,-0.074411 0.19016,-0.072442 0.19016,-0.07008 Z M0.22441,-0.059056 L0.22441,-0.062206 C0.22244,-0.059843 0.22047,-0.058662 0.21732,-0.058662 C0.21614,-0.058662 0.21496,-0.058662 0.21378,-0.059056 C0.2126,-0.059843 0.21181,-0.060237 0.21142,-0.061025 C0.21102,-0.061812 0.21063,-0.062599 0.21024,-0.06378 C0.21024,-0.064568 0.21024,-0.065749 0.21024,-0.067324 L0.21024,-0.08071 L0.21378,-0.08071 L0.21378,-0.068505 C0.21378,-0.066536 0.21378,-0.065355 0.21378,-0.064568 C0.21417,-0.06378 0.21457,-0.062993 0.21535,-0.062599 C0.21614,-0.061812 0.21693,-0.061812 0.21811,-0.061812 C0.21929,-0.061812 0.22047,-0.061812 0.22126,-0.062599 C0.22205,-0.062993 0.22283,-0.06378 0.22323,-0.064962 C0.22362,-0.065749 0.22402,-0.067324 0.22402,-0.068899 L0.22402,-0.08071 L0.22756,-0.08071 L0.22756,-0.059056 L0.22441,-0.059056 Z M0.24134,-0.062206 L0.24173,-0.059056 C0.24094,-0.058662 0.23976,-0.058662 0.23898,-0.058662 C0.23779,-0.058662 0.23661,-0.059056 0.23583,-0.05945 C0.23504,-0.059843 0.23464,-0.060237 0.23425,-0.061025 C0.23425,-0.061812 0.23386,-0.062993 0.23386,-0.065355 L0.23386,-0.07756 L0.2311,-0.07756 L0.2311,-0.08071 L0.23386,-0.08071 L0.23386,-0.085828 L0.23779,-0.08819 L0.23779,-0.08071 L0.24134,-0.08071 L0.24134,-0.07756 L0.23779,-0.07756 L0.23779,-0.064962 C0.23779,-0.064174 0.23779,-0.063387 0.23779,-0.062993 C0.23779,-0.062599 0.23819,-0.062599 0.23858,-0.062206 C0.23858,-0.062206 0.23898,-0.062206 0.23976,-0.062206 C0.24016,-0.062206 0.24055,-0.062206 0.24134,-0.062206 Z M0.25276,-0.062206 L0.25354,-0.059056 C0.25236,-0.058662 0.25157,-0.058662 0.25079,-0.058662 C0.24921,-0.058662 0.24842,-0.059056 0.24764,-0.05945 C0.24685,-0.059843 0.24646,-0.060237 0.24606,-0.061025 C0.24567,-0.061812 0.24567,-0.062993 0.24567,-0.065355 L0.24567,-0.07756 L0.24291,-0.07756 L0.24291,-0.08071 L0.24567,-0.08071 L0.24567,-0.085828 L0.24921,-0.08819 L0.24921,-0.08071 L0.25276,-0.08071 L0.25276,-0.07756 L0.24921,-0.07756 L0.24921,-0.064962 C0.24921,-0.064174 0.24921,-0.063387 0.24921,-0.062993 C0.24961,-0.062599 0.24961,-0.062599 0.25,-0.062206 C0.25039,-0.062206 0.25079,-0.062206 0.25118,-0.062206 C0.25157,-0.062206 0.25236,-0.062206 0.25276,-0.062206 Z M0.25512,-0.069686 C0.25512,-0.073623 0.2563,-0.076773 0.25827,-0.078741 C0.26024,-0.080316 0.2626,-0.081104 0.26535,-0.081104 C0.26811,-0.081104 0.27047,-0.079922 0.27244,-0.077954 C0.27441,-0.075985 0.2752,-0.073623 0.2752,-0.07008 C0.2752,-0.067324 0.2748,-0.064962 0.27401,-0.063387 C0.27323,-0.061812 0.27205,-0.060631 0.27047,-0.059843 C0.2689,-0.059056 0.26693,-0.058662 0.26535,-0.058662 C0.2622,-0.058662 0.25984,-0.05945 0.25787,-0.061418 C0.2559,-0.063387 0.25512,-0.066143 0.25512,-0.069686 Z M0.25866,-0.069686 C0.25866,-0.06693 0.25945,-0.064962 0.26063,-0.063387 C0.26181,-0.062206 0.26339,-0.061418 0.26535,-0.061418 C0.26693,-0.061418 0.2685,-0.062206 0.26968,-0.063387 C0.27087,-0.064962 0.27165,-0.06693 0.27165,-0.069686 C0.27165,-0.072442 0.27087,-0.074411 0.26968,-0.075985 C0.2685,-0.077166 0.26693,-0.077954 0.26535,-0.077954 C0.26339,-0.077954 0.26181,-0.077166 0.26063,-0.075985 C0.25945,-0.074411 0.25866,-0.072442 0.25866,-0.069686 Z M0.27953,-0.059056 L0.27953,-0.08071 L0.28307,-0.08071 L0.28307,-0.07756 C0.28464,-0.079922 0.28701,-0.081104 0.28976,-0.081104 C0.29094,-0.081104 0.29213,-0.08071 0.29331,-0.080316 C0.29449,-0.079922 0.29527,-0.079135 0.29567,-0.078348 C0.29646,-0.07756 0.29685,-0.076773 0.29685,-0.075985 C0.29724,-0.075198 0.29724,-0.074017 0.29724,-0.072048 L0.29724,-0.059056 L0.2937,-0.059056 L0.2937,-0.072048 C0.2937,-0.073623 0.29331,-0.074804 0.29291,-0.075592 C0.29291,-0.075985 0.29213,-0.076773 0.29173,-0.077166 C0.29094,-0.07756 0.29016,-0.077954 0.28898,-0.077954 C0.2874,-0.077954 0.28622,-0.07756 0.28504,-0.076379 C0.28386,-0.075198 0.28346,-0.073623 0.28346,-0.070867 L0.28346,-0.059056 L0.27953,-0.059056 Z M0.022441,-0.0090553 L0.018898,-0.0090553 L0.018898,-0.038583 L0.022441,-0.038583 L0.022441,-0.027953 C0.024016,-0.029922 0.025984,-0.031103 0.028346,-0.031103 C0.029921,-0.031103 0.031102,-0.030709 0.032283,-0.030315 C0.033464,-0.029528 0.034646,-0.029134 0.035039,-0.027953 C0.035827,-0.027166 0.036614,-0.025985 0.037008,-0.02441 C0.037401,-0.023229 0.037795,-0.021654 0.037795,-0.020079 C0.037795,-0.016536 0.036614,-0.013386 0.035039,-0.011417 C0.033071,-0.009449 0.030709,-0.0086615 0.028346,-0.0086615 C0.025984,-0.0086615 0.023622,-0.009449 0.022441,-0.011811 L0.022441,-0.0090553 Z M0.022441,-0.020079 C0.022441,-0.017323 0.022835,-0.015355 0.023228,-0.014173 C0.024409,-0.012599 0.025984,-0.011417 0.027953,-0.011417 C0.029527,-0.011417 0.031102,-0.012205 0.032283,-0.013386 C0.033464,-0.014961 0.033858,-0.016929 0.033858,-0.019685 C0.033858,-0.022441 0.033464,-0.024804 0.032283,-0.025985 C0.031102,-0.027166 0.029921,-0.027953 0.028346,-0.027953 C0.026772,-0.027953 0.025197,-0.027166 0.024016,-0.025985 C0.022835,-0.02441 0.022441,-0.022441 0.022441,-0.020079 Z M0.056693,-0.015748 L0.06063,-0.015355 C0.060236,-0.013386 0.059055,-0.011417 0.05748,-0.010236 C0.055905,-0.0090553 0.053543,-0.0086615 0.051181,-0.0086615 C0.048031,-0.0086615 0.045669,-0.009449 0.043701,-0.011417 C0.041732,-0.013386 0.040945,-0.016142 0.040945,-0.019685 C0.040945,-0.023229 0.041732,-0.025985 0.043701,-0.027953 C0.045669,-0.029922 0.048031,-0.031103 0.051181,-0.031103 C0.053937,-0.031103 0.056299,-0.029922 0.057874,-0.027953 C0.059842,-0.025985 0.06063,-0.023229 0.06063,-0.019685 C0.06063,-0.019685 0.06063,-0.019292 0.06063,-0.018898 L0.044488,-0.018898 C0.044882,-0.016536 0.045669,-0.014567 0.04685,-0.013386 C0.048031,-0.012205 0.049212,-0.011417 0.051181,-0.011417 C0.052362,-0.011417 0.053543,-0.011811 0.054724,-0.012599 C0.055512,-0.013386 0.056299,-0.014567 0.056693,-0.015748 Z M0.044882,-0.021654 L0.057086,-0.021654 C0.056693,-0.023622 0.056299,-0.024804 0.055512,-0.025985 C0.054331,-0.027166 0.052756,-0.027953 0.051181,-0.027953 C0.049212,-0.027953 0.048031,-0.027559 0.04685,-0.026378 C0.045669,-0.025197 0.044882,-0.023622 0.044882,-0.021654 Z M0.066142,-0.0090553 L0.066142,-0.027559 L0.062992,-0.027559 L0.062992,-0.030709 L0.066142,-0.030709 L0.066142,-0.032678 C0.066142,-0.034252 0.066142,-0.035434 0.066535,-0.036221 C0.066929,-0.037008 0.067716,-0.037796 0.068504,-0.038583 C0.069291,-0.038977 0.070472,-0.039371 0.072047,-0.039371 C0.073228,-0.039371 0.074409,-0.038977 0.07559,-0.038977 L0.075197,-0.035827 C0.074409,-0.035827 0.073622,-0.035827 0.072834,-0.035827 C0.071653,-0.035827 0.070866,-0.035827 0.070472,-0.03504 C0.070079,-0.034646 0.069685,-0.033859 0.069685,-0.032678 L0.069685,-0.030709 L0.074016,-0.030709 L0.074016,-0.027559 L0.069685,-0.027559 L0.069685,-0.0090553 L0.066142,-0.0090553 Z M0.07559,-0.019685 C0.07559,-0.023622 0.076771,-0.026772 0.07874,-0.028741 C0.080708,-0.030315 0.083071,-0.031103 0.085827,-0.031103 C0.088582,-0.031103 0.090945,-0.029922 0.092913,-0.027953 C0.094882,-0.025985 0.095669,-0.023622 0.095669,-0.020079 C0.095669,-0.017323 0.095275,-0.014961 0.094488,-0.013386 C0.093701,-0.011811 0.092519,-0.01063 0.090945,-0.0098427 C0.08937,-0.0090553 0.087401,-0.0086615 0.085827,-0.0086615 C0.082677,-0.0086615 0.080315,-0.009449 0.078346,-0.011417 C0.076378,-0.013386 0.07559,-0.016142 0.07559,-0.019685 Z M0.079134,-0.019685 C0.079134,-0.016929 0.079921,-0.014961 0.081102,-0.013386 C0.082283,-0.012205 0.083858,-0.011417 0.085827,-0.011417 C0.087401,-0.011417 0.088976,-0.012205 0.090157,-0.013386 C0.091338,-0.014961 0.092126,-0.016929 0.092126,-0.019685 C0.092126,-0.022441 0.091338,-0.02441 0.090157,-0.025985 C0.088976,-0.027166 0.087401,-0.027953 0.085827,-0.027953 C0.083858,-0.027953 0.082283,-0.027166 0.081102,-0.025985 C0.079921,-0.02441 0.079134,-0.022441 0.079134,-0.019685 Z M0.1,-0.0090553 L0.1,-0.030709 L0.10315,-0.030709 L0.10315,-0.027166 C0.10433,-0.028741 0.10512,-0.029922 0.10551,-0.030315 C0.1063,-0.030709 0.10709,-0.031103 0.10787,-0.031103 C0.10905,-0.031103 0.11063,-0.030709 0.11181,-0.029922 L0.11063,-0.026378 C0.10945,-0.027166 0.10866,-0.027166 0.10787,-0.027166 C0.10709,-0.027166 0.1063,-0.027166 0.10551,-0.026378 C0.10512,-0.025985 0.10472,-0.025197 0.10433,-0.02441 C0.10394,-0.023229 0.10354,-0.021654 0.10354,-0.020079 L0.10354,-0.0090553 L0.1,-0.0090553 Z M0.12874,-0.015748 L0.13228,-0.015355 C0.13189,-0.013386 0.13071,-0.011417 0.12913,-0.010236 C0.12756,-0.0090553 0.12559,-0.0086615 0.12283,-0.0086615 C0.11968,-0.0086615 0.11732,-0.009449 0.11535,-0.011417 C0.11378,-0.013386 0.1126,-0.016142 0.1126,-0.019685 C0.1126,-0.023229 0.11378,-0.025985 0.11535,-0.027953 C0.11732,-0.029922 0.11968,-0.031103 0.12283,-0.031103 C0.12559,-0.031103 0.12795,-0.029922 0.12992,-0.027953 C0.1315,-0.025985 0.13268,-0.023229 0.13268,-0.019685 C0.13268,-0.019685 0.13268,-0.019292 0.13268,-0.018898 L0.11654,-0.018898 C0.11654,-0.016536 0.11732,-0.014567 0.1185,-0.013386 C0.11968,-0.012205 0.12126,-0.011417 0.12283,-0.011417 C0.12441,-0.011417 0.12559,-0.011811 0.12638,-0.012599 C0.12756,-0.013386 0.12795,-0.014567 0.12874,-0.015748 Z M0.11654,-0.021654 L0.12874,-0.021654 C0.12874,-0.023622 0.12795,-0.024804 0.12716,-0.025985 C0.12638,-0.027166 0.1248,-0.027953 0.12283,-0.027953 C0.12126,-0.027953 0.11968,-0.027559 0.1185,-0.026378 C0.11732,-0.025197 0.11693,-0.023622 0.11654,-0.021654 Z M0.14882,-0.0090553 L0.14882,-0.030709 L0.15197,-0.030709 L0.15197,-0.027559 C0.15276,-0.028741 0.15354,-0.029528 0.15472,-0.029922 C0.15591,-0.030709 0.15709,-0.031103 0.15866,-0.031103 C0.16024,-0.031103 0.16142,-0.030709 0.1626,-0.029922 C0.16339,-0.029528 0.16417,-0.028347 0.16457,-0.027166 C0.16614,-0.029922 0.1685,-0.031103 0.17126,-0.031103 C0.17362,-0.031103 0.1752,-0.030315 0.17638,-0.029134 C0.17756,-0.027953 0.17795,-0.026378 0.17795,-0.023622 L0.17795,-0.0090553 L0.17441,-0.0090553 L0.17441,-0.022441 C0.17441,-0.024016 0.17441,-0.025197 0.17402,-0.025591 C0.17362,-0.026378 0.17323,-0.026772 0.17283,-0.027166 C0.17205,-0.027559 0.17126,-0.027953 0.17047,-0.027953 C0.1689,-0.027953 0.16772,-0.027166 0.16653,-0.026378 C0.16575,-0.025197 0.16535,-0.023622 0.16535,-0.021654 L0.16535,-0.0090553 L0.16142,-0.0090553 L0.16142,-0.022835 C0.16142,-0.02441 0.16142,-0.025985 0.16063,-0.026772 C0.15984,-0.027559 0.15905,-0.027953 0.15787,-0.027953 C0.15669,-0.027953 0.15591,-0.027559 0.15472,-0.027166 C0.15394,-0.026378 0.15315,-0.025591 0.15276,-0.024804 C0.15236,-0.023622 0.15236,-0.022048 0.15236,-0.020079 L0.15236,-0.0090553 L0.14882,-0.0090553 Z M0.19764,-0.011811 C0.19606,-0.01063 0.19488,-0.0098427 0.1937,-0.0090553 C0.19252,-0.0086615 0.19094,-0.0086615 0.18937,-0.0086615 C0.18701,-0.0086615 0.18543,-0.0090553 0.18425,-0.010236 C0.18268,-0.011417 0.18228,-0.012992 0.18228,-0.014567 C0.18228,-0.015748 0.18228,-0.016536 0.18268,-0.017717 C0.18346,-0.018504 0.18386,-0.019292 0.18465,-0.019685 C0.18543,-0.020079 0.18661,-0.020473 0.1874,-0.020866 C0.18819,-0.020866 0.18937,-0.02126 0.19055,-0.02126 C0.1937,-0.021654 0.19567,-0.022048 0.19724,-0.022835 C0.19724,-0.023229 0.19724,-0.023622 0.19724,-0.023622 C0.19724,-0.025197 0.19685,-0.025985 0.19606,-0.026772 C0.19527,-0.027559 0.1937,-0.027953 0.19213,-0.027953 C0.19016,-0.027953 0.18898,-0.027559 0.18819,-0.027166 C0.1874,-0.026378 0.18661,-0.025591 0.18622,-0.024016 L0.18268,-0.02441 C0.18307,-0.025985 0.18346,-0.027166 0.18425,-0.027953 C0.18504,-0.029134 0.18622,-0.029922 0.18779,-0.030315 C0.18898,-0.030709 0.19055,-0.031103 0.19252,-0.031103 C0.19449,-0.031103 0.19606,-0.030709 0.19724,-0.030315 C0.19803,-0.029922 0.19921,-0.029528 0.19961,-0.028741 C0.2,-0.027953 0.20039,-0.027166 0.20079,-0.026378 C0.20079,-0.025591 0.20079,-0.02441 0.20079,-0.022835 L0.20079,-0.018111 C0.20079,-0.014567 0.20118,-0.012599 0.20118,-0.011417 C0.20118,-0.01063 0.20157,-0.0098427 0.20197,-0.0090553 L0.19842,-0.0090553 C0.19803,-0.0098427 0.19764,-0.01063 0.19764,-0.011811 Z M0.19724,-0.019685 C0.19606,-0.019292 0.19409,-0.018898 0.19134,-0.018504 C0.18976,-0.018111 0.18858,-0.018111 0.18819,-0.017717 C0.1874,-0.017323 0.18701,-0.016929 0.18661,-0.016536 C0.18622,-0.016142 0.18622,-0.015355 0.18622,-0.014567 C0.18622,-0.01378 0.18661,-0.012992 0.18701,-0.012205 C0.18779,-0.011811 0.18898,-0.011417 0.19055,-0.011417 C0.19173,-0.011417 0.19291,-0.011811 0.19409,-0.012205 C0.19527,-0.012992 0.19606,-0.01378 0.19646,-0.014961 C0.19685,-0.015748 0.19724,-0.016929 0.19724,-0.018504 L0.19724,-0.019685 Z M0.20669,-0.0090553 L0.20669,-0.038583 L0.21024,-0.038583 L0.21024,-0.021654 L0.2189,-0.030709 L0.22362,-0.030709 L0.21535,-0.022441 L0.22441,-0.0090553 L0.22008,-0.0090553 L0.2126,-0.020079 L0.21024,-0.017717 L0.21024,-0.0090553 L0.20669,-0.0090553 Z M0.22756,-0.034646 L0.22756,-0.038583 L0.2311,-0.038583 L0.2311,-0.034646 L0.22756,-0.034646 Z M0.22756,-0.0090553 L0.22756,-0.030709 L0.2311,-0.030709 L0.2311,-0.0090553 L0.22756,-0.0090553 Z M0.23661,-0.0090553 L0.23661,-0.030709 L0.23976,-0.030709 L0.23976,-0.027559 C0.24173,-0.029922 0.2437,-0.031103 0.24685,-0.031103 C0.24803,-0.031103 0.24921,-0.030709 0.25039,-0.030315 C0.25157,-0.029922 0.25236,-0.029134 0.25276,-0.028347 C0.25354,-0.027559 0.25394,-0.026772 0.25394,-0.025591 C0.25433,-0.025197 0.25433,-0.024016 0.25433,-0.022048 L0.25433,-0.0090553 L0.25039,-0.0090553 L0.25039,-0.022048 C0.25039,-0.023622 0.25039,-0.024804 0.25,-0.025591 C0.25,-0.025985 0.24921,-0.026772 0.24842,-0.027166 C0.24803,-0.027559 0.24685,-0.027953 0.24606,-0.027953 C0.24449,-0.027953 0.24331,-0.027559 0.24213,-0.026378 C0.24094,-0.025197 0.24016,-0.023622 0.24016,-0.020866 L0.24016,-0.0090553 L0.23661,-0.0090553 Z M0.25905,-0.0070867 L0.2626,-0.006693 C0.26299,-0.0055119 0.26339,-0.0047245 0.26378,-0.0043308 C0.26496,-0.0035434 0.26614,-0.0031497 0.26772,-0.0031497 C0.26929,-0.0031497 0.27087,-0.0035434 0.27165,-0.0043308 C0.27244,-0.0051182 0.27323,-0.0059056 0.27362,-0.0070867 C0.27362,-0.0078741 0.27362,-0.009449 0.27362,-0.011811 C0.27205,-0.0098427 0.27008,-0.0090553 0.26772,-0.0090553 C0.26496,-0.0090553 0.2626,-0.0098427 0.26102,-0.012205 C0.25905,-0.014173 0.25827,-0.016929 0.25827,-0.019685 C0.25827,-0.022048 0.25866,-0.024016 0.25945,-0.025591 C0.26024,-0.027166 0.26142,-0.028741 0.2626,-0.029528 C0.26417,-0.030709 0.26575,-0.031103 0.26772,-0.031103 C0.27047,-0.031103 0.27244,-0.029922 0.27401,-0.027953 L0.27401,-0.030709 L0.27756,-0.030709 L0.27756,-0.011811 C0.27756,-0.0086615 0.27716,-0.0062993 0.27638,-0.0047245 C0.27559,-0.0031497 0.2748,-0.0023622 0.27323,-0.0015748 C0.27165,-0.00078741 0.26968,-0.0000000000000000024395 0.26772,0 C0.26496,-0.0000000000000000015247 0.26299,-0.00078741 0.26142,-0.0019685 C0.25984,-0.0031497 0.25905,-0.0047245 0.25905,-0.0070867 Z M0.2622,-0.020079 C0.2622,-0.017323 0.2626,-0.015355 0.26378,-0.01378 C0.26496,-0.012599 0.26653,-0.011811 0.26811,-0.011811 C0.26968,-0.011811 0.27126,-0.012599 0.27244,-0.01378 C0.27362,-0.015355 0.27401,-0.017323 0.27401,-0.020079 C0.27401,-0.022835 0.27362,-0.024804 0.27244,-0.025985 C0.27126,-0.027166 0.26968,-0.027953 0.26811,-0.027953 C0.26653,-0.027953 0.26496,-0.027166 0.26378,-0.025985 C0.2626,-0.024804 0.2622,-0.022835 0.2622,-0.020079 Z"/>
+											</defs>
+										</g>
+									</g>
+									<g transform="matrix(96, 0, 0, 96, 48.44, 123.5)">
+										<g fill="#000000">
+											<use xlink:href="#mfid16" fill-rule="evenodd" stroke="none"/>
+										</g>
+									</g>
+								</g>
+							</g>
+						</svg>
+					</switch>
+					<rect v:rectContext="foreign" x="0" y="43.0146" width="60.0094" height="220.507" class="st5"/>
+				</g>
+				<g id="shape19-106" v:mID="19" v:groupContext="shape" transform="translate(31.6063,-110.443)">
+					<title>Лист.19</title>
+					<path d="M34.92 259.08 L32.36 259.62 L34.92 260.16 L34.92 259.08 ZM2.16 258.25 L0 258.25 L1.08 256.09 L2.16 258.25
+								 ZM2.16 261.36 L0 261.36 L1.08 263.52 L2.16 261.36 ZM51.37 215.01 L48.76 215.01 L48.76 214.14 L46.35
+								 215.88 L48.76 217.62 L48.76 216.75 L51.37 216.75 L51.37 215.01 ZM42.86 238.73 L40.26 238.73 L40.26
+								 237.86 L37.84 239.6 L40.26 241.34 L40.26 240.47 L42.86 240.47 L42.86 238.73 Z" class="st20"/>
+				</g>
+				<g id="group20-108" transform="translate(4.96063,-52.4409)" v:mID="20" v:groupContext="group">
+					<title>Лист.20</title>
+					<g id="shape21-109" v:mID="21" v:groupContext="shape" transform="translate(4.96063,-15.3071)">
+						<title>Лист.21</title>
+						<rect x="0" y="223.837" width="31.1811" height="39.685" class="st21"/>
+					</g>
+					<g id="shape22-111" v:mID="22" v:groupContext="shape">
+						<title>Лист.22</title>
+						<path d="M1.42 263.52 A1.41732 1.41732 0 0 1 0 262.1 L0 244.53 A1.41732 1.41732 0 0 1 1.42 243.11 L39.69
+									 243.11 A1.41732 1.41732 0 0 1 41.1 244.53 L41.1 262.1 A1.41732 1.41732 0 0 1 39.69 263.52 L1.42
+									 263.52 Z" class="st22"/>
+						<path d="M0.14 255.02 A1.40755 1.41732 -180 0 0 1.55 256.44 L39.55 256.44 A1.40755 1.41732 -180 0 0 40.96
+									 255.02" class="st14"/>
+						<path d="M1.42 263.52 A1.41732 1.41732 0 0 1 0 262.1 L0 244.53 A1.41732 1.41732 0 0 1 1.42 243.11 L39.69
+									 243.11 A1.41732 1.41732 0 0 1 41.1 244.53 L41.1 262.1 A1.41732 1.41732 0 0 1 39.69 263.52 L1.42
+									 263.52" class="st14"/>
+						<path d="M6.38 243.11 L6.38 234.61 L34.72 234.61 L34.72 243.11" class="st14"/>
+					</g>
+					<g id="shape23-116" v:mID="23" v:groupContext="shape" transform="translate(4.96063,-11.0551)">
+						<title>Лист.23</title>
+						<path d="M0 242.69 L0 237.02 L31.18 237.02 L31.18 242.69 L0 242.69 ZM2.83 259.55 a0.708661 0.708661 0 0 1
+									 -0.708661 -0.708661 a0.708661 0.708661 0 0 1 0.708661 -0.708661 L28.35 258.14 a0.708661 0.708661
+									 0 0 1 0.708661 0.708661 a0.708661 0.708661 0 0 1 -0.708661 0.708661 L2.83 259.55 ZM2.83 263.52
+									 a0.708661 0.708661 0 0 1 -0.708661 -0.708661 a0.708661 0.708661 0 0 1 0.708661 -0.708661 L28.35
+									 262.1 a0.708661 0.708661 0 0 1 0.708661 0.708661 a0.708661 0.708661 0 0 1 -0.708661 0.708661
+									 L2.83 263.52 Z" class="st15"/>
+					</g>
+				</g>
+			</g>
+		</a>
+	</g>
+	<g id="LocalMenus" v:groupContext="localMenu" transform="scale(0.75)" class="st1">
+		<g>
+			<svg id="xlinkMenu1" x="0" y="0" width="176" height="178" style="visibility:hidden" overflow="visible">
+				<rect x="-1000%" y="-1000%" width="2000%" height="2000%" opacity="0" pointer-events="visibleFill"
+						onmouseover="hideHyperlinks(evt, 'xlinkMenu1')"/>
+				<rect x="4" y="4" width="100%" height="100%" fill="#aaa" stroke="none"/>
+				<rect width="100%" height="100%"/>
+				<g style="fill:black;fill-opacity:1.0;stroke:none">
+					<a xlink:href="https://timvisio.ru/" xlink:title="Сайт TimVisio">
+						<text x="4" y="17">Сайт TimVisio</text>
+						<rect x="2" y="2" width="172" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+					<a xlink:href="https://vk.ru/visioforelectrician" xlink:title="Сообщество ВК">
+						<text x="4" y="34">Сообщество ВК</text>
+						<rect x="2" y="19" width="172" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+					<a xlink:href="https://vk.ru/donut/visioforelectrician" xlink:title="ВК Донат">
+						<text x="4" y="51">ВК Донат</text>
+						<rect x="2" y="36" width="172" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+					<a xlink:href="https://max.ru/visioforelectrician" xlink:title="Канал Max">
+						<text x="4" y="68">Канал Max</text>
+						<rect x="2" y="53" width="172" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+					<a xlink:href="https://timvisioshop.molz.io/" xlink:title="Магазин фигур №1">
+						<text x="4" y="85">Магазин фигур №1</text>
+						<rect x="2" y="70" width="172" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+					<a xlink:href="https://timvisioshop.ucoz.net/" xlink:title="Магазин фигур №2">
+						<text x="4" y="102">Магазин фигур №2</text>
+						<rect x="2" y="87" width="172" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+					<a xlink:href="https://dzen.ru/timvisio" xlink:title="Дзен">
+						<text x="4" y="119">Дзен</text>
+						<rect x="2" y="104" width="172" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+					<a xlink:href="https://rutube.ru/channel/23916646/" xlink:title="RuTube">
+						<text x="4" y="136">RuTube</text>
+						<rect x="2" y="121" width="172" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+					<a xlink:href="https://vk.ru/wall-192369772_11529" xlink:title="База ссылок TimVisio">
+						<text x="4" y="153">База ссылок TimVisio</text>
+						<rect x="2" y="138" width="172" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+					<a xlink:href="https://yoomoney.ru/to/4100111902821908" xlink:title="Поддержать автора">
+						<text x="4" y="170">Поддержать автора</text>
+						<rect x="2" y="155" width="172" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+				</g>
+			</svg>
+		</g>
+	</g>
+	<script type="text/ecmascript"><![CDATA[
+// Global Variables
+var scale;
+var transX;
+var transY;
+var svgDoc;
+var svgSVGObj;
+
+// initializeVariables
+function initCoords(evt) {
+	var directTarget = evt.getTarget();
+	if( directTarget.getNodeType() != 9 ) // if not DOCUMENT_NODE
+		svgDoc = directTarget.getOwnerDocument();
+	else
+		svgDoc = directTarget;
+	
+	svgSVGObj = svgDoc.getDocumentElement();
+	resetCoords();
+}
+
+//get current zoom and pan values
+function resetCoords() {
+	scale = svgSVGObj.getCurrentScale();
+	var trans = svgSVGObj.getCurrentTranslate();
+	transX = trans.getX();
+	transY = trans.getY();
+}
+
+// Position and show hyperlinks menu
+function showHyperlinks(evt, MenuID){
+	var menu = svgDoc.getElementById(MenuID);
+	menu.setAttribute('style', 'visibility:visible');
+	var	menuParent = menu.getParentNode();
+	var newScale = 1 / parseFloat(scale);
+	var newTranslateX = (evt.clientX - 4 - transX) * newScale;
+	var newTranslateY = (evt.clientY - 4 - transY) * newScale;
+	newtransform = "translate(" + newTranslateX + " " + newTranslateY + ") " + "scale(" + newScale + ")";
+	menuParent.setAttribute('transform', newtransform);
+}
+
+// Hide hyperlinks menu
+function hideHyperlinks(evt, MenuID){
+	var menu = svgDoc.getElementById(MenuID);
+	menu.setAttribute('style', 'visibility:hidden');
+}
+
+// Update status line for hyperlinks
+function promptHyperlinks(evt){
+	status="Multiple hyperlinks";
+}
+
+]]>	</script>
+</svg>

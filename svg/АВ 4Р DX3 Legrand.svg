@@ -1,0 +1,686 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<!-- Создано Microsoft Visio, экспорт SVG АВ 4Р DX3 Legrand.svg Page-1 -->
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:ev="http://www.w3.org/2001/xml-events"
+		xmlns:v="http://schemas.microsoft.com/visio/2003/SVGExtensions/" width="3.40829in" height="3.77813in"
+		viewBox="0 0 245.397 272.026" xml:space="preserve" color-interpolation-filters="sRGB" onzoom="resetCoords()"
+		onscroll="resetCoords()" onload="initCoords(evt)" class="st10">
+	<v:documentProperties v:langID="1049" v:metric="true" v:viewMarkup="false"/>
+
+	<style type="text/css">
+	<![CDATA[
+		.st1 {fill:white;font-family:'Sans Serif';font-size:14;stroke:black;stroke-width:0.75}
+		.st2 {fill:#ffffff;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
+		.st3 {fill:#ffffff}
+		.st4 {stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
+		.st5 {fill:#d5dfeb;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
+		.st6 {fill:none;stroke:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
+		.st7 {fill:#000000;font-family:Arial;font-size:0.833336em}
+		.st8 {fill:#262626;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
+		.st9 {fill:#00b050;stroke:#000000;stroke-linecap:round;stroke-linejoin:round;stroke-width:0.75}
+		.st10 {fill:none;fill-rule:evenodd;font-size:12px;overflow:visible;stroke-linecap:square;stroke-miterlimit:3}
+	]]>
+	</style>
+
+	<g v:mID="0" v:index="1" v:groupContext="foregroundPage">
+		<title>Страница-1</title>
+		<v:pageProperties v:drawingScale="0.0393701" v:pageScale="0.0393701" v:drawingUnits="24" v:shadowOffsetX="8.50394"
+				v:shadowOffsetY="-8.50394"/>
+		<a xlink:href="#xlinkMenu1" onclick="showHyperlinks(evt, 'xlinkMenu1')" onmousemove="promptHyperlinks(evt)"
+				v:hyperlinks="url(#xlinkMenu1)">
+			<g id="group1-2" transform="translate(25.9603,-18.375)" v:mID="1" v:groupContext="group">
+				<v:custProps>
+					<v:cp v:nameU="Support" v:lbl="Поддержать проект"
+							v:prompt="Вы можете поддержать проект подпиской на ютуб канал, инстаграм или задонатив любую сумму. Спасибо за поддержку!!!"
+							v:type="1"
+							v:format="TimVisio;Сайт TimVisio;Сообщество ВК;ВК Донат;Канал Max;Магазин фигур №1;Магазин фигур №2;Дзен;RuTube;База ссылок TimVisio;Поддержать автора"
+							v:ask="false" v:langID="1033"/>
+					<v:cp v:nameU="Nominal" v:lbl="Номинал АВ" v:prompt="Выберите номинал автоматического выключателя." v:type="1"
+							v:format="B0,5;B1;B2;B3;B4;B6;B10;B13;B16;B20;B25;B32;B40;B50;B63;C0,5;C1;C2;C3;C4;C6;C10;C13;C16;C20;C25;C32;C40;C50;C63;D0,5;D1;D2;D3;D4;D6;D10;D13;D16;D20;D25;D32;D40;D50;D63;"
+							v:ask="false" v:langID="1033" v:val="VT4(C25)"/>
+					<v:cp v:nameU="Breaker" v:lbl="Положение рукоятки" v:prompt="Выберите положение рукоятки." v:type="1"
+							v:format="On;Off" v:ask="false" v:langID="1033" v:val="VT4(Off)"/>
+				</v:custProps>
+				<v:userDefs>
+					<v:ud v:nameU="Support" v:prompt="" v:val="VT0(0):5"/>
+				</v:userDefs>
+				<title>АВ 4Р DX3 Legrand</title>
+				<g id="shape2-3" v:mID="2" v:groupContext="shape">
+					<title>Лист.2</title>
+					<path d="M150.38 272.03 L150.38 36.75 L200.55 36.75 L200.55 272.03 L150.38 272.03 ZM100.27 272.03 L100.27 36.75
+								 L150.44 36.75 L150.44 272.03 L100.27 272.03 ZM50.16 272.03 L50.16 36.75 L100.33 36.75 L100.33 272.03
+								 L50.16 272.03 ZM0 272.03 L0 36.75 L50.17 36.75 L50.17 272.03 L0 272.03 Z" class="st2"/>
+				</g>
+				<g id="shape3-5" v:mID="3" v:groupContext="shape" transform="translate(7.99361E-14,-15.5905)">
+					<title>Лист.3</title>
+					<path d="M177.13 260.53 L183.58 260.53 L183.58 263.84 L177.13 263.84 L177.13 267.15 L173.82 267.15 L173.82 263.84
+								 L167.38 263.84 L167.38 260.53 L173.82 260.53 L173.82 257.23 L177.13 257.23 L177.13 260.53 ZM183.73
+								 262.1 A8.26772 8.26772 0 1 1 167.2 262.1 A8.26772 8.26772 0 1 1 183.73 262.1 ZM185.39 262.1 A9.92126
+								 9.92126 0 1 1 165.54 262.1 A9.92126 9.92126 0 1 1 185.39 262.1 ZM127.02 260.53 L133.47 260.53 L133.47
+								 263.84 L127.02 263.84 L127.02 267.15 L123.72 267.15 L123.72 263.84 L117.27 263.84 L117.27 260.53
+								 L123.72 260.53 L123.72 257.23 L127.02 257.23 L127.02 260.53 ZM133.62 262.1 A8.26772 8.26772 0 1
+								 1 117.09 262.1 A8.26772 8.26772 0 1 1 133.62 262.1 ZM135.28 262.1 A9.92126 9.92126 0 1 1 115.43
+								 262.1 A9.92126 9.92126 0 1 1 135.28 262.1 ZM76.91 260.53 L83.36 260.53 L83.36 263.84 L76.91 263.84
+								 L76.91 267.15 L73.61 267.15 L73.61 263.84 L67.16 263.84 L67.16 260.53 L73.61 260.53 L73.61 257.23
+								 L76.91 257.23 L76.91 260.53 ZM83.51 262.1 A8.26772 8.26772 0 1 1 66.98 262.1 A8.26772 8.26772 0
+								 1 1 83.51 262.1 ZM85.17 262.1 A9.92126 9.92126 0 1 1 65.32 262.1 A9.92126 9.92126 0 1 1 85.17 262.1
+								 ZM26.75 260.53 L33.2 260.53 L33.2 263.84 L26.75 263.84 L26.75 267.15 L23.45 267.15 L23.45 263.84
+								 L17 263.84 L17 260.53 L23.45 260.53 L23.45 257.23 L26.75 257.23 L26.75 260.53 ZM33.35 262.1 A8.26772
+								 8.26772 0 1 1 16.82 262.1 A8.26772 8.26772 0 1 1 33.35 262.1 ZM35.01 262.1 A9.92126 9.92126 0 1
+								 1 15.17 262.1 A9.92126 9.92126 0 1 1 35.01 262.1 ZM150.38 190.53 L150.38 149.43 L161.72 149.43 L161.72
+								 190.53 L150.38 190.53 ZM139.1 190.53 L139.1 149.43 L150.44 149.43 L150.44 190.53 L139.1 190.53 ZM88.99
+								 190.53 L88.99 149.43 L100.33 149.43 L100.33 190.53 L88.99 190.53 ZM38.83 190.53 L38.83 149.43 L50.17
+								 149.43 L50.17 190.53 L38.83 190.53 ZM0 190.53 L0 149.43 L11.34 149.43 L11.34 190.53 L0 190.53 ZM0
+								 233.76 L0 106.2 L200.55 106.2 L200.55 233.76 L0 233.76 ZM177.13 76.28 L183.58 76.28 L183.58 79.59
+								 L177.13 79.59 L177.13 82.9 L173.82 82.9 L173.82 79.59 L167.38 79.59 L167.38 76.28 L173.82 76.28
+								 L173.82 72.97 L177.13 72.97 L177.13 76.28 ZM183.73 77.85 A8.26772 8.26772 0 1 1 167.2 77.85 A8.26772
+								 8.26772 0 1 1 183.73 77.85 ZM185.39 77.85 A9.92126 9.92126 0 1 1 165.54 77.85 A9.92126 9.92126 0
+								 1 1 185.39 77.85 ZM127.02 76.28 L133.47 76.28 L133.47 79.59 L127.02 79.59 L127.02 82.9 L123.72 82.9
+								 L123.72 79.59 L117.27 79.59 L117.27 76.28 L123.72 76.28 L123.72 72.97 L127.02 72.97 L127.02 76.28
+								 ZM133.62 77.85 A8.26772 8.26772 0 1 1 117.09 77.85 A8.26772 8.26772 0 1 1 133.62 77.85 ZM135.28
+								 77.85 A9.92126 9.92126 0 1 1 115.43 77.85 A9.92126 9.92126 0 1 1 135.28 77.85 ZM76.91 76.28 L83.36
+								 76.28 L83.36 79.59 L76.91 79.59 L76.91 82.9 L73.61 82.9 L73.61 79.59 L67.16 79.59 L67.16 76.28 L73.61
+								 76.28 L73.61 72.97 L76.91 72.97 L76.91 76.28 ZM83.51 77.85 A8.26772 8.26772 0 1 1 66.98 77.85 A8.26772
+								 8.26772 0 1 1 83.51 77.85 ZM85.17 77.85 A9.92126 9.92126 0 1 1 65.32 77.85 A9.92126 9.92126 0 1
+								 1 85.17 77.85 ZM26.75 76.28 L33.2 76.28 L33.2 79.59 L26.75 79.59 L26.75 82.9 L23.45 82.9 L23.45
+								 79.59 L17 79.59 L17 76.28 L23.45 76.28 L23.45 72.97 L26.75 72.97 L26.75 76.28 ZM33.35 77.85 A8.26772
+								 8.26772 0 1 1 16.82 77.85 A8.26772 8.26772 0 1 1 33.35 77.85 ZM35.01 77.85 A9.92126 9.92126 0 1
+								 1 15.17 77.85 A9.92126 9.92126 0 1 1 35.01 77.85 Z" class="st3"/>
+					<path d="M177.13 260.53 L183.58 260.53 L183.58 263.84 L177.13 263.84 L177.13 267.15 L173.82 267.15 L173.82 263.84
+								 L167.38 263.84 L167.38 260.53 L173.82 260.53 L173.82 257.23 L177.13 257.23 L177.13 260.53"
+							class="st4"/>
+					<path d="M183.73 262.1 A8.26772 8.26772 0 1 1 167.2 262.1 A8.26772 8.26772 0 1 1 183.73 262.1" class="st4"/>
+					<path d="M185.39 262.1 A9.92126 9.92126 0 1 1 165.54 262.1 A9.92126 9.92126 0 1 1 185.39 262.1" class="st4"/>
+					<path d="M127.02 260.53 L133.47 260.53 L133.47 263.84 L127.02 263.84 L127.02 267.15 L123.72 267.15 L123.72 263.84
+								 L117.27 263.84 L117.27 260.53 L123.72 260.53 L123.72 257.23 L127.02 257.23 L127.02 260.53"
+							class="st4"/>
+					<path d="M133.62 262.1 A8.26772 8.26772 0 1 1 117.09 262.1 A8.26772 8.26772 0 1 1 133.62 262.1" class="st4"/>
+					<path d="M135.28 262.1 A9.92126 9.92126 0 1 1 115.43 262.1 A9.92126 9.92126 0 1 1 135.28 262.1" class="st4"/>
+					<path d="M76.91 260.53 L83.36 260.53 L83.36 263.84 L76.91 263.84 L76.91 267.15 L73.61 267.15 L73.61 263.84 L67.16
+								 263.84 L67.16 260.53 L73.61 260.53 L73.61 257.23 L76.91 257.23 L76.91 260.53" class="st4"/>
+					<path d="M83.51 262.1 A8.26772 8.26772 0 1 1 66.98 262.1 A8.26772 8.26772 0 1 1 83.51 262.1" class="st4"/>
+					<path d="M85.17 262.1 A9.92126 9.92126 0 1 1 65.32 262.1 A9.92126 9.92126 0 1 1 85.17 262.1" class="st4"/>
+					<path d="M26.75 260.53 L33.2 260.53 L33.2 263.84 L26.75 263.84 L26.75 267.15 L23.45 267.15 L23.45 263.84 L17
+								 263.84 L17 260.53 L23.45 260.53 L23.45 257.23 L26.75 257.23 L26.75 260.53" class="st4"/>
+					<path d="M33.35 262.1 A8.26772 8.26772 0 1 1 16.82 262.1 A8.26772 8.26772 0 1 1 33.35 262.1" class="st4"/>
+					<path d="M35.01 262.1 A9.92126 9.92126 0 1 1 15.17 262.1 A9.92126 9.92126 0 1 1 35.01 262.1" class="st4"/>
+					<path d="M150.44 233.76 L150.44 190.53" class="st4"/>
+					<path d="M100.27 235.18 L100.27 190.53 L100.27 149.43 L111.61 149.43 L111.61 190.53 L100.27 190.53" class="st4"/>
+					<path d="M50.16 233.76 L50.16 190.53 L50.16 149.43 L61.5 149.43 L61.5 190.53 L50.16 190.53" class="st4"/>
+					<path d="M150.38 190.53 L150.38 149.43 L161.72 149.43 L161.72 190.53 L150.38 190.53" class="st4"/>
+					<path d="M139.1 190.53 L139.1 149.43 L150.44 149.43 L150.44 190.53 L139.1 190.53" class="st4"/>
+					<path d="M88.99 190.53 L88.99 149.43 L100.33 149.43 L100.33 190.53 L88.99 190.53" class="st4"/>
+					<path d="M38.83 190.53 L38.83 149.43 L50.17 149.43 L50.17 190.53 L38.83 190.53" class="st4"/>
+					<path d="M0 190.53 L0 149.43 L11.34 149.43 L11.34 190.53 L0 190.53" class="st4"/>
+					<path d="M0 233.76 L0 106.2 L200.55 106.2 L200.55 233.76 L0 233.76" class="st4"/>
+					<path d="M177.13 76.28 L183.58 76.28 L183.58 79.59 L177.13 79.59 L177.13 82.9 L173.82 82.9 L173.82 79.59 L167.38
+								 79.59 L167.38 76.28 L173.82 76.28 L173.82 72.97 L177.13 72.97 L177.13 76.28" class="st4"/>
+					<path d="M183.73 77.85 A8.26772 8.26772 0 1 1 167.2 77.85 A8.26772 8.26772 0 1 1 183.73 77.85" class="st4"/>
+					<path d="M185.39 77.85 A9.92126 9.92126 0 1 1 165.54 77.85 A9.92126 9.92126 0 1 1 185.39 77.85" class="st4"/>
+					<path d="M127.02 76.28 L133.47 76.28 L133.47 79.59 L127.02 79.59 L127.02 82.9 L123.72 82.9 L123.72 79.59 L117.27
+								 79.59 L117.27 76.28 L123.72 76.28 L123.72 72.97 L127.02 72.97 L127.02 76.28" class="st4"/>
+					<path d="M133.62 77.85 A8.26772 8.26772 0 1 1 117.09 77.85 A8.26772 8.26772 0 1 1 133.62 77.85" class="st4"/>
+					<path d="M135.28 77.85 A9.92126 9.92126 0 1 1 115.43 77.85 A9.92126 9.92126 0 1 1 135.28 77.85" class="st4"/>
+					<path d="M76.91 76.28 L83.36 76.28 L83.36 79.59 L76.91 79.59 L76.91 82.9 L73.61 82.9 L73.61 79.59 L67.16 79.59
+								 L67.16 76.28 L73.61 76.28 L73.61 72.97 L76.91 72.97 L76.91 76.28" class="st4"/>
+					<path d="M83.51 77.85 A8.26772 8.26772 0 1 1 66.98 77.85 A8.26772 8.26772 0 1 1 83.51 77.85" class="st4"/>
+					<path d="M85.17 77.85 A9.92126 9.92126 0 1 1 65.32 77.85 A9.92126 9.92126 0 1 1 85.17 77.85" class="st4"/>
+					<path d="M26.75 76.28 L33.2 76.28 L33.2 79.59 L26.75 79.59 L26.75 82.9 L23.45 82.9 L23.45 79.59 L17 79.59 L17
+								 76.28 L23.45 76.28 L23.45 72.97 L26.75 72.97 L26.75 76.28" class="st4"/>
+					<path d="M33.35 77.85 A8.26772 8.26772 0 1 1 16.82 77.85 A8.26772 8.26772 0 1 1 33.35 77.85" class="st4"/>
+					<path d="M35.01 77.85 A9.92126 9.92126 0 1 1 15.17 77.85 A9.92126 9.92126 0 1 1 35.01 77.85" class="st4"/>
+				</g>
+				<g id="shape4-40" v:mID="4" v:groupContext="shape" transform="translate(5.7554E-13,-138.189)">
+					<title>Лист.4</title>
+					<path d="M9.43 228.8 L0 228.8 L0 272.03 L200.55 272.03 L200.55 228.8 L191.12 228.8 L191.12 231.74 A2.83464 2.83464
+								 0 0 1 188.29 234.58 L12.26 234.58 A2.83465 2.83465 0 0 1 9.43 231.74 L9.43 228.8 Z" class="st5"/>
+				</g>
+				<g id="shape5-42" v:mID="5" v:groupContext="shape" transform="translate(189.213,-97.0866)">
+					<title>Лист.5</title>
+					<rect x="0" y="230.923" width="11.3386" height="41.1024" class="st2"/>
+				</g>
+				<g id="shape6-44" v:mID="6" v:groupContext="shape" transform="translate(2.12598,-101.48)">
+					<title>Лист.6</title>
+				</g>
+				<g id="shape7-46" v:mID="7" v:groupContext="shape" transform="translate(2.12598,-115.654)">
+					<title>Лист.7</title>
+				</g>
+				<g id="shape8-48" v:mID="8" v:groupContext="shape" transform="translate(11.3386,-101.48)">
+					<title>Лист.8</title>
+				</g>
+				<g id="shape9-50" v:mID="9" v:groupContext="shape" transform="translate(10.6583,-100.701)">
+					<title>Лист.9</title>
+					<rect v:rectContext="foreign" x="0" y="256.293" width="179.235" height="15.7323" class="st6"/>
+					<switch>
+						<foreignObject x="0" y="256.293" width="0" height="15.7323"
+								requiredExtensions="http://schemas.microsoft.com/visio/2003/SVGExtensions/">
+							<v:foreignData v:orgSize="4480" clip="rect(0 -179.235 0 0)" v:data="data:metafile;base64,eNrdmD9oU0E
+										cx7/3em0SaSXVog0NGkPrn1YkiBE3X1rbRqMWikgdhIodDBQjKlIXE6FYFYQUF8GqQ0GkU8HUxSU4ORQ76KJdOjp
+										2sIM6xN+9d9d3eaa1YJPQHHy5u1/ufr/7vft9XtIyAKMkD6mO9J3kh9O+BoBeAwj1nusDGDLNwGmyGyhuZgMwTg7
+										eM+Cn67OxDw14M18HcoDDpBCJ3HUxkyEo4xn+/CJtxbCUWJsljcu1EdOw1nHLY+Zkpwm006hVzp1ozvioCRZ05QP
+										c6AFmYxvZz2lNoxzvI3lJCZErKUKql7kwKT3OMmlXiXkYts8CNZFjhnRb5thhQssR2GvWrcYPm3x1vMf0OecyPav
+										j9XLKzHwz73ZejpXKKbhJubVLrRXbkLnrvra55oPihpgdc4WekX5zWWZ18xz14RhuIokrVu2qNtIyFxX9fVmccWl
+										n6pwvFuLD+Lt93jkd/ZV25osHJo6L+dKtrHeIfE29m47q+WbHVoLCfu/51EzzNaAtwK1jpAO8X/Q/kra/iFyv+uV
+										JO77Pda7ZZNDyN/zI9jv5+9AJsV/NqTo8ok8H+kXZFLKnrOrEw/rzcNt5P8fueL5L7GeuPBWzL1+9/TRyx7pydMg
+										7YfIOG2X97NDsrU7NGhfE/Wjvi5Dit8RzpVcCzrpsBdmGIN4jIRwhDeC65UuXV+5X52uiQjqoncnNUYiMLczmqJi
+										DfLcTPd+tanEj/G/Wmv0ursvJ+ePRp93V4lzF3sqct6zDOfFthfI18dz/cL40Ucy5mivOfU25Is79Xptz3c5zleH
+										8jOTx6hbjXNVirXI+8KCxp1qcq9i1yjnxPSfs9L2eKifnbYFUEefPPDbnup2nKsP5E8nj6y3GuarFWuX80sWBqnG
+										uYtcq58S3KH3xvZ4oJ+fpQGKN3+2OnScqw/kCiv/OrzbnX0gf8W/OVS1Wk3OvCa6eqfh/Beyc/cc0Nvskl36Zk6F
+										9tp2k6tEvx38AGG0MIg=="/>
+						</foreignObject>
+						<svg viewBox="0 0 238.99 21" clip="rect(0 -179.235 0 0)" height="15.7323" overflow="hidden"
+								preserveAspectRatio="none" width="0" x="0" y="256.293">
+							<mask id="mfid58">
+								<rect width="240" height="22" fill="white" stroke="none"/>
+							</mask>
+							<mask id="mfid59" fill="white" stroke="none">
+								<g>
+									<g mask="url(#mfid58)">
+										<rect width="238.99" height="21" id="mfid60"/>
+									</g>
+								</g>
+							</mask>
+							<!-- GetDC -->
+							<mask id="mfid61" fill-rule="evenodd" fill="white" stroke="none">
+								<rect x="0" y="0" width="240" height="22"/>
+							</mask>
+							<!-- Released DC -->
+							<!-- Unsupported Record: EmfPlusRecordTypeSetPixelOffsetMode  -->
+							<!-- GetDC -->
+							<g mask="url(#mfid61)">
+								<g transform="matrix(1, 0, 0, 1, 6.8333, 13.823)">
+									<g stroke="#000000" stroke-miterlimit="10" fill="none">
+										<g font-family="&#39;Arial&#39;,swiss,sans-serif" font-style="normal" font-weight="400"
+												font-size="11">
+											<text stroke="none" fill="#ffffff" x="0,3,6,9,12,20,26" y="0"
+													transform="translate(0,0)" xml:space="preserve">I . On</text>
+										</g>
+									</g>
+								</g>
+							</g>
+							<!-- Released DC -->
+							<!-- Unsupported Record: EmfPlusRecordTypeSetPixelOffsetMode  -->
+							<!-- GetDC -->
+							<g mask="url(#mfid61)">
+								<g transform="matrix(1, 0, 0, 1, 73.712, 13.823)">
+									<g stroke="#000000" stroke-miterlimit="10" fill="none">
+										<g font-family="&#39;Arial&#39;,swiss,sans-serif" font-style="normal" font-weight="400"
+												font-size="11">
+											<text stroke="none" fill="#ffffff" x="0,3,6,9,12,20,26" y="0"
+													transform="translate(0,0)" xml:space="preserve">I . On</text>
+										</g>
+									</g>
+								</g>
+							</g>
+							<!-- Released DC -->
+							<!-- Unsupported Record: EmfPlusRecordTypeSetPixelOffsetMode  -->
+							<!-- GetDC -->
+							<g mask="url(#mfid61)">
+								<g transform="matrix(1, 0, 0, 1, 140.52, 13.823)">
+									<g stroke="#000000" stroke-miterlimit="10" fill="none">
+										<g font-family="&#39;Arial&#39;,swiss,sans-serif" font-style="normal" font-weight="400"
+												font-size="11">
+											<text stroke="none" fill="#ffffff" x="0,3,6,9,12,20,26" y="0"
+													transform="translate(0,0)" xml:space="preserve">I . On</text>
+										</g>
+									</g>
+								</g>
+							</g>
+							<!-- Released DC -->
+							<!-- Unsupported Record: EmfPlusRecordTypeSetPixelOffsetMode  -->
+							<!-- GetDC -->
+							<g mask="url(#mfid61)">
+								<g transform="matrix(1, 0, 0, 1, 207.34, 13.823)">
+									<g stroke="#000000" stroke-miterlimit="10" fill="none">
+										<g font-family="&#39;Arial&#39;,swiss,sans-serif" font-style="normal" font-weight="400"
+												font-size="11">
+											<text stroke="none" fill="#ffffff" x="0,3,6,9,12,20,26" y="0"
+													transform="translate(0,0)" xml:space="preserve">I . On</text>
+										</g>
+									</g>
+								</g>
+							</g>
+							<!-- Released DC -->
+						</svg>
+					</switch>
+					<rect v:rectContext="foreign" x="0" y="256.293" width="179.235" height="15.7323" class="st6"/>
+				</g>
+				<g id="shape10-53" v:mID="10" v:groupContext="shape" transform="translate(2.3245,-52.1575)">
+					<title>Лист.10</title>
+					<rect v:rectContext="foreign" x="0" y="230.044" width="198.737" height="41.9811" class="st6"/>
+					<switch>
+						<foreignObject x="0" y="230.044" width="198.737" height="41.9811"
+								requiredExtensions="http://schemas.microsoft.com/visio/2003/SVGExtensions/">
+							<v:foreignData v:orgSize="7640" v:data="data:metafile;base64,eNrdWV1sVEUUPnP3bn+w0FKqtKVi2bSltIVWSk2
+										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
+										1ZmzZO7n9Vn7LJNs15Y6aB/Z3GOB2Kv8LFJQayA=="/>
+						</foreignObject>
+						<svg viewBox="0 0 264.99 55.988" height="41.9811" preserveAspectRatio="none" width="198.737" x="0"
+								y="230.044">
+							<clipPath id="mfid62">
+								<rect width="264.99" height="55.988" id="mfid63"/>
+							</clipPath>
+							<g clip-path="url(#mfid62)">
+								<mask id="mfid64">
+									<rect width="266" height="57" fill="white" stroke="none"/>
+								</mask>
+								<mask id="mfid65" fill="white" stroke="none">
+									<g>
+										<g mask="url(#mfid64)">
+											<use xlink:href="#mfid63"/>
+										</g>
+									</g>
+								</mask>
+								<!-- GetDC -->
+								<mask id="mfid66" fill-rule="evenodd" fill="white" stroke="none">
+									<rect x="0" y="0" width="266" height="57"/>
+								</mask>
+								<!-- Released DC -->
+								<!-- Unsupported Record: EmfPlusRecordTypeSetPixelOffsetMode  -->
+								<!-- GetDC -->
+								<g mask="url(#mfid66)">
+									<g transform="matrix(1, 0, 0, 1, 10.14, 10.742)">
+										<g stroke="#000000" stroke-miterlimit="10" fill="none">
+											<g font-family="&#39;Arial&#39;,swiss,sans-serif" font-style="normal" font-weight="400"
+													font-size="8">
+												<text stroke="none" fill="#000000" x="0,6,11" y="0" transform="translate(0,0)"
+														xml:space="preserve">DX</text>
+											</g>
+										</g>
+									</g>
+								</g>
+								<!-- Released DC -->
+								<!-- Unsupported Record: EmfPlusRecordTypeSetPixelOffsetMode  -->
+								<!-- GetDC -->
+								<g mask="url(#mfid66)">
+									<g transform="matrix(1, 0, 0, 1, 21.577, 7.7576)">
+										<g stroke="#000000" stroke-miterlimit="10" fill="none">
+											<g font-family="&#39;Arial&#39;,swiss,sans-serif" font-style="normal" font-weight="400"
+													font-size="4">
+												<text stroke="none" fill="#000000" x="0,2" y="0" transform="translate(0,0)"
+														xml:space="preserve">3</text>
+											</g>
+										</g>
+									</g>
+								</g>
+								<!-- Released DC -->
+								<!-- Unsupported Record: EmfPlusRecordTypeSetPixelOffsetMode  -->
+								<g mask="url(#mfid65)">
+									<g transform="matrix(96, 0, 0, 96, 249.46, 22.104)">
+										<g fill="#000000">
+											<rect y="-0.16929" width="0.027559" height="0.16929" stroke="none"/>
+											<!-- Unsupported Record: EmfPlusRecordTypeSetPixelOffsetMode  -->
+											<defs>
+												<path id="mfid67" d="M0,0 L0.027559,0 L0.027559,-0.16929 L0,-0.16929 L0,0 Z"/>
+											</defs>
+										</g>
+										<g fill="#000000" stroke-width="0.010417" stroke="#000000" stroke-linecap="round"
+												stroke-linejoin="round">
+											<use xlink:href="#mfid67" fill="none"/>
+											<!-- Unsupported Record: EmfPlusRecordTypeSetPixelOffsetMode  -->
+											<defs>
+												<path id="mfid68"
+														d="M0.007874,-0.003937 C0.007874,-0.0061114 0.0061114,-0.007874 0.003937,-0.007874 C0.0017627,-0.007874 0,-0.0061114 0,-0.003937 C0,-0.0017627 0.0017627,0.0000000000000000017347 0.003937,0.0000000000000000017347 C0.0061114,0.0000000000000000026021 0.007874,-0.0017627 0.007874,-0.003937 Z"/>
+											</defs>
+										</g>
+									</g>
+									<g transform="matrix(96, 0, 0, 96, 250.41, 20.565)">
+										<g fill="#ffffff" stroke-width="0.010417" stroke="#000000" stroke-linecap="round"
+												stroke-linejoin="round">
+											<use xlink:href="#mfid68" fill-rule="evenodd" stroke="none"/>
+											<!-- Unsupported Record: EmfPlusRecordTypeSetPixelOffsetMode  -->
+										</g>
+										<g fill="#ffffff" stroke-width="0.010417" stroke="#ffffff" stroke-linecap="round"
+												stroke-linejoin="round">
+											<use xlink:href="#mfid68" fill="none"/>
+											<!-- Unsupported Record: EmfPlusRecordTypeSetPixelOffsetMode  -->
+											<defs>
+												<path id="mfid69"
+														d="M0.0000000000000000017347,-0.014858 C0.017877,0.0049527 0.052094,0.0049527 0.076426,-0.014858"/>
+											</defs>
+										</g>
+									</g>
+									<g transform="matrix(77.928, 56.064, -56.064, 77.928, 2.0003, 42.243)">
+										<g fill="#ffffff" stroke-width="0.027778" stroke="#ff0000" stroke-miterlimit="2">
+											<use xlink:href="#mfid69" fill="none"/>
+											<!-- Unsupported Record: EmfPlusRecordTypeSetPixelOffsetMode  -->
+											<defs>
+												<path id="mfid70" d="M0,0 L0.38461,0"/>
+											</defs>
+										</g>
+									</g>
+									<g transform="matrix(0, -96, 96, 0, 2.8333, 41.085)">
+										<g fill="#ffffff" stroke-width="0.027778" stroke="#ff0000" stroke-linecap="round"
+												stroke-linejoin="round">
+											<use xlink:href="#mfid70" fill="none"/>
+											<!-- Unsupported Record: EmfPlusRecordTypeSetPixelOffsetMode  -->
+										</g>
+									</g>
+								</g>
+								<!-- GetDC -->
+								<g mask="url(#mfid66)">
+									<g transform="matrix(1, 0, 0, 1, 9.1504, 48.581)">
+										<g stroke="#000000" stroke-miterlimit="10" fill="none">
+											<g font-family="&#39;Arial&#39;,swiss,sans-serif" font-style="normal" font-weight="700"
+													font-size="11">
+												<text stroke="none" fill="#000000" x="0,3,9,15,20,25,32,39" y="0"
+														transform="translate(0,0)" xml:space="preserve">legrand</text>
+											</g>
+										</g>
+									</g>
+								</g>
+								<!-- Released DC -->
+								<!-- Unsupported Record: EmfPlusRecordTypeSetPixelOffsetMode  -->
+								<defs>
+									<path id="mfid71" d="M0,0 L2.2341,0"/>
+								</defs>
+								<g mask="url(#mfid65)">
+									<g transform="matrix(96, 0, 0, 96, 49.442, 45.381)">
+										<g fill="#ffffff" stroke-width="0.027778" stroke="#ff0000" stroke-miterlimit="2">
+											<use xlink:href="#mfid71" fill="none"/>
+										</g>
+									</g>
+								</g>
+							</g>
+						</svg>
+					</switch>
+					<rect v:rectContext="foreign" x="0" y="230.044" width="198.737" height="41.9811" class="st6"/>
+				</g>
+				<g id="shape11-56" v:mID="11" v:groupContext="shape" transform="translate(-7.58526,-62.9292)">
+					<title>АВ 1Р TX3 Legrand.979</title>
+					<v:userDefs>
+						<v:ud v:nameU="Nominal" v:prompt="" v:val="VT4(C25)"/>
+					</v:userDefs>
+					<v:textBlock v:margins="rect(4,4,4,4)" v:tabSpace="42.5197"/>
+					<v:textRect cx="25.4436" cy="255.868" width="50.89" height="32.315"/>
+					<rect x="0" y="239.711" width="50.8871" height="32.315" class="st6"/>
+					<text x="16.27" y="258.87" class="st7" v:langID="1033"><v:paragraph v:horizAlign="1"/><v:tabList/>C25</text>				</g>
+				<g id="shape12-59" v:mID="12" v:groupContext="shape" transform="translate(2.12598,408.839) scale(1,-1)">
+					<title>Лист.12</title>
+					<path d="M0.05 223.37 A98.1496 4.71002 0 0 1 196.25 223.37 L196.27 223.37 a0.0265416 0.0265416 0 0 1 0.0265416
+								 0.0265416 L196.3 230.12 A1.41732 1.41732 0 0 1 194.88 231.54 L1.42 231.54 A1.41732 1.41732 0 0 1
+								 0 230.12 L0 223.4 a0.0265416 0.0265416 0 0 1 0.0265416 -0.0265416 L0.05 223.37 ZM159.59 272.03 L159.59
+								 238.29 L187.09 238.29 L187.09 272.03 L159.59 272.03 ZM109.48 272.03 L109.48 238.29 L136.98 238.29
+								 L136.98 272.03 L109.48 272.03 ZM59.37 272.03 L59.37 238.29 L86.87 238.29 L86.87 272.03 L59.37 272.03
+								 ZM9.21 272.03 L9.21 238.29 L36.71 238.29 L36.71 272.03 L9.21 272.03 Z" class="st8"/>
+				</g>
+				<g id="shape13-61" v:mID="13" v:groupContext="shape" transform="translate(2.12598,423.012) scale(1,-1)">
+					<title>Лист.13</title>
+					<path d="M0.05 243.41 A98.1496 5.22798 0 0 1 196.25 243.41 L196.27 243.41 a0.0265416 0.0265416 0 0 1 0.0265416
+								 0.0265416 L196.3 251.05 A1.41732 1.41732 0 0 1 194.88 252.47 L1.42 252.47 A1.41732 1.41732 0 0 1
+								 0 251.05 L0 243.43 a0.0265416 0.0265416 0 0 1 0.0265416 -0.0265416 L0.05 243.41 ZM42.16 236.73 a0.708661
+								 0.708661 0 0 1 -0.708661 -0.708661 a0.708661 0.708661 0 0 1 0.708661 -0.708661 L154.13 235.32 a0.708661
+								 0.708661 0 0 1 0.708661 0.708661 a0.708661 0.708661 0 0 1 -0.708661 0.708661 L42.16 236.73 ZM159.59
+								 262.95 L159.59 252.47 L187.09 252.47 L187.09 262.95 L159.59 262.95 ZM159.59 272.03 L159.59 268.06
+								 L187.09 268.06 L187.09 272.03 L159.59 272.03 ZM109.48 262.95 L109.48 252.47 L136.98 252.47 L136.98
+								 262.95 L109.48 262.95 ZM109.48 272.03 L109.48 268.06 L136.98 268.06 L136.98 272.03 L109.48 272.03
+								 ZM59.37 262.95 L59.37 252.47 L86.87 252.47 L86.87 262.95 L59.37 262.95 ZM59.37 272.03 L59.37 268.06
+								 L86.87 268.06 L86.87 272.03 L59.37 272.03 ZM9.21 262.95 L9.21 252.47 L36.71 252.47 L36.71 262.95
+								 L9.21 262.95 ZM9.21 272.03 L9.21 268.06 L36.71 268.06 L36.71 272.03 L9.21 272.03 Z" class="st8"/>
+				</g>
+				<g id="shape14-63" v:mID="14" v:groupContext="shape" transform="translate(11.3386,408.839) scale(1,-1)">
+					<title>Лист.14</title>
+					<path d="M0 272.03 L0 257.85 L27.5 257.85 L27.5 272.03 L0 272.03 ZM50.16 272.03 L50.16 257.85 L77.66 257.85 L77.66
+								 272.03 L50.16 272.03 ZM100.27 272.03 L100.27 257.85 L127.76 257.85 L127.76 272.03 L100.27 272.03
+								 ZM150.38 272.03 L150.38 257.85 L177.87 257.85 L177.87 272.03 L150.38 272.03 Z" class="st9"/>
+				</g>
+				<g id="shape15-65" v:mID="15" v:groupContext="shape" transform="translate(8.77324,-120.26)">
+					<title>Лист.15</title>
+					<rect v:rectContext="foreign" x="0" y="256.293" width="183.005" height="15.7323" class="st6"/>
+					<switch>
+						<foreignObject x="0" y="256.293" width="183.005" height="15.7323"
+								requiredExtensions="http://schemas.microsoft.com/visio/2003/SVGExtensions/">
+							<v:foreignData v:orgSize="4512" v:data="data:metafile;base64,eNrdmE1oE0EUx99spk0qUVITTJGlxn5ZW5EiVgo
+										9uEltiZ+BIqKgEKGIgR7ELyoVrVAUBDFRcrJ+QC9SPBREL16Cpx5Ke1AQ7MVDztKDORgP8c3um+xkTbVok2Am/Jm
+										Zt7Pvzdt9v90kDADGUW6UC/UV5QO7jW0HGNYAQsPHRwAYvGgGOIx2DUqb0QgwjQ7eMYDvjmMT7xvh5aIL0AHsQYV
+										Q6K6XGQx0iqf5Mit4KsRJYm0SNU1r+wzNXMdNj1MHewyADhy10NyOZo/3GcB0Rz4A14YA5sPrOZ/jGi+Nd6I8qKM
+										iV1QfqoFyYSQ1Tg61rcy8DSyfBWwixynUVcqx0wAlR4AdhqsYv83gxXGr0WTvy3AXx7/LaWrus3Gj51y4XE76BuX
+										WQVortka5q742OeajqEvMipnDa6TeuSQzu0UODW1huAwJOG/WbrFWA2/6RX+HijNKdkb96tPlaBx+bR/8s/352/Z
+										8Zde9A2L+5UrScxp9zbyd7W9V9zGR04X91pOZueaLeP2CfELYs36eEv23hOWvj9bLfjVlxW9y7Gs+oZv+4g8tv6k
+										fuwfE+XKO1eEWfdafEmVTSB4yqxO6G06A085THILRTK84nznylMw+e/56aey6ecuhk+4Jo3vopfrZqthb7JrVTgq
+										eledFl+S3zHUVa445bAVqZ3Ecwwrbi4rBBfzk8x7yKaXO5T43Y0F1K3tz8hRCY4BZPJXykInYu8hEZE2u5zmwUWu
+										6HHxXkvf7448jteJdxq5X3pHzR8I+GOLtleR9MNRewvuA2+JdtfP26vB+hDhMbBjvn5aqybusyXrlPXbXO1Qr3mX
+										seuUdOTfTxvf8ZCV514OTJbwvEO+qnU9Wh/cHxOGr//T9LmuyXnk/cypWM95l7Dr+Pn9T2PE9n64k71l/eo3v87a
+										dp6vD+zKU/v7/d95L+f5b3j+iFuDPvMuarCXvHgO4vLbi/wywcvXtVxgdIT59lJOmHNuCCtDYR+Of360UNg=="/>
+						</foreignObject>
+						<svg viewBox="0 0 244.01 21" height="15.7323" preserveAspectRatio="none" width="183.005" x="0" y="256.293">
+							<clipPath id="mfid72">
+								<rect width="244.01" height="21" id="mfid73"/>
+							</clipPath>
+							<g clip-path="url(#mfid72)">
+								<mask id="mfid74">
+									<rect width="245" height="22" fill="white" stroke="none"/>
+								</mask>
+								<mask id="mfid75" fill="white" stroke="none">
+									<g>
+										<g mask="url(#mfid74)">
+											<use xlink:href="#mfid73"/>
+										</g>
+									</g>
+								</mask>
+								<!-- GetDC -->
+								<mask id="mfid76" fill-rule="evenodd" fill="white" stroke="none">
+									<rect x="0" y="0" width="245" height="22"/>
+								</mask>
+								<!-- Released DC -->
+								<!-- Unsupported Record: EmfPlusRecordTypeSetPixelOffsetMode  -->
+								<!-- GetDC -->
+								<g mask="url(#mfid76)">
+									<g transform="matrix(1, 0, 0, 1, 6.8333, 13.823)">
+										<g stroke="#000000" stroke-miterlimit="10" fill="none">
+											<g font-family="&#39;Arial&#39;,swiss,sans-serif" font-style="normal" font-weight="400"
+													font-size="11">
+												<text stroke="none" fill="#ffffff" x="0,8,11,14,17,25,28,31" y="0"
+														transform="translate(0,0)" xml:space="preserve">O . Off</text>
+											</g>
+										</g>
+									</g>
+								</g>
+								<!-- Released DC -->
+								<!-- Unsupported Record: EmfPlusRecordTypeSetPixelOffsetMode  -->
+								<!-- GetDC -->
+								<g mask="url(#mfid76)">
+									<g transform="matrix(1, 0, 0, 1, 73.712, 13.823)">
+										<g stroke="#000000" stroke-miterlimit="10" fill="none">
+											<g font-family="&#39;Arial&#39;,swiss,sans-serif" font-style="normal" font-weight="400"
+													font-size="11">
+												<text stroke="none" fill="#ffffff" x="0,8,11,14,17,25,28,31" y="0"
+														transform="translate(0,0)" xml:space="preserve">O . Off</text>
+											</g>
+										</g>
+									</g>
+								</g>
+								<!-- Released DC -->
+								<!-- Unsupported Record: EmfPlusRecordTypeSetPixelOffsetMode  -->
+								<!-- GetDC -->
+								<g mask="url(#mfid76)">
+									<g transform="matrix(1, 0, 0, 1, 140.52, 13.823)">
+										<g stroke="#000000" stroke-miterlimit="10" fill="none">
+											<g font-family="&#39;Arial&#39;,swiss,sans-serif" font-style="normal" font-weight="400"
+													font-size="11">
+												<text stroke="none" fill="#ffffff" x="0,8,11,14,17,25,28,31" y="0"
+														transform="translate(0,0)" xml:space="preserve">O . Off</text>
+											</g>
+										</g>
+									</g>
+								</g>
+								<!-- Released DC -->
+								<!-- Unsupported Record: EmfPlusRecordTypeSetPixelOffsetMode  -->
+								<!-- GetDC -->
+								<g mask="url(#mfid76)">
+									<g transform="matrix(1, 0, 0, 1, 207.34, 13.823)">
+										<g stroke="#000000" stroke-miterlimit="10" fill="none">
+											<g font-family="&#39;Arial&#39;,swiss,sans-serif" font-style="normal" font-weight="400"
+													font-size="11">
+												<text stroke="none" fill="#ffffff" x="0,8,11,14,17,25,28,31" y="0"
+														transform="translate(0,0)" xml:space="preserve">O . Off</text>
+											</g>
+										</g>
+									</g>
+								</g>
+								<!-- Released DC -->
+							</g>
+						</svg>
+					</switch>
+					<rect v:rectContext="foreign" x="0" y="256.293" width="183.005" height="15.7323" class="st6"/>
+				</g>
+			</g>
+		</a>
+	</g>
+	<g id="LocalMenus" v:groupContext="localMenu" transform="scale(0.75)" class="st1">
+		<g>
+			<svg id="xlinkMenu1" x="0" y="0" width="176" height="178" style="visibility:hidden" overflow="visible">
+				<rect x="-1000%" y="-1000%" width="2000%" height="2000%" opacity="0" pointer-events="visibleFill"
+						onmouseover="hideHyperlinks(evt, 'xlinkMenu1')"/>
+				<rect x="4" y="4" width="100%" height="100%" fill="#aaa" stroke="none"/>
+				<rect width="100%" height="100%"/>
+				<g style="fill:black;fill-opacity:1.0;stroke:none">
+					<a xlink:href="https://timvisio.ru/" xlink:title="Сайт TimVisio">
+						<text x="4" y="17">Сайт TimVisio</text>
+						<rect x="2" y="2" width="172" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+					<a xlink:href="https://vk.ru/visioforelectrician" xlink:title="Сообщество ВК">
+						<text x="4" y="34">Сообщество ВК</text>
+						<rect x="2" y="19" width="172" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+					<a xlink:href="https://vk.ru/donut/visioforelectrician" xlink:title="ВК Донат">
+						<text x="4" y="51">ВК Донат</text>
+						<rect x="2" y="36" width="172" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+					<a xlink:href="https://max.ru/visioforelectrician" xlink:title="Канал Max">
+						<text x="4" y="68">Канал Max</text>
+						<rect x="2" y="53" width="172" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+					<a xlink:href="https://timvisioshop.molz.io/" xlink:title="Магазин фигур №1">
+						<text x="4" y="85">Магазин фигур №1</text>
+						<rect x="2" y="70" width="172" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+					<a xlink:href="https://timvisioshop.ucoz.net/" xlink:title="Магазин фигур №2">
+						<text x="4" y="102">Магазин фигур №2</text>
+						<rect x="2" y="87" width="172" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+					<a xlink:href="https://dzen.ru/timvisio" xlink:title="Дзен">
+						<text x="4" y="119">Дзен</text>
+						<rect x="2" y="104" width="172" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+					<a xlink:href="https://rutube.ru/channel/23916646/" xlink:title="RuTube">
+						<text x="4" y="136">RuTube</text>
+						<rect x="2" y="121" width="172" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+					<a xlink:href="https://vk.ru/wall-192369772_11529" xlink:title="База ссылок TimVisio">
+						<text x="4" y="153">База ссылок TimVisio</text>
+						<rect x="2" y="138" width="172" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+					<a xlink:href="https://yoomoney.ru/to/4100111902821908" xlink:title="Поддержать автора">
+						<text x="4" y="170">Поддержать автора</text>
+						<rect x="2" y="155" width="172" height="19" fill="#004" opacity="0">
+							<set begin="mouseover" end="mouseout" attributeType="CSS" attributeName="opacity" to="0.3"
+									fill="remove"/>
+						</rect>
+					</a>
+				</g>
+			</svg>
+		</g>
+	</g>
+	<script type="text/ecmascript"><![CDATA[
+// Global Variables
+var scale;
+var transX;
+var transY;
+var svgDoc;
+var svgSVGObj;
+
+// initializeVariables
+function initCoords(evt) {
+	var directTarget = evt.getTarget();
+	if( directTarget.getNodeType() != 9 ) // if not DOCUMENT_NODE
+		svgDoc = directTarget.getOwnerDocument();
+	else
+		svgDoc = directTarget;
+	
+	svgSVGObj = svgDoc.getDocumentElement();
+	resetCoords();
+}
+
+//get current zoom and pan values
+function resetCoords() {
+	scale = svgSVGObj.getCurrentScale();
+	var trans = svgSVGObj.getCurrentTranslate();
+	transX = trans.getX();
+	transY = trans.getY();
+}
+
+// Position and show hyperlinks menu
+function showHyperlinks(evt, MenuID){
+	var menu = svgDoc.getElementById(MenuID);
+	menu.setAttribute('style', 'visibility:visible');
+	var	menuParent = menu.getParentNode();
+	var newScale = 1 / parseFloat(scale);
+	var newTranslateX = (evt.clientX - 4 - transX) * newScale;
+	var newTranslateY = (evt.clientY - 4 - transY) * newScale;
+	newtransform = "translate(" + newTranslateX + " " + newTranslateY + ") " + "scale(" + newScale + ")";
+	menuParent.setAttribute('transform', newtransform);
+}
+
+// Hide hyperlinks menu
+function hideHyperlinks(evt, MenuID){
+	var menu = svgDoc.getElementById(MenuID);
+	menu.setAttribute('style', 'visibility:hidden');
+}
+
+// Update status line for hyperlinks
+function promptHyperlinks(evt){
+	status="Multiple hyperlinks";
+}
+
+]]>	</script>
+</svg>
