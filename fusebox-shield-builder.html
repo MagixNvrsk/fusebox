@@ -2559,6 +2559,22 @@ function buildWires(rows,items,itemTop){
     seg([[hx,y],[hx,itemTop(ri)]],WIREN,['B:BUS:N:IN',h.dev.id+':top:'+poleIdx(h.dev,'N')],true);
    }
   }
+ }else{
+  /* При вводном автомате 3P нейтраль не проходит через него:
+     подаём N напрямую на входные клеммы головных УЗО/дифавтоматов. */
+  const nx=NRX;
+  for(let ri=0;ri<rows.length;ri++){
+   const heads=rows[ri].items.filter(x=>!x.dev.intro&&!x.dev.parent&&poleIdx(x.dev,'N')>=0);
+   if(!heads.length) continue;
+   const xs=heads.map(x=>termX(x,poleIdx(x.dev,'N'),termPoles(x.dev).length));
+   const y=feedY(ri,3);
+   const keys=['B:BUS:N:IN',...heads.map(x=>x.dev.id+':top:'+poleIdx(x.dev,'N'))];
+   seg([[nx,y],[Math.max(nx,...xs),y]],WIREN,keys,true);
+   for(const h of heads){
+    const hx=termX(h,poleIdx(h.dev,'N'),termPoles(h.dev).length);
+    seg([[hx,y],[hx,itemTop(ri)]],WIREN,['B:BUS:N:IN',h.dev.id+':top:'+poleIdx(h.dev,'N')],true);
+   }
+  }
  }
  /* Выходная нейтраль каждой группы УЗО остаётся изолированной от входной N-шины
     и от выходов других УЗО. Горизонтальный участок — условное обозначение N-шины группы. */
