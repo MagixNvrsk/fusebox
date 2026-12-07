@@ -503,8 +503,10 @@ const lineById=id=>P.lines.find(l=>l.id===id);
     D({ id: 'iek_vm47_c25_2p', category: 'main_breaker',
       name: 'Автомат вводной IEK ВА47-29 2P C25 4.5кА (1ф до 5.5 кВт)',
       manufacturer: 'IEK', series: 'ВА47-29', poles: 2, rated_current: 25,
-      trip_characteristic: 'C', rated_voltage: 230, breaking_capacity: 4.5,
-      width_modules: 2, standards: ['ГОСТ IEC 60898-1'],
+      trip_characteristic: 'C', rated_voltage: 400, breaking_capacity: 4.5,
+      width_modules: 2, article: 'MVA20-2-025-C', data_status: 'verified',
+      source_url: 'https://www.iek.ru/products/catalog/modulnoe_oborudovanie/modulnoe_oborudovanie_karat/modulnye_avtomaticheskie_vyklyuchateli_karat/modulnye_avtomaticheskie_vyklyuchateli_va47_29/modulnye_avtomaticheskie_vyklyuchateli_va47_29_khar_ka_c/karat_avtomaticheskiy_vyklyuchatel_va47_29_2p_c_25a_4_5ka_iek',
+      standards: ['ГОСТ IEC 60898-1'],
       recommended_for: ['ввод 1ф 5.5 кВт'],
       rules: { position: 'first' } }),
     D({ id: 'iek_vm47_c32_2p', category: 'main_breaker',
@@ -569,7 +571,9 @@ const lineById=id=>P.lines.find(l=>l.id===id);
       name: 'Автомат IEK ВА47-29 1P C16 4.5кА',
       manufacturer: 'IEK', series: 'ВА47-29', poles: 1, rated_current: 16,
       trip_characteristic: 'C', rated_voltage: 230, breaking_capacity: 4.5,
-      width_modules: 1, standards: ['ГОСТ IEC 60898-1'],
+      width_modules: 1, article: 'UI-VA20-1-016-C', data_status: 'verified',
+      source_url: 'https://www.iek.ru/products/catalog/modulnoe_oborudovanie/modulnoe_oborudovanie_union/modulnye_avtomaticheskie_vyklyuchateli_union/modulnye_avtomaticheskie_vyklyuchateli_va47_29/modulnye_avtomaticheskie_vyklyuchateli_va47_29_khar_ka_c/avtomaticheskiy_vyklyuchatel_va47_29_1p_c_16a_4_5ka_union_iek',
+      standards: ['ГОСТ IEC 60898-1'],
       recommended_for: ['розеточные группы', 'стандартные линии'],
       rules: { position: 'group' } }),
     D({ id: 'iek_va47_c20_1p', category: 'group_breaker',
@@ -2798,7 +2802,7 @@ function catalogModelField(d){
  const models=catalogModelsFor(d);
  const selected=d.catalogId||'';
  let html='<div class="fld"><label>Конкретная модель из каталога</label><select onchange="setCatalogModel(this.value)"><option value="">— не выбрана —</option>';
- html+=models.map(m=>'<option value="'+esc(m.id)+'" '+(m.id===selected?'selected':'')+'>'+esc((m.manufacturer?m.manufacturer+' ':'')+(m.series?m.series+' · ':'')+m.name)+'</option>').join('');
+ html+=models.map(m=>'<option value="'+esc(m.id)+'" '+(m.id===selected?'selected':'')+'>'+esc((m.manufacturer?m.manufacturer+' ':'')+(m.series?m.series+' · ':'')+m.name)+(m.data_status==='verified'?' · проверено':' · источник не указан')+'</option>').join('');
  html+='</select>';
  if(!models.length){
   const p=d.pole==null?0:d.pole;
@@ -2810,7 +2814,7 @@ function catalogModelField(d){
  const m=selectedCatalogModel(d);
  if(m){
   const details=[
-   ['Производитель',m.manufacturer],['Серия',m.series],
+   ['Производитель',m.manufacturer],['Серия',m.series],['Артикул',m.article],
    ['Номинальный ток',m.rated_current!=null?m.rated_current+' А':null],
    ['Характеристика',m.trip_characteristic],
    ['Отключающая способность',m.breaking_capacity!=null?m.breaking_capacity+' кА':null],
@@ -2818,7 +2822,9 @@ function catalogModelField(d){
    ['Тип УЗО',m.diff_type],['Ширина',m.width_modules+' мод.']
   ].filter(x=>x[1]!=null&&x[1]!=='');
   html+='<div class="hint" style="margin:6px 0 10px;padding:8px;background:#f5f7fa;border-radius:6px">'+details.map(x=>'<div><b>'+esc(x[0])+':</b> '+esc(String(x[1]))+'</div>').join('')+
-   (m.standards&&m.standards.length?'<div><b>Стандарт:</b> '+esc(m.standards.join(', '))+'</div>':'')+'</div>';
+   (m.standards&&m.standards.length?'<div><b>Стандарт:</b> '+esc(m.standards.join(', '))+'</div>':'')+
+   (m.source_url?'<div><b>Источник:</b> <a href="'+esc(m.source_url)+'" target="_blank" rel="noopener">официальная карточка производителя</a></div>':'')+'</div>'+
+   (m.data_status==='verified'?'<p class="hint">Основные характеристики сверены с официальной карточкой производителя. Перед проектированием проверьте актуальную редакцию документации.</p>':'<p class="hint" style="color:#9a5b00">Источник характеристик пока не привязан. Не используйте эту запись как подтверждение совместимости или окончательный выбор аппарата — требуется сверка с паспортом производителя.</p>');
   if(m.svg_path)html+='<div class="fld"><label>Чертёж аппарата из SVG-библиотеки</label><img src="'+esc(m.svg_path)+'" alt="'+esc(m.name)+'" style="display:block;width:100%;max-width:220px;max-height:180px;object-fit:contain;background:#fff;border:1px solid #e1e6ee;border-radius:6px;padding:6px"></div>';
  }
  return html;
