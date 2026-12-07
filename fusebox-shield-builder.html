@@ -1262,7 +1262,8 @@ const lineById=id=>P.lines.find(l=>l.id===id);
           (policy ? policy.diffCurrent : 30) + ' мА (ПУЭ 7.1.71, СП 256). ' +
           (policy ? policy.note : ''), null);
       } else if (line.kind === 'motor') {
-        push(issues, 'warning', 'load_rcd_missing',          'Для двигательной линии «' + (line.name || '?') +
+        push(issues, 'warning', 'load_rcd_missing',
+          'Для двигательной линии «' + (line.name || '?') +
           '» рекомендуется УЗО 30 мА (наружные насосы — обязательно).', null);
       }
       return;
