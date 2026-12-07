@@ -2697,8 +2697,7 @@ function initUI(){
  const bind=['phases','kW','rowW','rows','inPoles','kmSize','rn','spd','pp'];
  bind.forEach(id=>el(id).addEventListener('change',()=>{readSettings();save();refreshAll();}));
  el('pName').addEventListener('input',e=>{P.name=e.target.value;save();});
- el('btnAddRoom').onclick=()=>{P.rooms.push({id:nid(),name:'Помещение '+(P.rooms.length+1),wet:false});save();renderRooms();};
- el('btnAddLine').onclick=()=>{if(!P.rooms.length){toast('Сначала добавьте помещение');return;}addLine(P.rooms[0].id,'sock');};
+ el('btnAddRoom').onclick=()=>{P.rooms.push({id:nid(),name:'Помещение '+(P.rooms.length+1),wet:false});save();renderRooms();}; el('btnAddLine').onclick=()=>{if(!P.rooms.length){toast('Сначала добавьте помещение');return;}addLine(P.rooms[0].id,'sock');};
  el('btnBuild').onclick=buildAll;
  el('btnRebuild').onclick=buildAll;
  el('btnAddDev').onclick=()=>{addDevice(el('addDevSel').value);};
