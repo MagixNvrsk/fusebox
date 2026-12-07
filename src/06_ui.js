@@ -64,7 +64,7 @@ function fillSettings(){
  el('phases').value=P.phases;el('kW').value=P.kW;el('rowW').value=P.rowW;el('rows').value=P.rows;
  el('inPoles').value=P.inPoles;el('kmSize').value=P.kmSize;el('rn').value=P.rn;
  el('spd').value=P.spd?'1':'0';el('pp').value=P.pp?'1':'0';
- el('pName').value=P.name;el('thPhase').style.display=P.phases==3?'':'none';
+ el('pName').value=P.name;el('thPhase').style.display=P.phases==3?'':'none';el('thThreePhase').style.display=P.phases==3?'':'none';
 }
 
 /* --- помещения --- */
