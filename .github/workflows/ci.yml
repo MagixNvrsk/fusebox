@@ -18,4 +18,4 @@ jobs:
       - name: Build standalone application
         run: npm run build
       - name: Verify generated HTML is up to date
-        run: git diff --exit-code -- fusebox-shield-builder.html
+        run: git diff --exit-code -- fusebox-shield-builder.html index.html
