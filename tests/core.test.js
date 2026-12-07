@@ -74,3 +74,27 @@ test('глобальные переопределения правил сохр�
   assert.equal(result[0], false);
   assert.equal(result[1], 'Переопределено');
 });
+
+test('дифференциальный ток УЗО не сравнивается с током автомата', () => {
+  const ctx = context();
+  vm.runInContext(read('src/equipment-catalog.js'), ctx);
+  const issues = vm.runInContext(
+    'SB.validateLayout({phases:1,devices:[],lines:[{' +
+    'kind:"socket",name:"Розетки",power_w:2300,breaker_current:16,' +
+    'rcd_diff_current:30,rcd_rated_current:25,rcd_type:"A"}]})',
+    ctx
+  );
+  assert.equal(issues.some(x => x.code === 'rcd_undercurrent'), false);
+});
+
+test('номинальный ток УЗО проверяется отдельно от дифференциальной уставки', () => {
+  const ctx = context();
+  vm.runInContext(read('src/equipment-catalog.js'), ctx);
+  const issues = vm.runInContext(
+    'SB.validateLayout({phases:1,devices:[],lines:[{' +
+    'kind:"socket",name:"Розетки",power_w:2300,breaker_current:16,' +
+    'rcd_diff_current:30,rcd_rated_current:10,rcd_type:"A"}]})',
+    ctx
+  );
+  assert.equal(issues.some(x => x.code === 'rcd_undercurrent'), true);
+});

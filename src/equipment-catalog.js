@@ -755,9 +755,14 @@
   function validateRcdForLine(line, issues) {
     if (!line) return;
     var policy = RCD_POLICY[line.kind];
-    var rcdC = line.rcd_current, rcdT = line.rcd_type;
+    // Дифференциальный ток (мА) и номинальный ток контактов (А) —
+    // разные характеристики. Старое поле rcd_current оставлено как
+    // совместимый источник только для дифференциальной уставки.
+    var rcdDiff = line.rcd_diff_current || line.rcd_current;
+    var rcdRated = line.rcd_rated_current;
+    var rcdT = line.rcd_type;
     var mandatory = { wet: 1, socket: 1, ev: 1, heating: 1 };
-    if (!rcdC) {
+    if (!rcdDiff) {
       if (mandatory[line.kind]) {
         push(issues, 'error', 'load_rcd_missing',
           'Линия «' + (line.name || line.kind) + '» обязана иметь УЗО ' +
@@ -770,10 +775,10 @@
       }
       return;
     }
-    if (policy && rcdC > policy.diffCurrent) {
+    if (policy && rcdDiff > policy.diffCurrent) {
       push(issues, 'warning', 'rcd_diff_current',
         'Для «' + line.kind + '» рекомендуется УЗО ' + policy.diffCurrent +
-        ' мА, установлено ' + rcdC + ' мА. ' + policy.note +
+        ' мА, установлено ' + rcdDiff + ' мА. ' + policy.note +
         '. Линия: ' + (line.name || '?'), null);
     }
     if (rcdT === 'AC' && policy) {
@@ -787,11 +792,12 @@
         'Для зарядки EV нужен тип B или тип A с RDC-DD (обнаружение ' +
         'постоянного тока утечки 6 мА) — ГОСТ IEC 61851-1.', null);
     }
-    if (line.breaker_current && rcdC < line.breaker_current) {
+    if (line.breaker_current && rcdRated &&
+        rcdRated < line.breaker_current) {
       push(issues, 'error', 'rcd_undercurrent',
-        'Номинал УЗО (' + rcdC + ' А) меньше номинала автомата линии (' +
-        line.breaker_current + ' А). Контакты УЗО будут перегреваться — ' +
-        'возьмите УЗО на ступень выше.', null);
+        'Номинальный ток УЗО (' + rcdRated + ' А) меньше номинала автомата линии (' +
+        line.breaker_current + ' А). Контакты УЗО могут перегреваться — ' +
+        'возьмите УЗО с номиналом не ниже автомата.', null);
     }
   }
 
