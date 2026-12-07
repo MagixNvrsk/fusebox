@@ -2721,7 +2721,8 @@ function bindShieldDnD(){
    e.preventDefault();
    const pointerId=e.pointerId;
    const dragId=g.dataset.id;
-   let hover=null, ghost=null;
+   const startX=e.clientX, startY=e.clientY;
+   let dragging=false, hover=null, ghost=null;
    const removePreview=()=>{
     if(ghost){ ghost.remove(); ghost=null; }
     if(hover) hover.style.outline='';
@@ -2729,6 +2730,11 @@ function bindShieldDnD(){
    };
    const move=ev=>{
     if(pointerId!==undefined&&ev.pointerId!==pointerId) return;
+    if(!dragging){
+     const dx=ev.clientX-startX, dy=ev.clientY-startY;
+     if(dx*dx+dy*dy<36) return;
+     dragging=true;
+    }
     const el=document.elementFromPoint?document.elementFromPoint(ev.clientX,ev.clientY):null;
     const gm=el&&el.closest?el.closest('.mod'):null;
     if(hover&&hover!==gm) hover.style.outline='';
