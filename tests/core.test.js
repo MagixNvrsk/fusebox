@@ -587,7 +587,7 @@ test('реальный pointer drag сохраняет автомат в гру�
     })
   `,ctx);
   assert.deepEqual(Array.from(state.order),['other','a','r','b']);
-  assert.deepEqual(Array.from(state.rows).map(row=>Array.from(row)),['other,r,a,b']);
+  assert.deepEqual(Array.from(state.rows).map(row=>Array.from(row)),[['other','r','a','b']]);
   assert.equal(ctx.renderCount,1,'drag must redraw the shield and its wire routes');
   assert.equal(ctx.saveCount,1,'drag must persist the new device order');
   assert.equal(svg.ghost.removed,true,'drag preview must be removed after drop');
