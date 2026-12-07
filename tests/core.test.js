@@ -291,9 +291,13 @@ test('характеристики выбранных IEK автоматов с�
     'SB.getById("iek_vm47_c25_2p").data_status,' +
     'SB.getById("iek_va47_c16_1p").article,' +
     'SB.getById("iek_va47_c16_1p").data_status,' +
+    'SB.getById("iek_va47_c50_4p").poles,' +
+    'SB.getById("iek_va47_c50_4p").rated_voltage,' +
+    'SB.getById("iek_va47_c50_4p").breaking_capacity,' +
+    'SB.getById("iek_va47_c50_4p").article,' +
     'SB.getById("iek_vm47_c25_2p").source_url.startsWith("https://www.iek.ru/")]',
     ctx
   );
   assert.deepEqual(Array.from(result), [400, 'MVA20-2-025-C', 'verified',
-    'UI-VA20-1-016-C', 'verified', true]);
+    'UI-VA20-1-016-C', 'verified', 4, 400, 4.5, 'UI-VA20-4-050-C', true]);
 });
