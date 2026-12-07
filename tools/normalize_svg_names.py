@@ -91,7 +91,7 @@ for alias, canonical in BRANDS:
 FEATURE_PATTERNS = [
     re.compile(r"(?<![\w])\d+\s*[PР]\s*\+\s*N(?![\w])", re.I),
     re.compile(r"(?<![\w])\d+\s*[PР](?![\w])", re.I),
-    re.compile(r"(?<![\w])[BCDZK]\s*\d+(?![\w])", re.I),
+    re.compile(r"(?<![\w])[BCZK]\s*\d+(?![\w])", re.I),
     re.compile(r"(?<![\w])\d+(?:[.,]\d+)?\s*(?:kA|кА)(?![\w])", re.I),
     re.compile(r"(?<![\w])\d+(?:[.,]\d+)?\s*[-–]\s*\d+(?:[.,]\d+)?\s*(?:A|А)(?![\w])", re.I),
     re.compile(r"(?<![\w])\d+(?:[.,]\d+)?\s*mA(?![\w])", re.I),
@@ -237,6 +237,16 @@ def main():
             if not model and "серии домовой" in desc.casefold():
                 model = "Домовой"
             if not model:
+                d = desc.casefold()
+                if "серии mbn, mcn" in d:
+                    model = "MBN_MCN"
+                elif "изи9" in d or "easy9" in d:
+                    model = "Easy9_v2" if "v.2" in d else "Easy9"
+                elif "d6-63" in d:
+                    model = "D6-63"
+                elif "optidin d63" in d:
+                    model = "OptiDin_D63"
+            if not model:
                 model = "Без_модели"
         elif re.fullmatch(r"(?:4|6|8|10|12|14|16|18|20|22|24)_[12]", stem):
             modules, variant = stem.split("_")
@@ -286,6 +296,16 @@ def main():
             features, model = extract_features_and_model(label)
             if not model and "коробка распределительная" in desc.casefold():
                 model = "Коробка"
+            if not model:
+                d = desc.casefold()
+                if "серии mbn, mcn" in d:
+                    model = "MBN_MCN"
+                elif "изи9" in d or "easy9" in d:
+                    model = "Easy9_v2" if "v.2" in d else "Easy9"
+                elif "d6-63" in d:
+                    model = "D6-63"
+                elif "optidin d63" in d:
+                    model = "OptiDin_D63"
             if not model:
                 model = "Без_модели"
 
