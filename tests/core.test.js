@@ -379,6 +379,41 @@ test('трёхфазная конечная линия собирается с �
   assert.deepEqual(Array.from(protection), [4]);
 });
 
+
+test('номинал 4P УЗО для смешанной группы рассчитывается по наиболее нагруженной фазе', () => {
+  const ctx = context();
+  vm.runInContext(read('src/03_data.js'), ctx);
+  vm.runInContext(read('src/04_calc.js'), ctx);
+  const result = vm.runInContext(
+    'P={phases:3,kW:30,rowW:36,rows:2,inPoles:4,kmSize:0,rn:0,spd:false,pp:false,sources:[],rooms:[],' +
+    'lines:[' +
+    '{id:"l3",name:"Трёхфазная нагрузка",w:11000,c:"6",len:10,rcd:30,threePhase:true},' +
+    '{id:"l1",name:"Фаза L1",w:3680,c:"2.5",len:10,rcd:30,phase:0},' +
+    '{id:"l2",name:"Фаза L2",w:3680,c:"2.5",len:10,rcd:30,phase:1},' +
+    '{id:"l4",name:"Фаза L3",w:3680,c:"2.5",len:10,rcd:30,phase:2}]};' +
+    'assemble(); [P.built.devices.find(d=>d.kind==="rcd").inA,' +
+    'P.built.devices.filter(d=>d.parent).length,crosscheck().filter(x=>x[0]==="e").length]',
+    ctx
+  );
+  assert.deepEqual(Array.from(result), [40, 4, 0]);
+});
+
+test('проверка УЗО учитывает трёхполюсный автомат на каждой фазе, а не суммирует три полюса', () => {
+  const ctx = context();
+  vm.runInContext(read('src/03_data.js'), ctx);
+  vm.runInContext(read('src/04_calc.js'), ctx);
+  const result = vm.runInContext(
+    'P={phases:3,rooms:[],lines:[],built:{cap:36,devices:[' +
+    '{id:"r",kind:"rcd",pole:4,inA:40,ma:30},' +
+    '{id:"a",kind:"mcb",pole:3,inA:32,parent:"r"},' +
+    '{id:"b",kind:"mcb",pole:1,inA:16,parent:"r",ph:0}]}};' +
+    'crosscheck().filter(x=>x[0]==="e").map(x=>x[1])',
+    ctx
+  );
+  assert.equal(Array.from(result).length, 1);
+  assert.match(String(result[0]), /наиболее нагруженной фазе 48 А/);
+});
+
 test('однофазная линия в трёхфазном щите сохраняет двухполюсный дифавтомат и фазу', () => {
   const ctx = context();
   vm.runInContext(read('src/03_data.js'), ctx);
