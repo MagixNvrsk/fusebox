@@ -138,7 +138,7 @@ function catalogModelField(d){
  if(m){
   const details=[
    ['Производитель',m.manufacturer],['Серия',m.series],['Артикул',m.article],
-   ['Номинальный ток',m.rated_current!=null?m.rated_current+' А':null],
+   ['Количество полюсов',m.poles!=null?m.poles+'P':null],['Номинальное напряжение',m.rated_voltage!=null?m.rated_voltage+' В':null],\n   ['Номинальный ток',m.rated_current!=null?m.rated_current+' А':null],
    ['Характеристика',m.trip_characteristic],
    ['Отключающая способность',m.breaking_capacity!=null?m.breaking_capacity+' кА':null],
    ['Дифференциальный ток',m.diff_current!=null?m.diff_current+' мА':null],
