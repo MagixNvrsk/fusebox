@@ -33,7 +33,12 @@ function catalogModelsFor(d){
  const category=DEVICE_CATALOG_CATEGORY[d.kind];
  if(!category)return [];
  const poles=d.pole==null?0:Number(d.pole);
- return SB.byCategory(category).filter(x=>Number(x.poles||0)===poles);
+ const exact=SB.byCategory(category).filter(x=>Number(x.poles||0)===poles);
+ if(d.kind==='mcb'&&poles===3){
+  const threePole=SB.byCategory(SB.categories.MAIN_BREAKER).filter(x=>Number(x.poles||0)===3);
+  return [...exact,...threePole];
+ }
+ return exact;
 }
 function selectedCatalogModel(d){
  return d&&d.catalogId&&typeof SB!=='undefined'&&SB.getById?SB.getById(d.catalogId):null;
