@@ -38,6 +38,12 @@ RULES = [
     ("Условные_обозначения", [r"условн.*обознач", r"символ", r"пиктограмм", r"графическ.*обознач"]),
 ]
 
+def is_bad_name(name: str):
+    return "\\ufffd" in name or any(0xDC80 <= ord(ch) <= 0xDCFF for ch in name)
+
+def safe_text(value: str):
+    return value.encode("utf-8", "backslashreplace").decode("utf-8")
+
 def read_catalog():
     path = SVG_ROOT / "!spisok.txt"
     result = {}
@@ -96,7 +102,7 @@ def main():
 
     # First recover names in place. This phase avoids overwriting collisions.
     for src in files:
-        old_rel = src.relative_to(ROOT).as_posix()
+        old_rel = safe_text(src.relative_to(ROOT).as_posix())
         original_name = src.name
         recovered = embedded_name(src) if "\ufffd" in src.name else None
         target_name = recovered or original_name
@@ -142,7 +148,7 @@ def main():
         rows.append({
             "old_path": old_rel,
             "new_path": dest.relative_to(ROOT).as_posix(),
-            "filename": filename,
+            "filename": safe_text(filename),
             "catalog_description": desc,
             "archetype": category,
             "classification": reason,
