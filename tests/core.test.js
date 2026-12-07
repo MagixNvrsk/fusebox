@@ -576,3 +576,58 @@ test('многорядная разводка не заводит прямые �
   `,ctx);
   assert.deepEqual(Array.from(result), [], 'wire segments must remain outside device bodies');
 });
+
+test('изолированные N-шины разных групп не пересекаются при многорядной разводке', () => {
+  const ctx = context();
+  vm.runInContext(read('src/05_render.js'), ctx);
+  const result = vm.runInContext(`
+    P={phases:3,rowW:6,built:{devices:[
+      {id:'in',kind:'in',pole:4,intro:1},
+      {id:'r1',kind:'rcd',pole:4,inA:40,ma:30},
+      {id:'a1',kind:'mcb',pole:1,inA:16,ph:0,parent:'r1'},
+      {id:'a2',kind:'mcb',pole:1,inA:16,ph:1,parent:'r1'},
+      {id:'r2',kind:'rcd',pole:4,inA:40,ma:30},
+      {id:'b1',kind:'mcb',pole:1,inA:16,ph:2,parent:'r2'}
+    ]}};
+    const rows=[
+      {items:[
+        {dev:P.built.devices[0],x:0,w:4,ri:0},
+        {dev:P.built.devices[1],x:4,w:4,ri:0},
+        {dev:P.built.devices[2],x:8,w:1,ri:0}
+      ]},
+      {items:[
+        {dev:P.built.devices[3],x:0,w:1,ri:1},
+        {dev:P.built.devices[4],x:1,w:4,ri:1},
+        {dev:P.built.devices[5],x:5,w:1,ri:1}
+      ]}
+    ];
+    const items={}; rows.forEach(row=>row.items.forEach(x=>items[x.dev.id]=x));
+    const routed=buildWires(rows,items,ri=>PAD+ri*RAILH+34).wires;
+    const neutral=routed.filter(w=>w.pts.length>1&&w.keys.some(k=>k.startsWith('B:BUS:N:')));
+    const busOf=w=>w.keys.find(k=>k.startsWith('B:BUS:N:'));
+    const between=(v,a,b)=>v>=Math.min(a,b)-0.01&&v<=Math.max(a,b)+0.01;
+    const intersects=(a,b,c,d)=>{
+      const ah=Math.abs(a[1]-b[1])<0.01, ch=Math.abs(c[1]-d[1])<0.01;
+      if(ah&&ch) return Math.abs(a[1]-c[1])<0.01&&
+        Math.max(Math.min(a[0],b[0]),Math.min(c[0],d[0]))<=
+        Math.min(Math.max(a[0],b[0]),Math.max(c[0],d[0]))+0.01;
+      if(!ah&&!ch) return Math.abs(a[0]-c[0])<0.01&&
+        Math.max(Math.min(a[1],b[1]),Math.min(c[1],d[1]))<=
+        Math.min(Math.max(a[1],b[1]),Math.max(c[1],d[1]))+0.01;
+      const h=ah?{p:a,q:b}:{p:c,q:d};
+      const v=ah?{p:c,q:d}:{p:a,q:b};
+      return between(v.p[0],h.p[0][0],h.q[0])&&between(h.p[1],v.p[1][1],v.q[1]);
+    };
+    const collisions=[];
+    for(let i=0;i<neutral.length;i++) for(let j=i+1;j<neutral.length;j++){
+      if(busOf(neutral[i])===busOf(neutral[j])) continue;
+      for(let a=0;a<neutral[i].pts.length-1;a++) for(let b=0;b<neutral[j].pts.length-1;b++){
+        if(intersects(neutral[i].pts[a],neutral[i].pts[a+1],neutral[j].pts[b],neutral[j].pts[b+1]))
+          collisions.push({first:busOf(neutral[i]),second:busOf(neutral[j]),
+            segments:[neutral[i].pts[a],neutral[i].pts[a+1],neutral[j].pts[b],neutral[j].pts[b+1]]});
+      }
+    }
+    collisions
+  `,ctx);
+  assert.deepEqual(Array.from(result), [], 'different neutral buses must not touch or cross');
+});
