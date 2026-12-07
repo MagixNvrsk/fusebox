@@ -5,6 +5,7 @@ const { execSync } = require('child_process');
 
 const PARTS = ['03_data.js', 'equipment-catalog.js', 'svg-catalog.js', 'global-rules-loader.js', '04_calc.js', '05_render.js', '06_ui.js', '07_app.js', '08_main.js', '09_catalog-validation.js'];
 const OUT = 'fusebox-shield-builder.html';
+const PAGES_OUT = 'index.html';
 
 const head = fs.readFileSync('src/01_head.html', 'utf8');
 const body = fs.readFileSync('src/02_body.html', 'utf8');
