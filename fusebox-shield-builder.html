@@ -416,7 +416,7 @@ const lineById=id=>P.lines.find(l=>l.id===id);
  *    60947-6-1 (АВР);
  *  - ГОСТ IEC 61851-1 (зарядка EV), ГОСТ IEC 62116 (островной режим).
  *
- * Подключение: <script src="equipment-catalog.js"></script>
+ * Подключение: <script src="equipment-catalog.js"><\/script>
  * Доступно: window.EQUIPMENT_CATALOG, window.SB.validateLayout(...)
  */
 (function (global) {
@@ -1894,8 +1894,8 @@ window.SB_SVG_CATALOG = [{"path":"svg/Автоматы/1P+N_10kA_Chint_NB1L_tip_
  *  - rules:      отключение правил, переопределение severity и текстов.
  *
  * Подключение (после equipment-catalog.js):
- *   <script src="equipment-catalog.js"></script>
- *   <script src="global-rules-loader.js"></script>
+ *   <script src="equipment-catalog.js"><\/script>
+ *   <script src="global-rules-loader.js"><\/script>
  *
  * API:
  *   SB.loadGlobalRules('global-rules.json')  — Promise, загрузка с сервера
