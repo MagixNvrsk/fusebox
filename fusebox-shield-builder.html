@@ -2261,9 +2261,15 @@ function railLayout(){
   if(consumed.has(d.id)){ i++; continue; }
   if(d.kind==='rcd'){
    const unit=[d]; consumed.add(d.id);
-   for(let j=i+1;j<devs.length;j++){ const k=devs[j];
-    if(k.parent===d.id&&!consumed.has(k.id)){ unit.push(k); consumed.add(k.id); } }
+   /* Дети принадлежат УЗО независимо от порядка в массиве:
+      drag-and-drop может переставить запись ребёнка перед родителем. */
+   for(const k of devs){
+    if(k.parent===d.id&&!consumed.has(k.id)){ unit.push(k); consumed.add(k.id); }
+   }
    units.push(unit);
+  } else if(d.parent&&devs.some(x=>x.id===d.parent&&x.kind==='rcd')){
+   /* Не размещаем ребёнка отдельно, даже если он оказался раньше родителя. */
+   consumed.add(d.id);
   } else { units.push([d]); }
   i++;
  }
