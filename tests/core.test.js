@@ -116,3 +116,18 @@ test('адаптер передаёт бытовую линию как 230 В и
   );
   assert.deepEqual(Array.from(result), [false, 16, 30, 16, false]);
 });
+
+test('демо-проект проходит через адаптер расширенного валидатора', () => {
+  const ctx = context();
+  vm.runInContext(read('src/03_data.js'), ctx);
+  vm.runInContext(read('src/equipment-catalog.js'), ctx);
+  vm.runInContext(read('src/global-rules-loader.js'), ctx);
+  vm.runInContext(read('src/04_calc.js'), ctx);
+  vm.runInContext(read('src/09_catalog-validation.js'), ctx);
+  const result = vm.runInContext(
+    'P=demoProject(); assemble(); validateCatalogProject(P)',
+    ctx
+  );
+  assert.ok(Array.isArray(result));
+  assert.ok(result.every(x => x && typeof x.code === 'string' && typeof x.message === 'string'));
+});

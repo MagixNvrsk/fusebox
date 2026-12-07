@@ -1,5 +1,7 @@
 /* ===== Сборка, схема: ручной режим, панели ===== */
 function buildAll(silent){
+ if(P.built&&!P.autoBuilt&&!silent&&
+    !confirm('В схеме есть ручные изменения. Автосборка заменит их автоматически рассчитанной схемой. Продолжить?')) return;
  if(!P.lines.length){ if(!silent) toast('Добавьте хотя бы одну линию'); return; }
  assemble(); P.autoBuilt=true; renderShield(); renderProps(); refreshReports(); save();
  if(!silent) switchTab('scheme');
@@ -17,6 +19,7 @@ function addDevice(type){
  if(type==='rcd2'||type==='rcd4') Object.assign(d,{inA:40,ma:30,pole:type==='rcd4'?4:2});
  if(type==='rcbo2'||type==='rcbo4') Object.assign(d,{inA:16,ma:30,pole:type==='rcbo4'?4:2});
  P.built.devices.push(d);
+ P.autoBuilt=false;
  renderShield();renderProps();refreshReports();save();
 }
 /* --- панель свойств выбранного модуля --- */
@@ -43,7 +46,7 @@ function renderProps(){
  html+=`<button class="del" onclick="delDevice('${d.id}')">Удалить аппарат</button>`;
  box.innerHTML=html;
 }
-window.setProp=(k,v)=>{const d=P.built.devices.find(x=>x.id===selDev);if(!d)return;d[k]=v===''?null:v;renderShield();renderProps();refreshReports();save();};
+window.setProp=(k,v)=>{const d=P.built.devices.find(x=>x.id===selDev);if(!d)return;d[k]=v===''?null:v;P.autoBuilt=false;renderShield();renderProps();refreshReports();save();};
 window.delDevice=id=>{P.built.devices=P.built.devices.filter(x=>x.id!==id&&x.parent!==id);P.autoBuilt=false;selDev=null;renderShield();renderProps();refreshReports();save();};
 
 /* --- перемещение модулей --- */
@@ -53,6 +56,7 @@ window.moveDev=(id,dir)=>{
  const i=arr.findIndex(d=>d.id===id), j=i+dir;
  if(i<0||j<0||j>=arr.length) return;
  [arr[i],arr[j]]=[arr[j],arr[i]];
+ P.autoBuilt=false;
  renderShield();renderProps();save();
 };
 
