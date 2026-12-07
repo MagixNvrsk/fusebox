@@ -179,7 +179,7 @@ function renderProps(){
   <div class="fld"><label>Уставка утечки</label><select onchange="setProp('ma',+this.value)"><option value="10" ${d.ma===10?'selected':''}>10 мА</option><option value="30" ${d.ma===30?'selected':''}>30 мА</option><option value="300" ${d.ma===300?'selected':''}>300 мА</option></select></div>`;
  }
  if(isRcbo){ html+=`<div class="fld"><label>Уставка утечки</label><select onchange="setProp('ma',+this.value)"><option value="10" ${d.ma===10?'selected':''}>10 мА</option><option value="30" ${d.ma===30?'selected':''}>30 мА</option></select></div>`; }
- if(P.phases==3&&(isMc||isRcbo)) html+=`<div class="fld"><label>Фаза</label><select onchange="setProp('ph',this.value===''?'':+this.value)"><option value="">нет</option><option value="0" ${d.ph===0?'selected':''}>L1</option><option value="1" ${d.ph===1?'selected':''}>L2</option><option value="2" ${d.ph===2?'selected':''}>L3</option></select></div>`;
+ if(P.phases==3&&(isMc||isRcbo)&&Number(d.pole||0)<3) html+=`<div class="fld"><label>Фаза</label><select onchange="setProp('ph',this.value===''?'':+this.value)"><option value="">нет</option><option value="0" ${d.ph===0?'selected':''}>L1</option><option value="1" ${d.ph===1?'selected':''}>L2</option><option value="2" ${d.ph===2?'selected':''}>L3</option></select></div>`;
  html+=`<div class="fld"><label>Перемещение</label><div class="row"><button class="btn" style="padding:4px 12px" onclick="moveDev('${d.id}',-1)">← раньше</button><button class="btn" style="padding:4px 12px" onclick="moveDev('${d.id}',1)">позже →</button></div><span class="hint">Или перетащите модуль мышью прямо на схеме.</span></div>`;
  html+=`<button class="del" onclick="delDevice('${d.id}')">Удалить аппарат</button>`;
  box.innerHTML=html;
