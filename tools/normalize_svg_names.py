@@ -26,6 +26,10 @@ BRANDS = [
     ("schrack", "Schrack"),
     ("schneider", "Schneider_Electric"),
     ("промрукав", "Promrukav"),
+    ("эталон щит", "Эталон_щит"),
+    ("овен", "ОВЕН"),
+    ("экотех", "Экотех"),
+    ("экотеx", "Экотех"),
     ("promrukav", "Promrukav"),
     ("rostokelectro", "Rostokelectro"),
     ("energomera", "Energomera"),
@@ -141,7 +145,7 @@ def strip_duplicate_suffix(stem: str, desc: str, catalog: dict[str, str], source
 def remove_brand_tokens(label: str) -> str:
     result = label
     for alias, _ in BRANDS:
-        pattern = re.compile(r"(?<![\w])" + re.escape(alias).replace(r"\ ", r"[\s_]+") + r"(?=$|[\s_.,-])", re.I)
+        pattern = re.compile(r"(?<![A-Za-z0-9А-Яа-я])" + re.escape(alias).replace(r"\ ", r"[\s_]+") + r"(?=$|[\s_.,-])", re.I)
         result = pattern.sub(" ", result)
     return re.sub(r"[\s_]+", " ", result).strip(" _-.,")
 
