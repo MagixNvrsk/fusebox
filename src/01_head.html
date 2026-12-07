@@ -108,14 +108,14 @@ td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .empty{color:var(--mut);background:#F5F6F7;padding:22px;text-align:center;border-radius:8px;font-size:14px}
 
 /* схема щита */
-.shield-wrap{overflow:auto;max-height:80vh;background:#FBFCFE;border:1px solid var(--line);border-radius:10px;padding:16px}
+.shield-wrap{overflow:auto;max-height:80vh;background:#FBFCFE;border:1px solid var(--line);border-radius:10px;padding:16px;touch-action:pan-x pan-y pinch-zoom;-webkit-overflow-scrolling:touch}
 .wire{transition:opacity .15s,stroke-width .15s}
 .wire.w-dim{opacity:.12}
 .wire.w-hot{stroke-width:3.2;opacity:1}
 .term-hit{cursor:pointer}
 .term.t-hot{stroke:#F0A30A;stroke-width:2.6}
 svg text{font-family:"PT Sans",Arial,sans-serif}
-.mod{cursor:grab}
+.mod{cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
 .mod:active{cursor:grabbing}
 .mod.drag{opacity:.45}
 .legend{display:flex;gap:16px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-top:12px}
