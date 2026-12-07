@@ -733,6 +733,33 @@ const lineById=id=>P.lines.find(l=>l.id===id);
       recommended_for: ['трёхфазные вводные и распределительные линии; номинал проверять по кабелю и нагрузке'],
       rules: { position: 'first' } }),
 
+    D({ id: 'iek_union_c20_3p', category: 'main_breaker',
+      name: 'Автомат IEK ВА47-29 UNION 3P C20 4,5кА',
+      manufacturer: 'IEK', series: 'ВА47-29 UNION', poles: 3, rated_current: 20,
+      trip_characteristic: 'C', rated_voltage: 400, breaking_capacity: 4.5,
+      width_modules: 3, article: 'UI-VA20-3-020-C', data_status: 'verified',
+      source_url: 'https://www.iek.ru/products/catalog/modulnoe_oborudovanie/modulnoe_oborudovanie_union/modulnye_avtomaticheskie_vyklyuchateli_union/modulnye_avtomaticheskie_vyklyuchateli_va47_29/modulnye_avtomaticheskie_vyklyuchateli_va47_29_khar_ka_c/avtomaticheskiy_vyklyuchatel_va47_29_3p_c_20a_4_5ka_union_iek',
+      standards: ['ГОСТ IEC 60898-1'],
+      recommended_for: ['трёхфазные вводные и распределительные линии; номинал проверять по кабелю и нагрузке'],
+      rules: { position: 'first' } }),
+    D({ id: 'iek_union_c25_3p', category: 'main_breaker',
+      name: 'Автомат IEK ВА47-29 UNION 3P C25 4,5кА',
+      manufacturer: 'IEK', series: 'ВА47-29 UNION', poles: 3, rated_current: 25,
+      trip_characteristic: 'C', rated_voltage: 400, breaking_capacity: 4.5,
+      width_modules: 3, article: 'UI-VA20-3-025-C', data_status: 'verified',
+      source_url: 'https://www.iek.ru/products/catalog/modulnoe_oborudovanie/modulnoe_oborudovanie_union/modulnye_avtomaticheskie_vyklyuchateli_union/modulnye_avtomaticheskie_vyklyuchateli_va47_29/modulnye_avtomaticheskie_vyklyuchateli_va47_29_khar_ka_c/avtomaticheskiy_vyklyuchatel_va47_29_3p_c_25a_4_5ka_union_iek',
+      standards: ['ГОСТ IEC 60898-1'],
+      recommended_for: ['трёхфазные вводные и распределительные линии; номинал проверять по кабелю и нагрузке'],
+      rules: { position: 'first' } }),
+    D({ id: 'iek_union_c50_3p', category: 'main_breaker',
+      name: 'Автомат IEK ВА47-29 UNION 3P C50 4,5кА',
+      manufacturer: 'IEK', series: 'ВА47-29 UNION', poles: 3, rated_current: 50,
+      trip_characteristic: 'C', rated_voltage: 400, breaking_capacity: 4.5,
+      width_modules: 3, article: 'UI-VA20-3-050-C', data_status: 'verified',
+      source_url: 'https://www.iek.ru/products/catalog/modulnoe_oborudovanie/modulnoe_oborudovanie_union/modulnye_avtomaticheskie_vyklyuchateli_union/modulnye_avtomaticheskie_vyklyuchateli_va47_29/modulnye_avtomaticheskie_vyklyuchateli_va47_29_khar_ka_c/avtomaticheskiy_vyklyuchatel_va47_29_3p_c_50a_4_5ka_union_iek',
+      standards: ['ГОСТ IEC 60898-1'],
+      recommended_for: ['трёхфазные вводные и распределительные линии; номинал проверять по кабелю и нагрузке'],
+      rules: { position: 'first' } }),
     // ---------- УЗО ----------
     // Проверенные модели IEK UNION по официальным карточкам производителя.
     D({ id: 'iek_union_vd1_40_30_ac_4p', category: 'rcd',
@@ -897,8 +924,7 @@ const lineById=id=>P.lines.find(l=>l.id===id);
       rules: { position: 'input', requires_reserve_breaker: true } }),
 
     // ---------- Реверсивные переключатели (ручной резерв) ----------
-    D({ id: 'iek_mip_25_1p', category: 'change_over',
-      name: 'Реверсивный переключатель IEK МИП 25А 1ф (ручной резерв)',
+    D({ id: 'iek_mip_25_1p', category: 'change_over',      name: 'Реверсивный переключатель IEK МИП 25А 1ф (ручной резерв)',
       manufacturer: 'IEK', series: 'МИП', poles: 2, rated_current: 25,
       width_modules: 3, standards: ['ГОСТ IEC 60947-3'],
       recommended_for: ['ручное переключение на резерв 1ф'],
@@ -1797,8 +1823,7 @@ const lineById=id=>P.lines.find(l=>l.id===id);
     byCategory: byCategory,
     byGroup: byGroup,
     loadById: loadById,
-    suggestBreakerForLoad: suggestBreakerForLoad,
-    suggestCableFor: suggestCableFor,
+    suggestBreakerForLoad: suggestBreakerForLoad,    suggestCableFor: suggestCableFor,
     suggestRcdFor: suggestRcdFor,
     suggestReserveSwitch: suggestReserveSwitch,
     externalDevices: externalDevices,
@@ -2697,8 +2722,7 @@ function renderSources(){
    <td><select onchange="updSource('${s.id}','kind',this.value)"><option value="gen" ${s.kind==='gen'?'selected':''}>Генератор</option><option value="inv" ${s.kind==='inv'?'selected':''}>Инвертор на батареях</option></select></td>
    <td><select onchange="updSource('${s.id}','sw',this.value)"><option value="manual" ${s.sw==='manual'?'selected':''}>Вручную (РП)</option><option value="avr" ${s.sw==='avr'?'selected':''}>АВР — контактор</option></select></td>
    <td><select onchange="updSource('${s.id}','scope',this.value)"><option value="all" ${s.scope==='all'?'selected':''}>Все фазы</option><option value="0" ${s.scope===0?'selected':''}>Только L1</option><option value="1" ${s.scope===1?'selected':''}>Только L2</option><option value="2" ${s.scope===2?'selected':''}>Только L3</option></select></td>
-   <td><input type="number" value="${s.kW}" min="0.5" max="50" step="0.5" onchange="updSource('${s.id}','kW',+this.value)"></td>
-   <td><button class="ibtn" onclick="delSource('${s.id}')">✕</button></td>
+   <td><input type="number" value="${s.kW}" min="0.5" max="50" step="0.5" onchange="updSource('${s.id}','kW',+this.value)"></td>   <td><button class="ibtn" onclick="delSource('${s.id}')">✕</button></td>
   </tr>`).join('')||'<tr><td colspan="6"><div class="empty">Резервных источников нет — питание только от сети</div></td></tr>';
 }
 window.updSource=(id,k,v)=>{const s=(P.sources=P.sources||[]).find(x=>x.id===id);if(!s)return;
@@ -3233,4 +3257,6 @@ function validateCatalogProject(project){
  return SB.validateLayout(buildCatalogValidationInput(project));
 }
 
-</script></body></html>
+</script>
+</body>
+</html>

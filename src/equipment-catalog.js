@@ -924,8 +924,7 @@
         rcdRated < line.breaker_current * threshold('rcd_margin_over_breaker', 1.0)) {
       push(issues, 'error', 'rcd_undercurrent',
         'Номинальный ток УЗО (' + rcdRated + ' А) меньше номинала автомата линии (' +
-        line.breaker_current + ' А). Контакты УЗО могут перегреваться — ' +
-        'возьмите УЗО с номиналом не ниже автомата.', null);
+        line.breaker_current + ' А). Контакты УЗО могут перегреваться — ' +        'возьмите УЗО с номиналом не ниже автомата.', null);
     }
   }
 
