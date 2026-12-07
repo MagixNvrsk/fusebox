@@ -748,3 +748,15 @@ test('pointercancel отменяет перетаскивание без пер�
   assert.equal(nodes[1].style.outline,'','cancel must clear target highlight');
   assert.equal(Object.keys(docListeners).length,0,'cancel must remove all document listeners');
 });
+
+
+test('мобильная компоновка освобождает место для схемы и панели свойств', () => {
+  const css = read('src/01_head.html');
+  assert.match(css, /@media\s*\(max-width:\s*760px\)/);
+  assert.match(css, /\.top-block\{[^}]*flex-wrap:wrap/);
+  assert.match(css, /\.top-btns\{[^}]*overflow-x:auto/);
+  assert.match(css, /main\{padding:116px 10px 28px\}/);
+  assert.match(css, /\.props\{position:static;float:none;width:auto/);
+  assert.match(css, /\.shield-wrap\{max-height:70vh;padding:8px/);
+  assert.match(css, /@media\s*\(min-width:\s*761px\)\s*and\s*\(max-width:\s*1100px\)/);
+});
