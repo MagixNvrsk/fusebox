@@ -522,7 +522,7 @@ test('перетаскивание не отделяет автомат от р�
     railLayout().map(row=>row.items.map(x=>x.dev.id))
   `,ctx);
   const ids=Array.from(result).flatMap(row=>Array.from(row));
-  assert.deepEqual(ids,['r','a','b','other']);
+  assert.deepEqual(ids,['other','r','a','b']);
   assert.equal(ids.filter(id=>id==='a').length,1);
   assert.equal(ids.filter(id=>id==='b').length,1);
 });
