@@ -195,6 +195,7 @@ test('каталог моделей отдаёт устройства по то�
   vm.runInContext(read('src/equipment-catalog.js'), ctx);
   const result = vm.runInContext(
     '[SB.byCategory(SB.categories.GROUP_BREAKER).every(x=>x.poles===1),' +
+    'SB.byCategory(SB.categories.MAIN_BREAKER).filter(x=>x.id.startsWith("iek_union_c")&&x.id.endsWith("_3p")).length===3,' +
     'SB.byCategory(SB.categories.RCD).some(x=>x.poles===4),' +
     'SB.byCategory(SB.categories.RCBO).some(x=>x.poles===2)]',
     ctx
