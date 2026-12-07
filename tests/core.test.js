@@ -362,3 +362,32 @@ test('проверенные IEK UNION трёхполюсные автоматы
     [3,50,400,'C',4.5,3,'UI-VA20-3-050-C','verified',true]
   ]);
 });
+
+
+test('трёхфазная конечная линия собирается с четырёхполюсным УЗО и автоматом 3P', () => {
+  const ctx = context();
+  vm.runInContext(read('src/03_data.js'), ctx);
+  vm.runInContext(read('src/04_calc.js'), ctx);
+  const result = vm.runInContext(
+    'P={phases:3,kW:15,rowW:24,rows:2,inPoles:4,kmSize:0,rn:0,spd:false,pp:false,sources:[],rooms:[],' +
+    'lines:[{id:"l3",name:"Варочная панель 3ф",w:6900,c:"6",len:10,rcd:30,threePhase:true,phase:"auto"}]};' +
+    'assemble(); P.built.devices.filter(d=>d.lineId==="l3").map(d=>[d.kind,d.pole,d.ph])',
+    ctx
+  );
+  assert.deepEqual(Array.from(result, x => Array.from(x)), [['mcb',3,null]]);
+  const protection = vm.runInContext('P.built.devices.filter(d=>d.kind==="rcd").map(d=>d.pole)',ctx);
+  assert.deepEqual(Array.from(protection), [4]);
+});
+
+test('однофазная линия в трёхфазном щите сохраняет двухполюсный дифавтомат и фазу', () => {
+  const ctx = context();
+  vm.runInContext(read('src/03_data.js'), ctx);
+  vm.runInContext(read('src/04_calc.js'), ctx);
+  const result = vm.runInContext(
+    'P={phases:3,kW:15,rowW:24,rows:2,inPoles:4,kmSize:0,rn:0,spd:false,pp:false,sources:[],rooms:[],' +
+    'lines:[{id:"l1",name:"Розетки",w:2300,c:"2.5",len:10,rcd:30,phase:"auto"}]};' +
+    'assemble(); P.built.devices.filter(d=>d.lineId==="l1").map(d=>[d.kind,d.pole,d.ph])',
+    ctx
+  );
+  assert.deepEqual(Array.from(result, x => Array.from(x)), [['rcbo',2,0]]);
+});
