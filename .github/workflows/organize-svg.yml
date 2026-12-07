@@ -5,6 +5,7 @@ on:
       - work/svg-architecture
     paths:
       - "tools/reorganize_svg.py"
+      - "tools/normalize_svg_names.py"
       - ".github/workflows/organize-svg.yml"
 permissions:
   contents: write
@@ -21,6 +22,8 @@ jobs:
           python-version: "3.x"
       - name: Recover filenames and classify SVGs
         run: python tools/reorganize_svg.py
+      - name: Normalize filenames and resolve review items
+        run: python tools/normalize_svg_names.py
       - name: Commit organized library
         run: |
           git config user.name "github-actions[bot]"
@@ -32,5 +35,3 @@ jobs:
             git commit -m "Organize SVG equipment graphics by archetype"
             git push
           fi
-
-# Run final catalog pass
