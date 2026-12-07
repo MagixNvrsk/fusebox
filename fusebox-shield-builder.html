@@ -2538,10 +2538,26 @@ function buildWires(rows,items,itemTop){
    const kids=devs.filter(x=>x.parent===d.id).map(x=>byId[x.id]).filter(Boolean);
    if(!kids.length) continue;
    const y=chN0(r.ri), x0=termX(r,nIdx,termPoles(d).length);
-   const xs=kids.map(k=>PAD+k.x*MW+k.w*MW/2);
-   const xL=Math.min(x0,...xs), xR=Math.max(x0,...xs);
-   seg([[x0,itemTop(r.ri)+MH],[x0,y],[xR,y]],WIREN,[d.id+':bot:'+nIdx,'B:BUS:N:OUT:'+d.id],true);
-   nLabels.push({x:(xL+xR)/2,y:y-5});
+   const busKey='B:BUS:N:OUT:'+d.id;
+   const sameRow=kids.filter(k=>k.ri===r.ri);
+   const sameXs=sameRow.map(k=>PAD+k.x*MW+k.w*MW/2);
+   const sameRight=Math.max(x0,...sameXs);
+   seg([[x0,itemTop(r.ri)+MH],[x0,y],[sameRight,y]],WIREN,[d.id+':bot:'+nIdx,busKey],true);
+   if(sameXs.length) nLabels.push({x:(Math.min(x0,...sameXs)+sameRight)/2,y:y-5});
+   /* Если группа не помещается в один ряд, продолжаем её собственную N-шину
+      через межрядный жёлоб. Не подключаем её к входной N или соседним группам. */
+   const otherRows=[...new Set(kids.filter(k=>k.ri!==r.ri).map(k=>k.ri))].sort((a,b)=>a-b);
+   for(const ri of otherRows){
+    const rowKids=kids.filter(k=>k.ri===ri);
+    const xs=rowKids.map(k=>PAD+k.x*MW+k.w*MW/2);
+    const vx=gutterX(rowKids[0]);
+    const targetY=chN0(ri), targetX=Math.max(vx,...xs);
+    const path=[[x0,y],[vx,y]];
+    for(let rr=r.ri;rr<ri;rr++) path.push([vx,chN0(rr)+2],[vx,chN0(rr+1)]);
+    path.push([vx,targetY],[targetX,targetY]);
+    seg(path,WIREN,[d.id+':bot:'+nIdx,busKey],true);
+    nLabels.push({x:(Math.min(vx,...xs)+targetX)/2,y:targetY-5});
+   }
   }else if(d.kind==='rcbo'){
    const it=byId[d.id], nIdx=poleIdx(d,'N');
    if(!it||nIdx<0) continue;
