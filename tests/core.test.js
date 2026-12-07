@@ -301,3 +301,23 @@ test('характеристики выбранных IEK автоматов с�
   assert.deepEqual(Array.from(result), [400, 'MVA20-2-025-C', 'verified',
     'UI-VA20-1-016-C', 'verified', 4, 400, 4.5, 'UI-VA20-4-050-C', true]);
 });
+
+
+test('каталог содержит проверенные IEK UNION модели с корректными полюсами и напряжением', () => {
+  const ctx = context();
+  vm.runInContext(read('src/equipment-catalog.js'), ctx);
+  const result = vm.runInContext(
+    '[SB.getById("iek_union_c10_1p").rated_voltage,' +
+    'SB.getById("iek_union_c10_1p").article,' +
+    'SB.getById("iek_union_c16_2p").poles,' +
+    'SB.getById("iek_union_c16_2p").rated_voltage,' +
+    'SB.getById("iek_union_c16_2p").article,' +
+    'SB.getById("iek_union_c16_4p").poles,' +
+    'SB.getById("iek_union_c16_4p").rated_voltage,' +
+    'SB.getById("iek_union_c16_4p").article,' +
+    '[SB.getById("iek_union_c10_1p"),SB.getById("iek_union_c16_2p"),SB.getById("iek_union_c16_4p")].every(x=>x.data_status==="verified"&&x.source_url.startsWith("https://www.iek.ru/"))]',
+    ctx
+  );
+  assert.deepEqual(Array.from(result), [230, 'UI-VA20-1-010-C', 2, 400,
+    'UI-VA20-2-016-C', 4, 400, 'UI-VA20-4-016-C', true]);
+});
