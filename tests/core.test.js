@@ -391,3 +391,16 @@ test('однофазная линия в трёхфазном щите сохр�
   );
   assert.deepEqual(Array.from(result, x => Array.from(x)), [['rcbo',2,0]]);
 });
+
+
+test('для трёхполюсного автомата конечной линии доступны проверенные модели 3P IEK', () => {
+  const ctx = context();
+  vm.runInContext(read('src/03_data.js'), ctx);
+  vm.runInContext(read('src/equipment-catalog.js'), ctx);
+  vm.runInContext(read('src/07_app.js'), ctx);
+  const ids = vm.runInContext('catalogModelsFor({kind:"mcb",pole:3}).map(x=>x.id)', ctx);
+  assert.deepEqual(Array.from(ids), [
+    'iek_union_c10_3p','iek_union_c16_3p','iek_union_c20_3p',
+    'iek_union_c25_3p','iek_union_c32_3p','iek_union_c50_3p'
+  ]);
+});
