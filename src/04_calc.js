@@ -52,7 +52,7 @@ function assemble(){
   const load=[0,0,0];
   calcLines.filter(x=>x.l.threePhase).forEach(x=>{load[0]+=x.l.w/3;load[1]+=x.l.w/3;load[2]+=x.l.w/3;});
   for(const x of auto){ const f=load.indexOf(Math.min(...load)); x.phase=f; load[f]+=x.l.w; }
-  calcLines.forEach(x=>{ if(x.l.threePhase)x.phase=null; else if(x.l.phase!=='auto') x.phase=clampPhase(x.l.phase); });
+  calcLines.forEach(x=>{ if(x.l.threePhase)x.phase=null; else if(x.l.phase!=='auto'&&x.l.phase!=null) x.phase=clampPhase(x.l.phase); });
  }
  /* --- группировка линий под УЗО --- */
  const groups=[]; const used=new Set();
