@@ -616,7 +616,7 @@ test('изолированные N-шины разных групп не пер�
         Math.min(Math.max(a[1],b[1]),Math.max(c[1],d[1]))+0.01;
       const h=ah?{p:a,q:b}:{p:c,q:d};
       const v=ah?{p:c,q:d}:{p:a,q:b};
-      return between(v.p[0],h.p[0][0],h.q[0])&&between(h.p[1],v.p[1][1],v.q[1]);
+      return between(v.p[0],h.p[0],h.q[0])&&between(h.p[1],v.p[1][1],v.q[1]);
     };
     const collisions=[];
     for(let i=0;i<neutral.length;i++) for(let j=i+1;j<neutral.length;j++){
