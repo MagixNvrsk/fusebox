@@ -85,7 +85,7 @@ FEATURE_PATTERNS = [
     re.compile(r"(?<![\w])\d+\s*P\s*\+\s*N(?![\w])", re.I),
     re.compile(r"(?<![\w])\d+\s*P(?![\w])", re.I),
     re.compile(r"(?<![\w])[BCDZK]\s*\d+(?![\w])", re.I),
-    re.compile(r"(?<![\w])\d+(?:[.,]\d+)?\s*kA(?![\w])", re.I),
+    re.compile(r"(?<![\w])\d+(?:[.,]\d+)?\s*(?:kA|кА)(?![\w])", re.I),
     re.compile(r"(?<![\w])\d+(?:[.,]\d+)?\s*mA(?![\w])", re.I),
     re.compile(r"(?<![\w])\d+(?:[.,]\d+)?\s*A(?![\w])", re.I),
     re.compile(r"(?<![\w])\d+(?:[.,]\d+)?\s*А(?![\w])", re.I),
@@ -124,14 +124,24 @@ def canonical_brand(value: str) -> str:
         return "NoName"
     return slug(raw)
 
-def strip_duplicate_suffix(stem: str, desc: str, catalog: dict[str, str]) -> str:
+def strip_duplicate_suffix(stem: str, desc: str, catalog: dict[str, str], source: Path) -> str:
     match = re.search(r"_(\d{1,2})$", stem)
     if not match:
         return stem
     base = stem[:match.start()]
+    if (source.parent / f"{base}.svg").exists():
+        return base
     if desc and catalog.get(base.casefold()) == desc:
         return base
     return stem
+
+
+def remove_brand_tokens(label: str) -> str:
+    result = label
+    for alias, _ in BRANDS:
+        pattern = re.compile(r"(?<![\w])" + re.escape(alias).replace(r"\ ", r"[\s_]+") + r"(?![\w])", re.I)
+        result = pattern.sub(" ", result)
+    return re.sub(r"[\s_]+", " ", result).strip(" _-.,")
 
 def find_brand_suffix(stem: str):
     normalized = re.sub(r"[_\s]+", " ", stem).strip().casefold()
@@ -198,18 +208,26 @@ def main():
 
         # Resolve the 24 previously ambiguous items from their actual SVG titles
         # and equipment documentation rather than leaving them in a review bucket.
-        if re.fullmatch(r"(?:4|6|8|10|12|14|16|18|20|22|24)_[12]", stem):
+        if row.get("manufacturer") and row.get("model") and "characteristics" in row:
+            manufacturer = row["manufacturer"]
+            features = [x for x in row.get("characteristics", "").split(";") if x]
+            model = row["model"]
+        elif re.fullmatch(r"(?:4|6|8|10|12|14|16|18|20|22|24)_[12]", stem):
             modules, variant = stem.split("_")
+            n = int(modules)
+            word = "модуля" if n % 10 in (2, 3, 4) and n % 100 not in (12, 13, 14) else "модулей"
+            if n % 10 == 1 and n % 100 != 11:
+                word = "модуль"
             archetype = "Аксессуары_щитов"
             desc = "TimVisio_Дин-рейка (Scale), размерная шкала для DIN-рейки"
             manufacturer = "TimVisio"
-            features = [f"{modules}модулей"]
+            features = ["DIN-рейка", f"{modules}{word}"]
             model = f"Вариант-{variant}"
         elif stem.casefold() == "c метками 18 мм":
             archetype = "Аксессуары_щитов"
             desc = "TimVisio_Дин-рейка (Scale), шкала с метками 18 мм"
             manufacturer = "TimVisio"
-            features = ["18мм"]
+            features = ["DIN-рейка", "18мм"]
             model = "С_метками"
         elif stem.casefold() in {"ук-вк_02", "ук-вк-02"}:
             archetype = "Коммутационные_устройства"
@@ -217,10 +235,10 @@ def main():
             manufacturer = "Радий"
             features = ["2канала", "12V", "10A"]
             model = "УК-ВК-02"
-        else:
+        elif not (row.get("manufacturer") and row.get("model") and "characteristics" in row):
             # Recover the most reliable label from the catalogue, if available.
             label = stem
-            clean_stem = strip_duplicate_suffix(stem, desc, catalog)
+            clean_stem = strip_duplicate_suffix(stem, desc, catalog, source)
             if clean_stem != stem:
                 label = clean_stem
 
@@ -238,16 +256,26 @@ def main():
             if not manufacturer:
                 manufacturer = "NoName"
 
+            label = remove_brand_tokens(label)
             features, model = extract_features_and_model(label)
+            if not model and "коробка распределительная" in desc.casefold():
+                model = "Коробка"
             if not model:
                 model = "Без_модели"
 
+        # Correct two catalog false positives discovered during manual review.
+        if "коробка распределительная" in desc.casefold():
+            archetype = "Распределительные_блоки"
+            if not model or model == "Без_модели":
+                model = "Коробка"
+        if "держатель наклеек" in desc.casefold() or stem.casefold().startswith(("крепеж", "планка")):
+            archetype = "Аксессуары_щитов"
         features = [slug(x) for x in features if x]
         model = slug(model)
         manufacturer = slug(manufacturer)
         # Characteristics first, then manufacturer, then the model identifier.
         parts = features + [manufacturer, model]
-        filename = "_".join(p for p in parts if p) + ".svg"
+        filename = "_".join(p for p in parts if p)
         filename = filename[:190].rstrip("_.- ") + ".svg"
 
         row["archetype"] = archetype
@@ -283,7 +311,7 @@ def main():
     for n, (source, target_rel, row) in enumerate(planned, start=1):
         temp = SVG_ROOT / f".normalize_tmp_{n:04d}.svg"
         os.replace(source, temp)
-        staging.append((temp, ROOT / target_rel, row))
+        staging.append((temp, ROOT / row["new_path"], row))
 
     for temp, target, row in staging:
         target.parent.mkdir(parents=True, exist_ok=True)
