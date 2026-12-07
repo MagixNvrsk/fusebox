@@ -26,7 +26,7 @@ function initUI(){
  el('btnDemo').onclick=()=>{if(!confirm('Заменить текущий проект демо-примером?'))return;P=demoProject();refreshAll();save();toast('Загружен демо-проект');};
  el('btnExport').onclick=exportJson;
  el('btnImport').onclick=()=>el('fileImport').click();
- el('fileImport').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(o&&o.lines){P=o;uid=P.lines.length+P.rooms.length+100;refreshAll();toast('Проект загружен');}}catch(err){toast('Ошибка чтения файла');}};r.readAsText(f);};
+ el('fileImport').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=JSON.parse(r.result);if(o&&typeof o==='object'&&Array.isArray(o.lines)){P=o;migrate(P);uid=fixUid(P);selDev=null;refreshAll();renderLib();toast('Проект загружен');}}catch(err){toast('Ошибка чтения файла');}};r.readAsText(f);};
  el('btnPrint').onclick=()=>window.print();
  el('modalBg').addEventListener('click',e=>{if(e.target===el('modalBg'))el('modalBg').classList.remove('on');});
 }
