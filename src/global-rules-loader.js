@@ -61,6 +61,9 @@
   };
 
   var config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+  // Профили строятся от базовой конфигурации, а не от предыдущего профиля.
+  var baseThresholds = JSON.parse(JSON.stringify(DEFAULT_CONFIG.thresholds));
+  var baseRules = JSON.parse(JSON.stringify(DEFAULT_CONFIG.rules));
   var baseValidate = null; // оригинальный validateLayout
 
   function isObj(x) { return x && typeof x === 'object' && !Array.isArray(x); }
@@ -87,11 +90,14 @@
       return config;
     }
     config.active_profile = name;
+    config.thresholds = JSON.parse(JSON.stringify(baseThresholds));
     if (prof.thresholds) deepMerge(config.thresholds, prof.thresholds);
     var profRules = prof.rules || {};
-    config.rules.enabled = deepMerge({}, profRules.enabled || {});
-    config.rules.severity_overrides = deepMerge({}, profRules.severity_overrides || {});
-    // custom_messages из базового конфига сохраняются между профилями.
+    config.rules.enabled = deepMerge(
+      deepMerge({}, baseRules.enabled || {}), profRules.enabled || {});
+    config.rules.severity_overrides = deepMerge(
+      deepMerge({}, baseRules.severity_overrides || {}), profRules.severity_overrides || {});
+    config.rules.custom_messages = deepMerge({}, baseRules.custom_messages || {});
     if (!silent) console.info('[SB] Профиль правил: ' + name);
     return config;
   }
@@ -145,13 +151,17 @@
 
   var SB = global.SB = global.SB || {};
   SB.setGlobalRules = function (patch) {
+    patch = patch || {};
+    if (isObj(patch.thresholds)) deepMerge(baseThresholds, patch.thresholds);
+    if (isObj(patch.rules)) deepMerge(baseRules, patch.rules);
     deepMerge(config, patch);
-    applyToCatalog();
     applyProfileInternal(config.active_profile || 'default', true);
+    applyToCatalog();
     return config;
   };
   SB.applyProfile = function (name) {
     applyProfileInternal(name, false);
+    applyToCatalog();
     return config;
   };
   SB.activeProfile = function () { return config.active_profile; };

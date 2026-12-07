@@ -19,7 +19,23 @@ function migrate(p){
  if(p.pp==null) p.pp=1;
 }
 function fixUid(p){
- let mx=1; for(const l of p.lines.concat(p.rooms)) { const n=parseInt((l.id||'x1').slice(1)); if(n>mx)mx=n; }
+ // IDs вида xN могут находиться в помещениях, линиях, аппаратах и
+ // вложенных объектах проекта. Обходим всё дерево, чтобы новые ID не совпали.
+ let mx=0;
+ const stack=[p], seen=new Set();
+ while(stack.length){
+  const value=stack.pop();
+  if(!value||typeof value!=='object'||seen.has(value)) continue;
+  seen.add(value);
+  if(typeof value.id==='string'){
+   const match=/^x(\\d+)$/.exec(value.id);
+   if(match) mx=Math.max(mx,Number(match[1]));
+  }
+  Object.keys(value).forEach(key=>{
+   const child=value[key];
+   if(child&&typeof child==='object') stack.push(child);
+  });
+ }
  return mx+1;
 }
 /* --- библиотека сохранённых проектов --- */

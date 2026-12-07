@@ -1,6 +1,10 @@
 /* ===== Расчёт автоматики (автосборка) ===== */
 function lineCurrent(l){
- return P.phases==1? l.w/(230*COSF) : l.w/(Math.sqrt(3)*400*COSF);
+ // Обычная конечная линия в бытовом щите однофазная, даже если ввод щита
+ // трёхфазный: она подключена к одной фазе и N (230 В).
+ // Трёхфазный потребитель должен быть явно помечен threePhase=true.
+ const voltage=l.threePhase===true?Math.sqrt(3)*400:230;
+ return l.w/(voltage*COSF);
 }
 function pickBreaker(i){ for(const b of BREAKERS){ if(b>=i) return b; } return null; }
 function leakOf(l){ return 0.01*lineCurrent(l)+0.001*(l.len||0); } /* мА: ~10 мкА/А + 1 мкА/м */

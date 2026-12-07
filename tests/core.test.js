@@ -1,0 +1,76 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+
+const root = path.resolve(__dirname, '..');
+const read = p => fs.readFileSync(path.join(root, p), 'utf8');
+
+function context(extra = {}) {
+  const ctx = vm.createContext({
+    console: { info() {}, warn() {}, error() {} },
+    document: { addEventListener() {} },
+    localStorage: { getItem() { return null; }, setItem() {} },
+    setTimeout, clearTimeout,
+    ...extra
+  });
+  ctx.window = ctx;
+  return ctx;
+}
+
+test('конечная линия остаётся однофазной в трёхфазном щите', () => {
+  const ctx = context();
+  vm.runInContext(read('src/03_data.js'), ctx);
+  vm.runInContext(read('src/04_calc.js'), ctx);
+  const current = vm.runInContext('P={phases:3}; lineCurrent({w:2300})', ctx);
+  assert.ok(Math.abs(current - 10) < 1e-9);
+});
+
+test('явно трёхфазный потребитель рассчитывается по 400 В', () => {
+  const ctx = context();
+  vm.runInContext(read('src/03_data.js'), ctx);
+  vm.runInContext(read('src/04_calc.js'), ctx);
+  const current = vm.runInContext(
+    'P={phases:3}; lineCurrent({w:2300,threePhase:true})', ctx);
+  assert.ok(Math.abs(current - (2300 / (Math.sqrt(3) * 400))) < 1e-9);
+});
+
+test('fixUid учитывает ID аппаратов и вложенных объектов', () => {
+  const ctx = context();
+  vm.runInContext(read('src/03_data.js'), ctx);
+  vm.runInContext(read('src/08_main.js'), ctx);
+  const next = vm.runInContext(
+    'fixUid({rooms:[{id:"x2"}],lines:[{id:"x7"}],built:{devices:[{id:"x41"}]},sources:[{id:"s1"}]})',
+    ctx
+  );
+  assert.equal(next, 42);
+});
+
+test('переход strict -> default сбрасывает пороги профиля', () => {
+  const ctx = context();
+  vm.runInContext(read('src/equipment-catalog.js'), ctx);
+  vm.runInContext(read('src/global-rules-loader.js'), ctx);
+  const result = vm.runInContext(
+    'SB.applyProfile("strict"); var strictValue=SB.cfg("thresholds.voltage_drop_warn_pct");' +
+    'SB.applyProfile("default"); [strictValue, SB.cfg("thresholds.voltage_drop_warn_pct")]',
+    ctx
+  );
+  assert.equal(result[0], 2);
+  assert.equal(result[1], 3);
+});
+
+test('глобальные переопределения правил сохраняются при смене профиля', () => {
+  const ctx = context();
+  vm.runInContext(read('src/equipment-catalog.js'), ctx);
+  vm.runInContext(read('src/global-rules-loader.js'), ctx);
+  const result = vm.runInContext(
+    'SB.setGlobalRules({rules:{enabled:{panel_capacity:false},custom_messages:{panel_capacity:"Переопределено"}}});' +
+    'SB.applyProfile("strict");' +
+    '[SB.rulesConfig().rules.enabled.panel_capacity, SB.rulesConfig().rules.custom_messages.panel_capacity]',
+    ctx
+  );
+  assert.equal(result[0], false);
+  assert.equal(result[1], 'Переопределено');
+});
