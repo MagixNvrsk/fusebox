@@ -133,6 +133,9 @@ def main():
     for src, old_rel, filename, was_recovered in resolved:
         label = Path(filename).stem
         desc = catalog.get(label.casefold(), "")
+        if not desc:
+            base_label = re.sub(r"_\d+$", "", label)
+            desc = catalog.get(base_label.casefold(), "")
         # Catalog names can differ from the SVG export title; match by normalized prefix too.
         if not desc:
             norm = re.sub(r"[_\s]+", " ", label).casefold()
