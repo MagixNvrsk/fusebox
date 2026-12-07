@@ -292,35 +292,52 @@ function buildWires(rows,items,itemTop){
    }
   }
  }
- /* 4) N-шина: рядовые линии от NRX до крайнего N-клеммы + общий стояк */
- const rowsN=[];
- for(let ri=0;ri<rows.length;ri++){
-  const nDevs=rows[ri].items.filter(it=>termPoles(it.dev).some(t=>t==='N'));
-  if(!nDevs.length) continue;
-  const y=chN0(ri);
-  const xs=nDevs.map(it=>{const tp=termPoles(it.dev); return termX(it,tp.indexOf('N'),tp.length);});
-  const keys=nDevs.map(it=>it.dev.id+':bot:'+termPoles(it.dev).indexOf('N'));
-  seg([[NRX,y],[Math.max(NRX,...xs),y]],WIREN,keys,true);
-  for(const it of nDevs){
-   const tp=termPoles(it.dev), cx=termX(it,tp.indexOf('N'),tp.length);
-   seg([[cx,itemTop(ri)+MH],[cx,y]],WIREN,[it.dev.id+':bot:'+tp.indexOf('N')],true);
-  }
-  rowsN.push(ri);
- }
- if(rowsN.length){
-  if(rowsN.length>1){
-   let tap=null;
-   for(const d of intro){ if(poleIdx(d,'N')>=0) tap=d; }
-   if(tap&&items[tap.id]&&rowsN.includes(items[tap.id].ri)){
-    const it=items[tap.id], tp=termPoles(tap);
-    const cx=termX(it,tp.indexOf('N'),tp.length);
-    seg([[cx,itemTop(it.ri)+MH],[cx,itemTop(it.ri)+MH+8],[NRX,itemTop(it.ri)+MH+8],[NRX,chN0(rowsN[rowsN.length-1])]],WIREN,['B:BUS:N'],true);
-   }else{
-    seg([[NRX,chN0(rowsN[0])],[NRX,chN0(rowsN[rowsN.length-1])]],WIREN,['B:BUS:N'],true);
+ /* 4) Нейтраль: вход N до защитных аппаратов и отдельные выходные N-шины.
+    Нельзя объединять N после разных УЗО/дифавтоматов: это обходит дифференциальную защиту. */
+ const nIntro=intro.filter(d=>poleIdx(d,'N')>=0);
+ const lastNIntro=nIntro.length?nIntro[nIntro.length-1]:null;
+ if(lastNIntro&&items[lastNIntro.id]){
+  const it=items[lastNIntro.id], idx=poleIdx(lastNIntro,'N');
+  const cx=termX(it,idx,termPoles(lastNIntro).length), cy=itemTop(it.ri)+MH;
+  const ny=feedY(rows.length-1,3), nx=NRX;
+  seg([[cx,cy],[cx,cy+8],[nx,cy+8],[nx,ny]],WIREN,['B:BUS:N:IN',lastNIntro.id+':bot:'+idx],true);
+  for(let ri=0;ri<rows.length;ri++){
+   const heads=rows[ri].items.filter(x=>!x.dev.intro&&!x.dev.parent&&poleIdx(x.dev,'N')>=0);
+   if(!heads.length) continue;
+   const xs=heads.map(x=>termX(x,poleIdx(x.dev,'N'),termPoles(x.dev).length));
+   const y=feedY(ri,3);
+   seg([[nx,y],[Math.max(nx,...xs),y]],WIREN,['B:BUS:N:IN',...heads.map(x=>x.dev.id+':top:'+poleIdx(x.dev,'N'))],true);
+   for(const h of heads){
+    const hx=termX(h,poleIdx(h.dev,'N'),termPoles(h.dev).length);
+    seg([[hx,y],[hx,itemTop(ri)]],WIREN,['B:BUS:N:IN',h.dev.id+':top:'+poleIdx(h.dev,'N')],true);
    }
   }
-  wires.push({pts:[],color:WIREN,keys:[],label:'N',x:P.rowW*MW+PAD*2-30,y:chN0(0)-6});
  }
+ /* Выходная нейтраль каждой группы УЗО остаётся изолированной от входной N-шины
+    и от выходов других УЗО. Горизонтальный участок — условное обозначение N-шины группы. */
+ const nLabels=[];
+ for(const d of devs){
+  if(d.kind==='rcd'){
+   const r=byId[d.id];
+   if(!r) continue;
+   const nIdx=poleIdx(d,'N');
+   if(nIdx<0) continue;
+   const kids=devs.filter(x=>x.parent===d.id).map(x=>byId[x.id]).filter(Boolean);
+   if(!kids.length) continue;
+   const y=chN0(r.ri), x0=termX(r,nIdx,termPoles(d).length);
+   const xs=kids.map(k=>PAD+k.x*MW+k.w*MW/2);
+   const xL=Math.min(x0,...xs), xR=Math.max(x0,...xs);
+   seg([[x0,itemTop(r.ri)+MH],[x0,y],[xR,y]],WIREN,[d.id+':bot:'+nIdx,'B:BUS:N:OUT:'+d.id],true);
+   nLabels.push({x:(xL+xR)/2,y:y-5});
+  }else if(d.kind==='rcbo'){
+   const it=byId[d.id], nIdx=poleIdx(d,'N');
+   if(!it||nIdx<0) continue;
+   const x=termX(it,nIdx,termPoles(d).length), y=chN0(it.ri);
+   seg([[x,itemTop(it.ri)+MH],[x,y],[x+Math.max(12,it.w*MW/2),y]],WIREN,[d.id+':bot:'+nIdx,'B:BUS:N:OUT:'+d.id],true);
+   nLabels.push({x:x+Math.max(12,it.w*MW/4),y:y-5});
+  }
+ }
+ for(const p of nLabels) wires.push({pts:[],color:WIREN,keys:[],label:'N',x:p.x,y:p.y});
  /* 5) PE-шина: линия в каждом ряду + общий стояк, без отводов к аппаратам */
  const wEnd=Math.max(PEX+20,P.rowW*MW+PAD);
  for(let ri=0;ri<rows.length;ri++) seg([[PEX,chPE(ri)],[wEnd,chPE(ri)]],WIREE,['B:BUS:PE'],true);
