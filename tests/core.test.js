@@ -189,3 +189,27 @@ test('профили relaxed и strict применяют собственные
   assert.equal(result[1], undefined);
   assert.equal(result[2], true);
 });
+
+test('каталог моделей отдаёт устройства по точной категории и числу полюсов', () => {
+  const ctx = context();
+  vm.runInContext(read('src/equipment-catalog.js'), ctx);
+  const result = vm.runInContext(
+    '[SB.byCategory(SB.categories.GROUP_BREAKER).every(x=>x.poles===1),' +
+    'SB.byCategory(SB.categories.RCD).some(x=>x.poles===4),' +
+    'SB.byCategory(SB.categories.RCBO).some(x=>x.poles===2)]',
+    ctx
+  );
+  assert.deepEqual(Array.from(result), [true, true, true]);
+});
+
+test('ширина выбранной модели учитывается при раскладке DIN-рейки', () => {
+  const ctx = context();
+  vm.runInContext(read('src/03_data.js'), ctx);
+  vm.runInContext(read('src/equipment-catalog.js'), ctx);
+  vm.runInContext(read('src/04_calc.js'), ctx);
+  const width = vm.runInContext(
+    'P={phases:1,kmSize:3}; devW({kind:"mcb",pole:1,catalogWidth:2})',
+    ctx
+  );
+  assert.equal(width, 2);
+});

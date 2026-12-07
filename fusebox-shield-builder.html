@@ -2028,6 +2028,8 @@ function assemble(){
 }
 function clampPhase(p){ p=parseInt(p); return [0,1,2].includes(p)?p:0; }
 function devW(d){
+ if(d.catalogWidth!=null&&Number.isFinite(Number(d.catalogWidth))&&Number(d.catalogWidth)>0)
+  return Number(d.catalogWidth);
  switch(d.kind){
   case 'mcb': return d.pole||1;
   case 'rcbo': case 'rcd': return d.pole>=3?4:2;
@@ -2140,7 +2142,7 @@ function escSvg(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').r
 function modLabel(d){
  const l=d.lineId?lineById(d.lineId):null;
  if(l) return l.name;
- return d.label||KND[d.kind]||'';
+ return d.catalogName||d.label||KND[d.kind]||'';
 }
 function renderShield(){
  const box=document.getElementById('shield');
@@ -2780,6 +2782,18 @@ function renderBom(){
   html+=`<tr><td>${names[k]||k}</td><td class="num">${v.n}</td><td class="num">${pr[0]*v.n}</td><td class="num">${pr[1]*v.n}</td></tr>`; }
  html+=`<tr><th>Итого (ориентировочно)</th><th></th><th class="num">${sum0}</th><th class="num">${sum1}</th></tr></table>
  <p class="hint" style="margin-top:8px">Цены ориентировочные, для ориентира по бюджету. Кабель, щит, крепёж и монтажные работы не учтены.</p>`;
+ const selected=P.built.devices.filter(d=>d.catalogId&&selectedCatalogModel(d));
+ if(selected.length){
+  html+='<h3 style="margin-top:18px">Выбранные модели из каталога</h3><table><tr><th>Кол-во</th><th>Модель</th><th>Номинал</th><th>Модули</th></tr>';
+  selected.forEach(d=>{
+   const m=selectedCatalogModel(d);
+   const nominal=m.rated_current!=null?m.rated_current+' А':(m.diff_current!=null?m.diff_current+' мА':'—');
+   html+='<tr><td class="num">1</td><td>'+esc(m.name)+'</td><td>'+esc(nominal)+'</td><td class="num">'+esc(String(m.width_modules||'—'))+'</td></tr>';
+  });
+  html+='</table><p class="hint">Модели указаны по каталогу оборудования. Актуальные цены и наличие пока не привязаны к каталогу; итоговый диапазон выше остаётся ориентировочной оценкой по категориям.</p>';
+ }else{
+  html+='<p class="hint">Конкретные модели пока не выбраны. Их можно назначить, выбрав аппарат на схеме.</p>';
+ }
  box.innerHTML=html;
 }
 

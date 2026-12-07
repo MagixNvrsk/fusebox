@@ -70,7 +70,7 @@ function escSvg(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').r
 function modLabel(d){
  const l=d.lineId?lineById(d.lineId):null;
  if(l) return l.name;
- return d.label||KND[d.kind]||'';
+ return d.catalogName||d.label||KND[d.kind]||'';
 }
 function renderShield(){
  const box=document.getElementById('shield');

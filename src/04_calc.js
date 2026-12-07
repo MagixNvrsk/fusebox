@@ -97,6 +97,8 @@ function assemble(){
 }
 function clampPhase(p){ p=parseInt(p); return [0,1,2].includes(p)?p:0; }
 function devW(d){
+ if(d.catalogWidth!=null&&Number.isFinite(Number(d.catalogWidth))&&Number(d.catalogWidth)>0)
+  return Number(d.catalogWidth);
  switch(d.kind){
   case 'mcb': return d.pole||1;
   case 'rcbo': case 'rcd': return d.pole>=3?4:2;
