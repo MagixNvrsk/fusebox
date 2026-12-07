@@ -9,7 +9,10 @@ const PAGES_OUT = 'index.html';
 
 const head = fs.readFileSync('src/01_head.html', 'utf8');
 const body = fs.readFileSync('src/02_body.html', 'utf8');
-const js = PARTS.map(f => fs.readFileSync('src/' + f, 'utf8')).join('\n') + '\n';
+const sourceJs = PARTS.map(f => fs.readFileSync('src/' + f, 'utf8')).join('\n') + '\n';
+// HTML parser closes an inline script even when </script> appears in a JS comment/string.
+// Escaping the slash keeps JavaScript semantics while preventing premature termination.
+const js = sourceJs.replace(/<\/script/gi, '<\\/script');
 
 const check = js.replace("'use strict';", '');
 fs.writeFileSync('.tmp_all.js', check);
