@@ -321,3 +321,24 @@ test('каталог содержит проверенные IEK UNION моде�
   assert.deepEqual(Array.from(result), [230, 'UI-VA20-1-010-C', 2, 400,
     'UI-VA20-2-016-C', 4, 400, 'UI-VA20-4-016-C', true]);
 });
+
+
+test('проверенные IEK UNION УЗО имеют подтверждённые полюса, токи и артикулы', () => {
+  const ctx = context();
+  vm.runInContext(read('src/equipment-catalog.js'), ctx);
+  const result = vm.runInContext(
+    '[SB.getById("iek_union_vd1_40_30_ac_4p").poles,' +
+    'SB.getById("iek_union_vd1_40_30_ac_4p").rated_current,' +
+    'SB.getById("iek_union_vd1_40_30_ac_4p").rated_voltage,' +
+    'SB.getById("iek_union_vd1_40_30_ac_4p").diff_current,' +
+    'SB.getById("iek_union_vd1_40_30_ac_4p").diff_type,' +
+    'SB.getById("iek_union_vd1_40_30_ac_4p").conditional_short_circuit_current,' +
+    'SB.getById("iek_union_vd1_40_30_ac_4p").article,' +
+    'SB.getById("iek_union_vd1_40_30_a_4p").diff_type,' +
+    'SB.getById("iek_union_vd1_40_30_a_4p").article,' +
+    '[SB.getById("iek_union_vd1_40_30_ac_4p"),SB.getById("iek_union_vd1_40_30_a_4p")].every(x=>x.data_status==="verified"&&x.source_url.startsWith("https://www.iek.ru/"))]',
+    ctx
+  );
+  assert.deepEqual(Array.from(result), [4, 40, 400, 30, 'AC', 6,
+    'UI-DV20-4-040-030', 'A', 'UI-DV21-4-040-030', true]);
+});
