@@ -125,7 +125,7 @@ function catalogModelField(d){
  const models=catalogModelsFor(d);
  const selected=d.catalogId||'';
  let html='<div class="fld"><label>Конкретная модель из каталога</label><select onchange="setCatalogModel(this.value)"><option value="">— не выбрана —</option>';
- html+=models.map(m=>'<option value="'+esc(m.id)+'" '+(m.id===selected?'selected':'')+'>'+esc((m.manufacturer?m.manufacturer+' ':'')+(m.series?m.series+' · ':'')+m.name)+'</option>').join('');
+ html+=models.map(m=>'<option value="'+esc(m.id)+'" '+(m.id===selected?'selected':'')+'>'+esc((m.manufacturer?m.manufacturer+' ':'')+(m.series?m.series+' · ':'')+m.name)+(m.data_status==='verified'?' · проверено':' · источник не указан')+'</option>').join('');
  html+='</select>';
  if(!models.length){
   const p=d.pole==null?0:d.pole;
@@ -137,7 +137,7 @@ function catalogModelField(d){
  const m=selectedCatalogModel(d);
  if(m){
   const details=[
-   ['Производитель',m.manufacturer],['Серия',m.series],
+   ['Производитель',m.manufacturer],['Серия',m.series],['Артикул',m.article],
    ['Номинальный ток',m.rated_current!=null?m.rated_current+' А':null],
    ['Характеристика',m.trip_characteristic],
    ['Отключающая способность',m.breaking_capacity!=null?m.breaking_capacity+' кА':null],
@@ -145,7 +145,9 @@ function catalogModelField(d){
    ['Тип УЗО',m.diff_type],['Ширина',m.width_modules+' мод.']
   ].filter(x=>x[1]!=null&&x[1]!=='');
   html+='<div class="hint" style="margin:6px 0 10px;padding:8px;background:#f5f7fa;border-radius:6px">'+details.map(x=>'<div><b>'+esc(x[0])+':</b> '+esc(String(x[1]))+'</div>').join('')+
-   (m.standards&&m.standards.length?'<div><b>Стандарт:</b> '+esc(m.standards.join(', '))+'</div>':'')+'</div>';
+   (m.standards&&m.standards.length?'<div><b>Стандарт:</b> '+esc(m.standards.join(', '))+'</div>':'')+
+   (m.source_url?'<div><b>Источник:</b> <a href="'+esc(m.source_url)+'" target="_blank" rel="noopener">официальная карточка производителя</a></div>':'')+'</div>'+
+   (m.data_status==='verified'?'<p class="hint">Основные характеристики сверены с официальной карточкой производителя. Перед проектированием проверьте актуальную редакцию документации.</p>':'<p class="hint" style="color:#9a5b00">Источник характеристик пока не привязан. Не используйте эту запись как подтверждение совместимости или окончательный выбор аппарата — требуется сверка с паспортом производителя.</p>');
   if(m.svg_path)html+='<div class="fld"><label>Чертёж аппарата из SVG-библиотеки</label><img src="'+esc(m.svg_path)+'" alt="'+esc(m.name)+'" style="display:block;width:100%;max-width:220px;max-height:180px;object-fit:contain;background:#fff;border:1px solid #e1e6ee;border-radius:6px;padding:6px"></div>';
  }
  return html;
