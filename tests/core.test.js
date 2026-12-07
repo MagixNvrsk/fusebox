@@ -528,6 +528,72 @@ test('перетаскивание не отделяет автомат от р�
 });
 
 
+test('реальный pointer drag сохраняет автомат в группе УЗО и перестраивает схему', () => {
+  const listeners = {};
+  const docListeners = {};
+  let renderCount = 0, saveCount = 0;
+  const makeNode = id => ({
+    dataset: {id}, style: {}, handlers: {},
+    addEventListener(name, fn) { this.handlers[name] = fn; },
+    closest(selector) { return selector === '.mod' ? this : null; }
+  });
+  const nodes = ['a','other','r','b'].map(makeNode);
+  const svg = {
+    handlers: {},
+    querySelectorAll(selector) {
+      if(selector === '.term-hit') return [];
+      if(selector === '.mod') return nodes;
+      return [];
+    },
+    addEventListener(name, fn) { this.handlers[name] = fn; },
+    getBoundingClientRect() { return {left:0,top:0}; },
+    appendChild(node) { this.ghost = node; }
+  };
+  const document = {
+    querySelector(selector) { return selector === '#shield svg' ? svg : null; },
+    addEventListener(name, fn) { docListeners[name] = fn; },
+    removeEventListener(name) { delete docListeners[name]; },
+    createElementNS() {
+      return {attrs:{},setAttribute(k,v){this.attrs[k]=v;},remove(){this.removed=true;}};
+    },
+    elementFromPoint() { return nodes[1]; }
+  };
+  const ctx = context({document});
+  vm.runInContext(read('src/05_render.js'), ctx);
+  vm.runInContext(`
+    P={rowW:12,rows:2,built:{devices:[
+      {id:'a',kind:'mcb',pole:1,parent:'r'},
+      {id:'other',kind:'mcb',pole:1},
+      {id:'r',kind:'rcd',pole:4},
+      {id:'b',kind:'mcb',pole:1,parent:'r'}
+    ]}};
+    devW=d=>d.kind==='rcd'?4:1;
+    renderShield=()=>{renderCount++};
+    save=()=>{saveCount++};
+  `,ctx);
+  ctx.renderCount = 0;
+  ctx.saveCount = 0;
+  vm.runInContext('bindShieldDnD()',ctx);
+  nodes[0].handlers.pointerdown({
+    button:0,preventDefault(){},clientX:10,clientY:10
+  });
+  assert.equal(typeof docListeners.pointermove,'function');
+  docListeners.pointermove({clientX:200,clientY:100});
+  docListeners.pointerup();
+  const state=vm.runInContext(`
+    ({
+      order:P.built.devices.map(d=>d.id),
+      rows:railLayout().map(row=>row.items.map(it=>it.dev.id))
+    })
+  `,ctx);
+  assert.deepEqual(Array.from(state.order),['other','a','r','b']);
+  assert.deepEqual(Array.from(state.rows).map(row=>Array.from(row)),['other,r,a,b']);
+  assert.equal(ctx.renderCount,1,'drag must redraw the shield and its wire routes');
+  assert.equal(ctx.saveCount,1,'drag must persist the new device order');
+  assert.equal(svg.ghost.removed,true,'drag preview must be removed after drop');
+});
+
+
 test('многорядная разводка не заводит прямые участки проводов внутрь корпусов аппаратов', () => {
   const ctx = context();
   vm.runInContext(read('src/05_render.js'), ctx);
