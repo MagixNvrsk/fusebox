@@ -580,6 +580,8 @@ test('реальный pointer drag сохраняет автомат в гру�
   assert.equal(typeof docListeners.pointermove,'function');
   docListeners.pointermove({pointerId:8,clientX:1,clientY:1});
   assert.equal(svg.ghost,undefined,'a second pointer must not control the active drag');
+  docListeners.pointermove({pointerId:7,clientX:12,clientY:11});
+  assert.equal(svg.ghost,undefined,'small finger movement must not start an accidental drag');
   docListeners.pointermove({pointerId:7,clientX:200,clientY:100});
   assert.equal(svg.ghost.attrs.x, String(44+2*26-1.5), 'preview must align with the hovered module insertion edge');
   assert.equal(svg.ghost.attrs.y, '100', 'preview must use the target module row, not pointer coordinates');
