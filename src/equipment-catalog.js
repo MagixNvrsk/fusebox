@@ -181,7 +181,7 @@
       name: 'Автомат вводной ABB S203 C40 3P 6кА',
       manufacturer: 'ABB', series: 'S200', poles: 3, rated_current: 40,
       trip_characteristic: 'C', rated_voltage: 400, breaking_capacity: 6,
-      width_modules: 3, standards: ['ГОСТ IEC 60898-1'],, svg_path: 'svg/Автоматы/ABB_AV_S203.svg'
+      width_modules: 3, standards: ['ГОСТ IEC 60898-1'], svg_path: 'svg/Автоматы/ABB_AV_S203.svg',
       recommended_for: ['ввод 3ф, повышенная отключающая способность'],
       rules: { position: 'first' } }),
 
@@ -253,14 +253,14 @@
       name: 'Автомат ABB S201 C10 6кА',
       manufacturer: 'ABB', series: 'S200', poles: 1, rated_current: 10,
       trip_characteristic: 'C', rated_voltage: 230, breaking_capacity: 6,
-      width_modules: 1, standards: ['ГОСТ IEC 60898-1'],, svg_path: 'svg/Автоматы/ABB_AV_S201.svg'
+      width_modules: 1, standards: ['ГОСТ IEC 60898-1'], svg_path: 'svg/Автоматы/ABB_AV_S201.svg',
       recommended_for: ['освещение, премиум-серия'],
       rules: { position: 'group' } }),
     D({ id: 'abb_s201_c16', category: 'group_breaker',
       name: 'Автомат ABB S201 C16 6кА',
       manufacturer: 'ABB', series: 'S200', poles: 1, rated_current: 16,
       trip_characteristic: 'C', rated_voltage: 230, breaking_capacity: 6,
-      width_modules: 1, standards: ['ГОСТ IEC 60898-1'],, svg_path: 'svg/Автоматы/ABB_AV_S201.svg'
+      width_modules: 1, standards: ['ГОСТ IEC 60898-1'], svg_path: 'svg/Автоматы/ABB_AV_S201.svg',
       compatible_with: ['abb_comb_guide'],
       recommended_for: ['розеточные группы, 6 кА'],
       rules: { position: 'group' } }),
@@ -268,7 +268,7 @@
       name: 'Автомат ABB S201 C20 6кА',
       manufacturer: 'ABB', series: 'S200', poles: 1, rated_current: 20,
       trip_characteristic: 'C', rated_voltage: 230, breaking_capacity: 6,
-      width_modules: 1, standards: ['ГОСТ IEC 60898-1'],, svg_path: 'svg/Автоматы/ABB_AV_S201.svg'
+      width_modules: 1, standards: ['ГОСТ IEC 60898-1'], svg_path: 'svg/Автоматы/ABB_AV_S201.svg',
       recommended_for: ['усиленные розеточные группы'],
       rules: { position: 'group' } }),
 
