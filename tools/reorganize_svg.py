@@ -104,7 +104,7 @@ def main():
     for src in files:
         old_rel = safe_text(src.relative_to(ROOT).as_posix())
         original_name = src.name
-        recovered = embedded_name(src) if "\ufffd" in src.name else None
+        recovered = embedded_name(src) if is_bad_name(src.name) else None
         target_name = recovered or original_name
         if target_name != original_name:
             tmp = src.with_name(src.name + ".recover-tmp")
@@ -114,7 +114,7 @@ def main():
             staged.append((src, src, old_rel, target_name, False))
 
     # Resolve duplicate recovered names without touching source content.
-    occupied = {p.name.casefold() for p in files if "\ufffd" not in p.name}
+    occupied = {p.name.casefold() for p in files if not is_bad_name(p.name)}
     resolved = []
     for src, target, old_rel, target_name, was_recovered in staged:
         if was_recovered:
