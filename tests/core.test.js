@@ -160,3 +160,32 @@ test('валидатор учитывает перекос фаз и порог�
   );
   assert.equal(result, true);
 });
+
+test('проверка перекоса пропускается, если фаза хотя бы одной линии не назначена', () => {
+  const ctx = context();
+  vm.runInContext(read('src/equipment-catalog.js'), ctx);
+  vm.runInContext(read('src/global-rules-loader.js'), ctx);
+  const result = vm.runInContext(
+    'SB.validateLayout({phases:3,devices:[],lines:[' +
+    '{kind:"power",power_w:3000,phase:0},' +
+    '{kind:"power",power_w:1000,phase:null}]})' +
+    '.some(x=>x.code==="phase_imbalance")',
+    ctx
+  );
+  assert.equal(result, false);
+});
+
+test('профили relaxed и strict применяют собственные переопределения', () => {
+  const ctx = context();
+  vm.runInContext(read('src/equipment-catalog.js'), ctx);
+  vm.runInContext(read('src/global-rules-loader.js'), ctx);
+  const result = vm.runInContext(
+    'SB.applyProfile("relaxed"); var relaxed=SB.rulesConfig().rules.enabled.load_breaker_high;' +
+    'SB.applyProfile("default"); var normal=SB.rulesConfig().rules.enabled.load_breaker_high;' +
+    'SB.applyProfile("strict"); [relaxed,normal,SB.rulesConfig().rules.enabled.load_breaker_high]',
+    ctx
+  );
+  assert.equal(result[0], false);
+  assert.equal(result[1], undefined);
+  assert.equal(result[2], true);
+});

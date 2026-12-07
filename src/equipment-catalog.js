@@ -921,6 +921,7 @@
     if (panel.phases !== 3 || !panel.lines || !panel.lines.length) return;
     var totals = [0, 0, 0], assigned = 0;
     panel.lines.forEach(function (line) {
+      if (line.phase === null || line.phase === undefined || line.phase === '') return;
       var phase = Number(line.phase);
       if (phase === 0 || phase === 1 || phase === 2) {
         totals[phase] += line.power_w || 0;
