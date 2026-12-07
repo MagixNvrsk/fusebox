@@ -384,7 +384,7 @@ test('трёхфазная конечная линия собирается с �
 test('при вводном автомате 3P нейтраль подаётся напрямую на входы УЗО', () => {
   const ctx = context();
   vm.runInContext(read('src/05_render.js'), ctx);
-  const result = vm.runInContext(\`
+  const result = vm.runInContext(`
     P={phases:3,rowW:24,built:{devices:[
       {id:'in',kind:'in',pole:3,intro:1},
       {id:'r1',kind:'rcd',pole:4,inA:40,ma:30},
@@ -397,7 +397,7 @@ test('при вводном автомате 3P нейтраль подаётс�
     ]};
     const items={}; row.items.forEach(x=>items[x.dev.id]=x);
     buildWires([row],items,()=>PAD+34).w;
-  \`,ctx);
+  `,ctx);
   assert.match(result,/B:BUS:N:IN/);
   assert.match(result,/r1:top:3/,'the incoming N bus must reach the RCD input neutral terminal');
   assert.match(result,/B:BUS:N:OUT:r1/,'the RCD output neutral must remain a separate bus');
