@@ -121,6 +121,7 @@ function crosscheck(){
  const c=P.built;
  if(c.used>c.cap) out.push(['e',`Ёмкость щита: занято ${c.used} из ${c.cap} модулей.`]);
  for(const l of P.lines){
+  if(l.threePhase===true&&P.phases!==3) out.push(['e',`«${l.name}»: трёхфазную линию нельзя подключить к однофазному щиту.`]);
   const I=lineCurrent(l), b=pickBreaker(I);
   if(b){ const maxB=CABLE_AMP[l.c]||16;
    if(b>maxB) out.push(['e',`«${l.name}»: автомат ${b} А превышает допустимый ток кабеля ${l.c} мм² (${maxB} А).`]);
