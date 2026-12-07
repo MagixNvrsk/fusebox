@@ -9,6 +9,23 @@ function lineCurrent(l){
 function pickBreaker(i){ for(const b of BREAKERS){ if(b>=i) return b; } return null; }
 function leakOf(l){ return 0.01*lineCurrent(l)+0.001*(l.len||0); } /* мА: ~10 мкА/А + 1 мкА/м */
 function sumLeakOk(leak,ma){ return leak<=ma/3; }
+/* Номинал группового УЗО проверяется по наибольшему току одной фазы.
+   Трёхполюсный автомат проводит свой номинальный ток по каждой фазе,
+   а не складывает его трижды в общий ток УЗО. */
+function groupPhaseCurrents(lines,phases){
+ const currents=[0,0,0];
+ for(const x of lines){
+  if(x.l?x.l.threePhase===true:x.pole>=3){
+   currents[0]+=x.b??x.inA??0;
+   currents[1]+=x.b??x.inA??0;
+   currents[2]+=x.b??x.inA??0;
+  }else{
+   const ph=phases===1?0:clampPhase(x.phase??x.ph??x.l?.phase??0);
+   currents[ph]+=x.b??x.inA??0;
+  }
+ }
+ return phases===1?currents[0]:Math.max(...currents);
+}
 
 function assemble(){
  const errs=[],warns=[];
@@ -63,9 +80,10 @@ function assemble(){
   const grp={ma:x.l.rcd,lines:[x]};
   for(const y of sorted){
    if(used.has(y.l.id)||y.l.rcd!==grp.ma) continue;
-   const newSum=grp.lines.reduce((s,g2)=>s+g2.b,0)+y.b;
+   const candidateLines=[...grp.lines,y];
+   const newSum=groupPhaseCurrents(candidateLines,P.phases);
    const newLeak=grp.lines.reduce((s,g2)=>s+g2.leak,0)+y.leak;
-   const rcdPick=RCD_ROW.find(r=>r>=newSum&&r>=Math.max(...grp.lines.map(g2=>g2.b),y.b)&&r<=(grp.ma===10?63:100));
+   const rcdPick=RCD_ROW.find(r=>r>=newSum&&r<=(grp.ma===10?63:100));
    if(rcdPick&&sumLeakOk(newLeak,grp.ma)){ grp.lines.push(y); used.add(y.l.id); }
   }
   groups.push(grp);
@@ -73,10 +91,9 @@ function assemble(){
  /* --- создание устройств --- */
  const pole=P.phases==1?2:4;
  for(const g of groups){
-  const sumIn=g.lines.reduce((s,x)=>s+x.b,0);
+  const sumIn=groupPhaseCurrents(g.lines,P.phases);
   const sumLeak=g.lines.reduce((s,x)=>s+x.leak,0);
-  const maxB=Math.max(...g.lines.map(x=>x.b));
-  const rcdA=RCD_ROW.find(r=>r>=sumIn&&r>=maxB&&r<=(g.ma===10?63:100))||63;
+  const rcdA=RCD_ROW.find(r=>r>=sumIn&&r<=(g.ma===10?63:100))||63;
   if(g.lines.length===1&&!g.lines[0].l.threePhase){
    const x=g.lines[0];
    add({kind:'rcbo',pole:P.phases==1?2:2,inA:x.b,ma:g.ma,lineId:x.l.id,ph:P.phases==3?x.phase:null});
@@ -130,8 +147,8 @@ function crosscheck(){
  for(const d of c.devices){
   if(d.kind==='rcd'){
    const kids=c.devices.filter(x=>x.parent===d.id);
-   const sumIn=kids.reduce((s,x)=>s+x.inA,0);
-   if(sumIn>d.inA) out.push(['e',`УЗО ${d.inA} А: сумма номиналов подключённых автоматов ${sumIn} А превышает номинал УЗО.`]);
+   const sumIn=groupPhaseCurrents(kids.map(x=>({pole:x.pole,inA:x.inA,ph:x.ph})),P.phases);
+   if(sumIn>d.inA) out.push(['e',`УЗО ${d.inA} А: расчётная сумма номиналов на наиболее нагруженной фазе ${sumIn} А превышает номинал УЗО.`]);
    if(!kids.length) out.push(['w',`УЗО ${d.inA} А / ${d.ma} мА: к нему не подключён ни один автомат.`]);
   }
   if(d.kind==='rin'&&d.ph!=null) out.push(['i',`Резервный автомат ${d.inA} А питает только фазу L${d.ph+1} — при переключении на резерв остальные фазы останутся без питания.`]);
