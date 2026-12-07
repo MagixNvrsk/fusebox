@@ -280,3 +280,20 @@ test('SVG-пути каталога указывают на существующ
   assert.equal(paths.length, 1592);
   assert.ok(paths.every(p => fs.existsSync(path.join(root, p))), 'all indexed SVG files must exist');
 });
+
+
+test('характеристики выбранных IEK автоматов сверены с официальными карточками', () => {
+  const ctx = context();
+  vm.runInContext(read('src/equipment-catalog.js'), ctx);
+  const result = vm.runInContext(
+    '[SB.getById("iek_vm47_c25_2p").rated_voltage,' +
+    'SB.getById("iek_vm47_c25_2p").article,' +
+    'SB.getById("iek_vm47_c25_2p").data_status,' +
+    'SB.getById("iek_va47_c16_1p").article,' +
+    'SB.getById("iek_va47_c16_1p").data_status,' +
+    'SB.getById("iek_vm47_c25_2p").source_url.startsWith("https://www.iek.ru/")]',
+    ctx
+  );
+  assert.deepEqual(Array.from(result), [400, 'MVA20-2-025-C', 'verified',
+    'UI-VA20-1-016-C', 'verified', true]);
+});
