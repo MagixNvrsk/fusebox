@@ -506,3 +506,23 @@ test('выходная N-шина УЗО продолжается в следу�
   assert.ok(r1Paths.some(d=>d.includes(' L ')), 'RCD r1 must have a routed output-neutral path');
   assert.doesNotMatch(result,/B:BUS:N:OUT:r1[^"]*B:BUS:N:OUT:r2/);
 });
+
+
+test('перетаскивание не отделяет автомат от родительского УЗО при изменении порядка устройств', () => {
+  const ctx = context();
+  vm.runInContext(read('src/05_render.js'), ctx);
+  const result = vm.runInContext(`
+    P={rowW:12,built:{devices:[
+      {id:'a',kind:'mcb',pole:1,parent:'r'},
+      {id:'other',kind:'mcb',pole:1},
+      {id:'r',kind:'rcd',pole:4},
+      {id:'b',kind:'mcb',pole:1,parent:'r'}
+    ]}};
+    devW=d=>d.kind==='rcd'?4:1;
+    railLayout().map(row=>row.items.map(x=>x.dev.id))
+  `,ctx);
+  const ids=Array.from(result).flatMap(row=>Array.from(row));
+  assert.deepEqual(ids,['r','a','b','other']);
+  assert.equal(ids.filter(id=>id==='a').length,1);
+  assert.equal(ids.filter(id=>id==='b').length,1);
+});
