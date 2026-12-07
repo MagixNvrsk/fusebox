@@ -532,12 +532,12 @@ test('реальный pointer drag сохраняет автомат в гру�
   const listeners = {};
   const docListeners = {};
   let renderCount = 0, saveCount = 0;
-  const makeNode = id => ({
-    dataset: {id}, style: {}, handlers: {},
+  const makeNode = (id, x) => ({
+    dataset: {id, x:String(x), y:'100'}, style: {}, handlers: {},
     addEventListener(name, fn) { this.handlers[name] = fn; },
     closest(selector) { return selector === '.mod' ? this : null; }
   });
-  const nodes = ['a','other','r','b'].map(makeNode);
+  const nodes = ['a','other','r','b'].map((id,i)=>makeNode(id,i*2));
   const svg = {
     handlers: {},
     querySelectorAll(selector) {
@@ -579,6 +579,9 @@ test('реальный pointer drag сохраняет автомат в гру�
   });
   assert.equal(typeof docListeners.pointermove,'function');
   docListeners.pointermove({clientX:200,clientY:100});
+  assert.equal(svg.ghost.attrs.x, String(44+2*26-1.5), 'preview must align with the hovered module insertion edge');
+  assert.equal(svg.ghost.attrs.y, '100', 'preview must use the target module row, not pointer coordinates');
+  assert.equal(svg.ghost.attrs.width, '3', 'preview must be an insertion marker, not a guessed module position');
   docListeners.pointerup();
   const state=vm.runInContext(`
     ({
@@ -696,4 +699,46 @@ test('изолированные N-шины разных групп не пер�
     collisions
   `,ctx);
   assert.deepEqual(Array.from(result), [], 'different neutral buses must not touch or cross');
+});
+
+
+test('pointercancel отменяет перетаскивание без перестановки, сохранения и утечки предпросмотра', () => {
+  const docListeners = {};
+  let renderCount = 0, saveCount = 0;
+  const makeNode = (id, x) => ({
+    dataset:{id,x:String(x),y:'100'},style:{},handlers:{},
+    addEventListener(name,fn){this.handlers[name]=fn;},
+    closest(selector){return selector==='.mod'?this:null;}
+  });
+  const nodes=[makeNode('a',0),makeNode('b',2)];
+  const svg={
+    querySelectorAll(selector){return selector==='.mod'?nodes:[];},
+    addEventListener(){},
+    appendChild(node){this.ghost=node;}
+  };
+  const document={
+    querySelector(selector){return selector==='#shield svg'?svg:null;},
+    addEventListener(name,fn){docListeners[name]=fn;},
+    removeEventListener(name){delete docListeners[name];},
+    createElementNS(){return {attrs:{},setAttribute(k,v){this.attrs[k]=v;},remove(){this.removed=true;}};},
+    elementFromPoint(){return nodes[1];}
+  };
+  const ctx=context({document});
+  vm.runInContext(read('src/05_render.js'),ctx);
+  vm.runInContext(`
+    P={rowW:12,rows:2,built:{devices:[{id:'a',kind:'mcb'},{id:'b',kind:'mcb'}]}};
+    renderShield=()=>{renderCount++}; save=()=>{saveCount++};
+  `,ctx);
+  vm.runInContext('bindShieldDnD()',ctx);
+  nodes[0].handlers.pointerdown({button:0,preventDefault(){}});
+  docListeners.pointermove({clientX:100,clientY:100});
+  assert.ok(svg.ghost,'preview should appear while hovering a drop target');
+  docListeners.pointercancel();
+  const order=vm.runInContext('P.built.devices.map(d=>d.id)',ctx);
+  assert.deepEqual(Array.from(order),['a','b']);
+  assert.equal(renderCount,0,'cancel must not redraw');
+  assert.equal(saveCount,0,'cancel must not save');
+  assert.equal(svg.ghost.removed,true,'cancel must remove preview');
+  assert.equal(nodes[1].style.outline,'','cancel must clear target highlight');
+  assert.equal(Object.keys(docListeners).length,0,'cancel must remove all document listeners');
 });
