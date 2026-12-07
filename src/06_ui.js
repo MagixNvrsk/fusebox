@@ -93,10 +93,11 @@ function renderLines(){
    <td><input value="${esc(l.name)}" onchange="updLine('${l.id}','name',this.value)"></td>
    <td><select onchange="applyCat('${l.id}',this.value)">${CATALOG.map(c=>`<option value="${c.id}" ${c.id===l.cat?'selected':''}>${c.name}</option>`).join('')}</select></td>
    <td><input type="number" value="${l.w}" min="100" step="50" onchange="updLine('${l.id}','w',+this.value)"></td>
+   ${P.phases==3?`<td><select aria-label="Фазность линии" onchange="updLine('${l.id}','threePhase',this.value==='3')"><option value="1" ${l.threePhase!==true?'selected':''}>1 фаза</option><option value="3" ${l.threePhase===true?'selected':''}>3 фазы</option></select></td>`:''}
    <td><select onchange="updLine('${l.id}','c',this.value)">${Object.keys(CABLE_AMP).map(k=>`<option ${k===l.c?'selected':''}>${k}</option>`).join('')}</select></td>
    <td><input type="number" value="${l.len}" min="1" onchange="updLine('${l.id}','len',+this.value)"></td>
    <td><select onchange="updLine('${l.id}','rcd',+this.value)"><option value="10" ${l.rcd===10?'selected':''}>10 мА</option><option value="30" ${l.rcd===30?'selected':''}>30 мА</option></select></td>
-   ${P.phases==3?`<td><select onchange="updLine('${l.id}','phase',this.value)"><option value="auto" ${l.phase==='auto'?'selected':''}>Авто</option><option value="0" ${l.phase===0?'selected':''}>L1</option><option value="1" ${l.phase===1?'selected':''}>L2</option><option value="2" ${l.phase===2?'selected':''}>L3</option></select></td>`:''}
+   ${P.phases==3?`<td>${l.threePhase===true?'<span class="hint">L1 + L2 + L3</span>':`<select onchange="updLine('${l.id}','phase',this.value)"><option value="auto" ${l.phase==='auto'?'selected':''}>Авто</option><option value="0" ${l.phase===0?'selected':''}>L1</option><option value="1" ${l.phase===1?'selected':''}>L2</option><option value="2" ${l.phase===2?'selected':''}>L3</option></select>`}</td>`:''}
    <td><button class="ibtn" onclick="delLine('${l.id}')">✕</button></td>
   </tr>`).join('')||'<tr><td colspan="9"><div class="empty">Линий пока нет</div></td></tr>';
 }
