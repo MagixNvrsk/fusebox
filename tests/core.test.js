@@ -470,3 +470,39 @@ test('для трёхполюсного автомата конечной лин
   assert.ok(expected.every(id => Array.from(ids).includes(id)));
   assert.ok(Array.from(models).every(model => model[1] === 3));
 });
+
+
+test('выходная N-шина УЗО продолжается в следующий ряд без объединения с другими группами', () => {
+  const ctx = context();
+  vm.runInContext(read('src/05_render.js'), ctx);
+  const result = vm.runInContext(`
+    P={phases:3,rowW:6,built:{devices:[
+      {id:'in',kind:'in',pole:4,intro:1},
+      {id:'r1',kind:'rcd',pole:4,inA:40,ma:30},
+      {id:'a1',kind:'mcb',pole:1,inA:16,ph:0,parent:'r1'},
+      {id:'a2',kind:'mcb',pole:1,inA:16,ph:1,parent:'r1'},
+      {id:'r2',kind:'rcd',pole:4,inA:40,ma:30},
+      {id:'b1',kind:'mcb',pole:1,inA:16,ph:2,parent:'r2'}
+    ]}};
+    const rows=[
+      {items:[
+        {dev:P.built.devices[0],x:0,w:4,ri:0},
+        {dev:P.built.devices[1],x:4,w:4,ri:0},
+        {dev:P.built.devices[2],x:8,w:1,ri:0}
+      ]},
+      {items:[
+        {dev:P.built.devices[3],x:0,w:1,ri:1},
+        {dev:P.built.devices[4],x:1,w:4,ri:1},
+        {dev:P.built.devices[5],x:5,w:1,ri:1}
+      ]}
+    ];
+    const items={}; rows.forEach(row=>row.items.forEach(x=>items[x.dev.id]=x));
+    buildWires(rows,items,ri=>PAD+ri*RAILH+34).w;
+  `,ctx);
+  assert.match(result,/B:BUS:N:OUT:r1/);
+  assert.match(result,/B:BUS:N:OUT:r2/);
+  assert.match(result,/B:BUS:N:IN/);
+  const r1Paths=[...result.matchAll(/data-t="[^"]*B:BUS:N:OUT:r1[^"]*" d="([^"]*)"/g)].map(x=>x[1]);
+  assert.ok(r1Paths.some(d=>d.includes(' L ')), 'RCD r1 must have a routed output-neutral path');
+  assert.doesNotMatch(result,/B:BUS:N:OUT:r1[^"]*B:BUS:N:OUT:r2/);
+});
