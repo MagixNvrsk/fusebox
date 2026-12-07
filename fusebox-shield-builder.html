@@ -2717,6 +2717,9 @@ function bindShieldDnD(){
  });
  svg.querySelectorAll('.mod').forEach(g=>{
   g.addEventListener('pointerdown',e=>{
+   /* Клеммы выбираются касанием; pointerdown не должен запускать drag
+      родительского аппарата и отменять синтетический click на телефоне. */
+   if(e.target&&e.target.closest&&e.target.closest('.term-hit')) return;
    if(e.button||e.isPrimary===false) return;
    e.preventDefault();
    const pointerId=e.pointerId;
