@@ -603,6 +603,54 @@ test('реальный pointer drag сохраняет автомат в гру�
 });
 
 
+
+test('касание клеммы выбирает её без запуска перетаскивания аппарата', () => {
+  const docListeners = {};
+  let renderCount = 0, prevented = false, stopped = false;
+  const terminal = {
+    dataset: {key:'device:top:0'},
+    addEventListener(name, fn) { this.handlers = this.handlers || {}; this.handlers[name] = fn; }
+  };
+  const module = {
+    dataset: {id:'device'},
+    handlers: {},
+    addEventListener(name, fn) { this.handlers[name] = fn; }
+  };
+  const svg = {
+    querySelectorAll(selector) {
+      if(selector === '.term-hit') return [terminal];
+      if(selector === '.mod') return [module];
+      return [];
+    },
+    addEventListener() {}
+  };
+  const document = {
+    querySelector(selector) { return selector === '#shield svg' ? svg : null; },
+    addEventListener(name, fn) { docListeners[name] = fn; },
+    removeEventListener(name) { delete docListeners[name]; }
+  };
+  const ctx = context({document});
+  vm.runInContext(read('src/05_render.js'), ctx);
+  vm.runInContext(`
+    selTerm=null;
+    renderShield=()=>{renderCount++};
+  `,ctx);
+  ctx.renderCount=0;
+  vm.runInContext('bindShieldDnD()',ctx);
+  module.handlers.pointerdown({
+    target:{closest(selector){return selector==='.term-hit'?terminal:null;}},
+    button:0,isPrimary:true,pointerId:3,clientX:10,clientY:10,
+    preventDefault(){prevented=true;}
+  });
+  assert.equal(prevented,false,'terminal tap must not be cancelled by module drag');
+  assert.equal(docListeners.pointermove,undefined,'terminal tap must not start a drag session');
+  terminal.handlers.click({stopPropagation(){stopped=true;}});
+  assert.equal(stopped,true,'terminal click must not bubble to module selection');
+  assert.equal(vm.runInContext('selTerm',ctx),'device:top:0');
+  assert.equal(ctx.renderCount,1,'terminal selection must redraw wire highlighting');
+});
+
+
 test('многорядная разводка не заводит прямые участки проводов внутрь корпусов аппаратов', () => {
   const ctx = context();
   vm.runInContext(read('src/05_render.js'), ctx);
