@@ -22,6 +22,74 @@ function addDevice(type){
  P.autoBuilt=false;
  renderShield();renderProps();refreshReports();save();
 }
+/* --- выбор реальной модели оборудования из каталога --- */
+const DEVICE_CATALOG_CATEGORY={
+ in:'main_breaker',rin:'reserve_breaker',mcb:'group_breaker',
+ rcd:'rcd',pp:'rcd',rcbo:'rcbo',rn:'voltage_relay',
+ spd:'spd',km:'contactor',rp:'change_over',cross:'cross_module'
+};
+function catalogModelsFor(d){
+ if(typeof SB==='undefined'||!SB.byCategory)return [];
+ const category=DEVICE_CATALOG_CATEGORY[d.kind];
+ if(!category)return [];
+ const poles=d.pole==null?0:Number(d.pole);
+ return SB.byCategory(category).filter(x=>Number(x.poles||0)===poles);
+}
+function selectedCatalogModel(d){
+ return d&&d.catalogId&&typeof SB!=='undefined'&&SB.getById?SB.getById(d.catalogId):null;
+}
+window.setCatalogModel=id=>{
+ const d=P.built&&P.built.devices.find(x=>x.id===selDev);
+ if(!d)return;
+ if(!id){
+  ['catalogId','manufacturer','series','catalogName','catalogWidth','trip','breaking'].forEach(k=>delete d[k]);
+ }else{
+  const model=SB.getById(id);
+  const allowed=catalogModelsFor(d);
+  if(!model||!allowed.some(x=>x.id===model.id)){toast('Эта модель не подходит по категории или числу полюсов');return;}
+  d.catalogId=model.id;
+  d.manufacturer=model.manufacturer||'';
+  d.series=model.series||'';
+  d.catalogName=model.name||'';
+  d.catalogWidth=Number(model.width_modules)||null;
+  d.trip=model.trip_characteristic||null;
+  d.breaking=model.breaking_capacity||null;
+  if(model.rated_current!=null)d.inA=Number(model.rated_current);
+  if(model.diff_current!=null)d.ma=Number(model.diff_current);
+  if(model.poles!=null)d.pole=Number(model.poles);
+ }
+ P.autoBuilt=false;
+ renderShield();renderProps();refreshReports();save();
+};
+function catalogModelField(d){
+ const models=catalogModelsFor(d);
+ const selected=d.catalogId||'';
+ let html='<div class="fld"><label>Конкретная модель из каталога</label><select onchange="setCatalogModel(this.value)"><option value="">— не выбрана —</option>';
+ html+=models.map(m=>'<option value="'+esc(m.id)+'" '+(m.id===selected?'selected':'')+'>'+esc((m.manufacturer?m.manufacturer+' ':'')+(m.series?m.series+' · ':'')+m.name)+'</option>').join('');
+ html+='</select>';
+ if(!models.length){
+  const p=d.pole==null?0:d.pole;
+  html+='<span class="hint">В каталоге пока нет модели этой категории с точным числом полюсов ('+p+'P). Не подставляю похожую модель автоматически.</span>';
+ }else{
+  html+='<span class="hint">Показаны только модели с совпадающей категорией и числом полюсов.</span>';
+ }
+ html+='</div>';
+ const m=selectedCatalogModel(d);
+ if(m){
+  const details=[
+   ['Производитель',m.manufacturer],['Серия',m.series],
+   ['Номинальный ток',m.rated_current!=null?m.rated_current+' А':null],
+   ['Характеристика',m.trip_characteristic],
+   ['Отключающая способность',m.breaking_capacity!=null?m.breaking_capacity+' кА':null],
+   ['Дифференциальный ток',m.diff_current!=null?m.diff_current+' мА':null],
+   ['Тип УЗО',m.diff_type],['Ширина',m.width_modules+' мод.']
+  ].filter(x=>x[1]!=null&&x[1]!=='');
+  html+='<div class="hint" style="margin:6px 0 10px;padding:8px;background:#f5f7fa;border-radius:6px">'+details.map(x=>'<div><b>'+esc(x[0])+':</b> '+esc(String(x[1]))+'</div>').join('')+
+   (m.standards&&m.standards.length?'<div><b>Стандарт:</b> '+esc(m.standards.join(', '))+'</div>':'')+'</div>';
+  if(m.svg_path)html+='<div class="fld"><label>Чертёж аппарата из SVG-библиотеки</label><img src="'+esc(m.svg_path)+'" alt="'+esc(m.name)+'" style="display:block;width:100%;max-width:220px;max-height:180px;object-fit:contain;background:#fff;border:1px solid #e1e6ee;border-radius:6px;padding:6px"></div>';
+ }
+ return html;
+}
 /* --- панель свойств выбранного модуля --- */
 function renderProps(){
  const box=el('props');
@@ -30,7 +98,8 @@ function renderProps(){
  if(!d){selDev=null;box.innerHTML='';return;}
  const isMc=d.kind==='mcb', isRcd=d.kind==='rcd', isRcbo=d.kind==='rcbo';
  const rcds=P.built.devices.filter(x=>x.kind==='rcd');
- let html=`<h4>${KND[d.kind]||'Аппарат'}</h4>`;
+ let html='<h4>'+(KND[d.kind]||'Аппарат')+'</h4>';
+ html+=catalogModelField(d);
  if(isMc||isRcbo){
   html+=`<div class="fld"><label>Номинал, А</label><select onchange="setProp('inA',+this.value)">${BREAKERS.map(b=>`<option ${b===d.inA?'selected':''}>${b}</option>`).join('')}</select></div>`;
   if(P.lines.length) html+=`<div class="fld"><label>Подключённая линия</label><select onchange="setProp('lineId',this.value)"><option value="">— нет —</option>${P.lines.map(l=>`<option value="${l.id}" ${l.id===d.lineId?'selected':''}>${esc(l.name)}</option>`).join('')}</select></div>`;
@@ -46,7 +115,19 @@ function renderProps(){
  html+=`<button class="del" onclick="delDevice('${d.id}')">Удалить аппарат</button>`;
  box.innerHTML=html;
 }
-window.setProp=(k,v)=>{const d=P.built.devices.find(x=>x.id===selDev);if(!d)return;d[k]=v===''?null:v;P.autoBuilt=false;renderShield();renderProps();refreshReports();save();};
+window.setProp=(k,v)=>{
+ const d=P.built.devices.find(x=>x.id===selDev);if(!d)return;
+ d[k]=v===''?null:v;
+ if(['inA','ma','pole'].includes(k)&&d.catalogId){
+  const model=selectedCatalogModel(d);
+  if(model&&((k==='inA'&&Number(model.rated_current)!==Number(d.inA))||
+    (k==='ma'&&Number(model.diff_current)!==Number(d.ma))||
+    (k==='pole'&&Number(model.poles)!==Number(d.pole)))){
+   ['catalogId','manufacturer','series','catalogName','catalogWidth','trip','breaking'].forEach(x=>delete d[x]);
+  }
+ }
+ P.autoBuilt=false;renderShield();renderProps();refreshReports();save();
+};
 window.delDevice=id=>{P.built.devices=P.built.devices.filter(x=>x.id!==id&&x.parent!==id);P.autoBuilt=false;selDev=null;renderShield();renderProps();refreshReports();save();};
 
 /* --- перемещение модулей --- */
