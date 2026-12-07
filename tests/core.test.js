@@ -575,14 +575,18 @@ test('реальный pointer drag сохраняет автомат в гру�
   ctx.saveCount = 0;
   vm.runInContext('bindShieldDnD()',ctx);
   nodes[0].handlers.pointerdown({
-    button:0,preventDefault(){},clientX:10,clientY:10
+    button:0,isPrimary:true,pointerId:7,preventDefault(){},clientX:10,clientY:10
   });
   assert.equal(typeof docListeners.pointermove,'function');
-  docListeners.pointermove({clientX:200,clientY:100});
+  docListeners.pointermove({pointerId:8,clientX:1,clientY:1});
+  assert.equal(svg.ghost,undefined,'a second pointer must not control the active drag');
+  docListeners.pointermove({pointerId:7,clientX:200,clientY:100});
   assert.equal(svg.ghost.attrs.x, String(44+2*26-1.5), 'preview must align with the hovered module insertion edge');
   assert.equal(svg.ghost.attrs.y, '100', 'preview must use the target module row, not pointer coordinates');
   assert.equal(svg.ghost.attrs.width, '3', 'preview must be an insertion marker, not a guessed module position');
-  docListeners.pointerup();
+  docListeners.pointerup({pointerId:8});
+  assert.equal(typeof docListeners.pointerup,'function','a second pointer must not finish the active drag');
+  docListeners.pointerup({pointerId:7});
   const state=vm.runInContext(`
     ({
       order:P.built.devices.map(d=>d.id),
@@ -730,10 +734,12 @@ test('pointercancel отменяет перетаскивание без пер�
     renderShield=()=>{renderCount++}; save=()=>{saveCount++};
   `,ctx);
   vm.runInContext('bindShieldDnD()',ctx);
-  nodes[0].handlers.pointerdown({button:0,preventDefault(){}});
-  docListeners.pointermove({clientX:100,clientY:100});
+  nodes[0].handlers.pointerdown({button:0,isPrimary:true,pointerId:5,preventDefault(){}});
+  docListeners.pointermove({pointerId:5,clientX:100,clientY:100});
   assert.ok(svg.ghost,'preview should appear while hovering a drop target');
-  docListeners.pointercancel();
+  docListeners.pointercancel({pointerId:6});
+  assert.equal(typeof docListeners.pointercancel,'function','a second pointer must not cancel the active drag');
+  docListeners.pointercancel({pointerId:5});
   const order=vm.runInContext('P.built.devices.map(d=>d.id)',ctx);
   assert.deepEqual(Array.from(order),['a','b']);
   assert.equal(renderCount,0,'cancel must not redraw');
