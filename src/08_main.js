@@ -80,6 +80,11 @@ function init(){
  migrate(P);
  uid=fixUid(P);
  initUI(); refreshAll(); renderLib();
+ // На GitHub Pages загружаем внешний JSON с порогами; при file:// или
+ // офлайн-открытии загрузчик оставляет встроенные безопасные значения.
+ if(typeof SB!=='undefined'&&SB.loadGlobalRules){
+  SB.loadGlobalRules('src/global-rules.json').then(()=>refreshReports());
+ }
 }
 
 /* ===== Старт ===== */
