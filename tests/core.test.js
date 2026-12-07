@@ -266,11 +266,11 @@ test('выбор SVG-чертежа не меняет электрические
   const result = vm.runInContext(
     'P={built:{devices:[{id:"d1",kind:"mcb",pole:1,inA:16}]},autoBuilt:true};' +
     'selDev="d1";renderShield=()=>{};renderProps=()=>{};save=()=>{};' +
-    'window.setDeviceSvg("svg/Автоматы/ABB_АВ_S201.svg");' +
+    'window.setDeviceSvg("svg/Автоматы/ABB_AV_S201.svg");' +
     '[P.built.devices[0].svgPath,P.built.devices[0].inA,P.built.devices[0].pole,P.autoBuilt]',
     ctx
   );
-  assert.deepEqual(Array.from(result), ['svg/Автоматы/ABB_АВ_S201.svg', 16, 1, false]);
+  assert.deepEqual(Array.from(result), ['svg/Автоматы/ABB_AV_S201.svg', 16, 1, false]);
 });
 
 test('SVG-пути каталога указывают на существующие файлы', () => {
