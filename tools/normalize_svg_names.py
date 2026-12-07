@@ -25,6 +25,7 @@ BRANDS = [
     ("no name", "NoName"),
     ("schrack", "Schrack"),
     ("schneider", "Schneider_Electric"),
+    ("промрукав", "Promrukav"),
     ("promrukav", "Promrukav"),
     ("rostokelectro", "Rostokelectro"),
     ("energomera", "Energomera"),
@@ -82,10 +83,11 @@ for alias, canonical in BRANDS:
     BRAND_PREFIX.setdefault(alias, canonical)
 
 FEATURE_PATTERNS = [
-    re.compile(r"(?<![\w])\d+\s*P\s*\+\s*N(?![\w])", re.I),
-    re.compile(r"(?<![\w])\d+\s*P(?![\w])", re.I),
+    re.compile(r"(?<![\w])\d+\s*[PР]\s*\+\s*N(?![\w])", re.I),
+    re.compile(r"(?<![\w])\d+\s*[PР](?![\w])", re.I),
     re.compile(r"(?<![\w])[BCDZK]\s*\d+(?![\w])", re.I),
     re.compile(r"(?<![\w])\d+(?:[.,]\d+)?\s*(?:kA|кА)(?![\w])", re.I),
+    re.compile(r"(?<![\w])\d+(?:[.,]\d+)?\s*[-–]\s*\d+(?:[.,]\d+)?\s*(?:A|А)(?![\w])", re.I),
     re.compile(r"(?<![\w])\d+(?:[.,]\d+)?\s*mA(?![\w])", re.I),
     re.compile(r"(?<![\w])\d+(?:[.,]\d+)?\s*A(?![\w])", re.I),
     re.compile(r"(?<![\w])\d+(?:[.,]\d+)?\s*А(?![\w])", re.I),
@@ -139,7 +141,7 @@ def strip_duplicate_suffix(stem: str, desc: str, catalog: dict[str, str], source
 def remove_brand_tokens(label: str) -> str:
     result = label
     for alias, _ in BRANDS:
-        pattern = re.compile(r"(?<![\w])" + re.escape(alias).replace(r"\ ", r"[\s_]+") + r"(?![\w])", re.I)
+        pattern = re.compile(r"(?<![\w])" + re.escape(alias).replace(r"\ ", r"[\s_]+") + r"(?=$|[\s_.,-])", re.I)
         result = pattern.sub(" ", result)
     return re.sub(r"[\s_]+", " ", result).strip(" _-.,")
 
@@ -164,7 +166,7 @@ def extract_features_and_model(label: str):
         for match in reversed(matches):
             raw = match.group(0)
             feature = re.sub(r"\s+", "", raw).replace(",", ".")
-            feature = feature.replace("А", "A").replace("В", "V")
+            feature = feature.replace("А", "A").replace("В", "V").replace("Р", "P")
             features.append(feature)
             remaining = remaining[:match.start()] + " " + remaining[match.end():]
     # Keep the user-visible order of characteristics but remove repeats.
@@ -210,8 +212,26 @@ def main():
         # and equipment documentation rather than leaving them in a review bucket.
         if row.get("manufacturer") and row.get("model") and "characteristics" in row:
             manufacturer = row["manufacturer"]
-            features = [x for x in row.get("characteristics", "").split(";") if x]
-            model = row["model"]
+            # Re-parse the original readable filename when available; this keeps
+            # characteristic ranges intact on later runs and removes old brand suffixes.
+            old_name = Path(row.get("old_path", "")).stem
+            if old_name and "\\udc" not in old_name and "\\ufffd" not in old_name and row.get("classification") != "manual":
+                label = strip_duplicate_suffix(old_name, desc, catalog, source)
+                _, without_brand, suffix_brand = find_brand_suffix(label)
+                if suffix_brand:
+                    manufacturer = suffix_brand
+                    label = without_brand
+                label = remove_brand_tokens(label)
+                features, model = extract_features_and_model(label)
+            else:
+                features = [x for x in row.get("characteristics", "").split(";") if x]
+                model = remove_brand_tokens(row["model"])
+            if not model and "коробка распределительная" in desc.casefold():
+                model = "Коробка"
+            if not model and "серии домовой" in desc.casefold():
+                model = "Домовой"
+            if not model:
+                model = "Без_модели"
         elif re.fullmatch(r"(?:4|6|8|10|12|14|16|18|20|22|24)_[12]", stem):
             modules, variant = stem.split("_")
             n = int(modules)
