@@ -187,6 +187,16 @@
       recommended_for: ['ввод 3ф, повышенная отключающая способность'],
       rules: { position: 'first' } }),
 
+    D({ id: 'iek_va47_c50_4p', category: 'main_breaker',
+      name: 'Автомат вводной IEK ВА47-29 4P C50 4,5кА',
+      manufacturer: 'IEK', series: 'ВА47-29', poles: 4, rated_current: 50,
+      trip_characteristic: 'C', rated_voltage: 400, breaking_capacity: 4.5,
+      width_modules: 4, article: 'UI-VA20-4-050-C', data_status: 'verified',
+      source_url: 'https://www.iek.ru/products/catalog/modulnoe_oborudovanie/modulnoe_oborudovanie_union/modulnye_avtomaticheskie_vyklyuchateli_union/modulnye_avtomaticheskie_vyklyuchateli_va47_29/modulnye_avtomaticheskie_vyklyuchateli_va47_29_khar_ka_c/avtomaticheskiy_vyklyuchatel_va47_29_4p_c_50a_4_5ka_union_iek',
+      standards: ['ГОСТ IEC 60898-1'],
+      recommended_for: ['ввод 3ф с нейтралью, 4P'],
+      rules: { position: 'first' } }),
+
     // ---------- Групповые автоматы ----------
     D({ id: 'iek_va47_c6_1p', category: 'group_breaker',
       name: 'Автомат IEK ВА47-29 1P C6 4.5кА',
