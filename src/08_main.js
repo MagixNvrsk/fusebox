@@ -28,7 +28,7 @@ function fixUid(p){
   if(!value||typeof value!=='object'||seen.has(value)) continue;
   seen.add(value);
   if(typeof value.id==='string'){
-   const match=/^x(\\d+)$/.exec(value.id);
+   const match=/^x(\d+)$/.exec(value.id);
    if(match) mx=Math.max(mx,Number(match[1]));
   }
   Object.keys(value).forEach(key=>{
