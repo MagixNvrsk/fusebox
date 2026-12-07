@@ -100,6 +100,9 @@ def main():
         raise SystemExit("svg directory not found")
     catalog = read_catalog()
     files = sorted(p for p in SVG_ROOT.glob("*.svg") if p.is_file())
+    if not files and INDEX.exists():
+        print("No root-level SVG files; preserving the existing organized index.")
+        return
     rows = []
     staged = []
 
