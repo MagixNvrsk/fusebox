@@ -48,10 +48,11 @@ function assemble(){
  });
  /* --- распределение по фазам (auto) --- */
  if(P.phases==3){
-  const auto=calcLines.filter(x=>x.l.phase==='auto'||x.l.phase==null).sort((a,b)=>b.l.w-a.l.w);
+  const auto=calcLines.filter(x=>!x.l.threePhase&&(x.l.phase==='auto'||x.l.phase==null)).sort((a,b)=>b.l.w-a.l.w);
   const load=[0,0,0];
+  calcLines.filter(x=>x.l.threePhase).forEach(x=>{load[0]+=x.l.w/3;load[1]+=x.l.w/3;load[2]+=x.l.w/3;});
   for(const x of auto){ const f=load.indexOf(Math.min(...load)); x.phase=f; load[f]+=x.l.w; }
-  calcLines.forEach(x=>{ if(x.l.phase!=='auto') x.phase=clampPhase(x.l.phase); });
+  calcLines.forEach(x=>{ if(x.l.threePhase)x.phase=null; else if(x.l.phase!=='auto') x.phase=clampPhase(x.l.phase); });
  }
  /* --- группировка линий под УЗО --- */
  const groups=[]; const used=new Set();
@@ -76,14 +77,14 @@ function assemble(){
   const sumLeak=g.lines.reduce((s,x)=>s+x.leak,0);
   const maxB=Math.max(...g.lines.map(x=>x.b));
   const rcdA=RCD_ROW.find(r=>r>=sumIn&&r>=maxB&&r<=(g.ma===10?63:100))||63;
-  if(g.lines.length===1){
+  if(g.lines.length===1&&!g.lines[0].l.threePhase){
    const x=g.lines[0];
-   add({kind:'rcbo',pole,inA:x.b,ma:g.ma,lineId:x.l.id,ph:P.phases==3?x.phase:null});
+   add({kind:'rcbo',pole:P.phases==1?2:2,inA:x.b,ma:g.ma,lineId:x.l.id,ph:P.phases==3?x.phase:null});
    if(sumLeak>g.ma/3) warns.push(`«${x.l.name}»: расчётная утечка ${sumLeak.toFixed(2)} мА близка к порогу УЗО ${g.ma} мА.`);
   }else{
    const rcd=add({kind:'rcd',pole,inA:rcdA,ma:g.ma});
    if(sumLeak>g.ma/3) warns.push(`УЗО ${rcdA} А / ${g.ma} мА: суммарная утечка линий ${sumLeak.toFixed(2)} мА превышает треть номинала — разнесите линии по разным УЗО.`);
-   for(const x of g.lines) add({kind:'mcb',pole:1,inA:x.b,lineId:x.l.id,parent:rcd.id,ph:P.phases==3?x.phase:null});
+   for(const x of g.lines) add({kind:'mcb',pole:x.l.threePhase?3:1,inA:x.b,lineId:x.l.id,parent:rcd.id,ph:(!x.l.threePhase&&P.phases==3)?x.phase:null});
   }
  }
  /* --- упаковка по рейкам --- */
