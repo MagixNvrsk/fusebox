@@ -380,6 +380,34 @@ test('трёхфазная конечная линия собирается с �
 });
 
 
+
+test('на схеме нейтрали выходы разных УЗО изолированы от входной N-шины', () => {
+  const ctx = context();
+  vm.runInContext(read('src/05_render.js'), ctx);
+  const result = vm.runInContext(`
+    P={phases:3,rowW:24,built:{devices:[
+      {id:'in',kind:'in',pole:4,intro:1},
+      {id:'r1',kind:'rcd',pole:4,inA:40,ma:30},
+      {id:'a1',kind:'mcb',pole:1,inA:16,ph:0,parent:'r1'},
+      {id:'r2',kind:'rcd',pole:4,inA:40,ma:30},
+      {id:'a2',kind:'mcb',pole:1,inA:16,ph:1,parent:'r2'}
+    ]}};
+    const row={items:[
+      {dev:P.built.devices[0],x:0,w:4,ri:0},
+      {dev:P.built.devices[1],x:4,w:4,ri:0},
+      {dev:P.built.devices[2],x:8,w:1,ri:0},
+      {dev:P.built.devices[3],x:9,w:4,ri:0},
+      {dev:P.built.devices[4],x:13,w:1,ri:0}
+    ]};
+    const items={}; row.items.forEach(x=>items[x.dev.id]=x);
+    buildWires([row],items,()=>PAD+34).w;
+  `,ctx);
+  assert.match(result,/B:BUS:N:IN/);
+  assert.match(result,/B:BUS:N:OUT:r1/);
+  assert.match(result,/B:BUS:N:OUT:r2/);
+  assert.doesNotMatch(result,/B:BUS:N(?:['"|])/);
+});
+
 test('номинал 4P УЗО для смешанной группы рассчитывается по наиболее нагруженной фазе', () => {
   const ctx = context();
   vm.runInContext(read('src/03_data.js'), ctx);
