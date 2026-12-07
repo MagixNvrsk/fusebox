@@ -256,7 +256,7 @@ svg text{font-family:"PT Sans",Arial,sans-serif}
       <h2>Потребители (линии)</h2>
       <p class="hint" style="margin-bottom:12px">Выберите типового потребителя из каталога или задайте свои параметры. Влажные помещения и розеточные группы по умолчанию получают УЗО 10 мА, освещение — 30 мА.</p>
       <div style="overflow-x:auto"><table id="linesTbl"><thead><tr>
-        <th style="width:170px">Помещение</th><th>Название</th><th style="width:190px">Тип</th><th style="width:110px">Мощн., Вт</th>
+        <th style="width:170px">Помещение</th><th>Название</th><th style="width:190px">Тип</th><th style="width:110px">Мощн., Вт</th><th id="thThreePhase" style="width:95px">Фазность</th>
         <th style="width:110px">Кабель, мм²</th><th style="width:90px">Длина, м</th><th style="width:120px">УЗО</th>
         <th id="thPhase" style="width:110px">Фаза</th><th style="width:44px"></th>
       </tr></thead><tbody></tbody></table></div>
@@ -2101,10 +2101,11 @@ function assemble(){
  });
  /* --- распределение по фазам (auto) --- */
  if(P.phases==3){
-  const auto=calcLines.filter(x=>x.l.phase==='auto'||x.l.phase==null).sort((a,b)=>b.l.w-a.l.w);
+  const auto=calcLines.filter(x=>!x.l.threePhase&&(x.l.phase==='auto'||x.l.phase==null)).sort((a,b)=>b.l.w-a.l.w);
   const load=[0,0,0];
+  calcLines.filter(x=>x.l.threePhase).forEach(x=>{load[0]+=x.l.w/3;load[1]+=x.l.w/3;load[2]+=x.l.w/3;});
   for(const x of auto){ const f=load.indexOf(Math.min(...load)); x.phase=f; load[f]+=x.l.w; }
-  calcLines.forEach(x=>{ if(x.l.phase!=='auto') x.phase=clampPhase(x.l.phase); });
+  calcLines.forEach(x=>{ if(x.l.threePhase)x.phase=null; else if(x.l.phase!=='auto'&&x.l.phase!=null) x.phase=clampPhase(x.l.phase); });
  }
  /* --- группировка линий под УЗО --- */
  const groups=[]; const used=new Set();
@@ -2129,14 +2130,14 @@ function assemble(){
   const sumLeak=g.lines.reduce((s,x)=>s+x.leak,0);
   const maxB=Math.max(...g.lines.map(x=>x.b));
   const rcdA=RCD_ROW.find(r=>r>=sumIn&&r>=maxB&&r<=(g.ma===10?63:100))||63;
-  if(g.lines.length===1){
+  if(g.lines.length===1&&!g.lines[0].l.threePhase){
    const x=g.lines[0];
-   add({kind:'rcbo',pole,inA:x.b,ma:g.ma,lineId:x.l.id,ph:P.phases==3?x.phase:null});
+   add({kind:'rcbo',pole:P.phases==1?2:2,inA:x.b,ma:g.ma,lineId:x.l.id,ph:P.phases==3?x.phase:null});
    if(sumLeak>g.ma/3) warns.push(`«${x.l.name}»: расчётная утечка ${sumLeak.toFixed(2)} мА близка к порогу УЗО ${g.ma} мА.`);
   }else{
    const rcd=add({kind:'rcd',pole,inA:rcdA,ma:g.ma});
    if(sumLeak>g.ma/3) warns.push(`УЗО ${rcdA} А / ${g.ma} мА: суммарная утечка линий ${sumLeak.toFixed(2)} мА превышает треть номинала — разнесите линии по разным УЗО.`);
-   for(const x of g.lines) add({kind:'mcb',pole:1,inA:x.b,lineId:x.l.id,parent:rcd.id,ph:P.phases==3?x.phase:null});
+   for(const x of g.lines) add({kind:'mcb',pole:x.l.threePhase?3:1,inA:x.b,lineId:x.l.id,parent:rcd.id,ph:(!x.l.threePhase&&P.phases==3)?x.phase:null});
   }
  }
  /* --- упаковка по рейкам --- */
@@ -2746,7 +2747,7 @@ function fillSettings(){
  el('phases').value=P.phases;el('kW').value=P.kW;el('rowW').value=P.rowW;el('rows').value=P.rows;
  el('inPoles').value=P.inPoles;el('kmSize').value=P.kmSize;el('rn').value=P.rn;
  el('spd').value=P.spd?'1':'0';el('pp').value=P.pp?'1':'0';
- el('pName').value=P.name;el('thPhase').style.display=P.phases==3?'':'none';
+ el('pName').value=P.name;el('thPhase').style.display=P.phases==3?'':'none';el('thThreePhase').style.display=P.phases==3?'':'none';
 }
 
 /* --- помещения --- */
@@ -2775,10 +2776,11 @@ function renderLines(){
    <td><input value="${esc(l.name)}" onchange="updLine('${l.id}','name',this.value)"></td>
    <td><select onchange="applyCat('${l.id}',this.value)">${CATALOG.map(c=>`<option value="${c.id}" ${c.id===l.cat?'selected':''}>${c.name}</option>`).join('')}</select></td>
    <td><input type="number" value="${l.w}" min="100" step="50" onchange="updLine('${l.id}','w',+this.value)"></td>
+   ${P.phases==3?`<td><select aria-label="Фазность линии" onchange="updLine('${l.id}','threePhase',this.value==='3')"><option value="1" ${l.threePhase!==true?'selected':''}>1 фаза</option><option value="3" ${l.threePhase===true?'selected':''}>3 фазы</option></select></td>`:''}
    <td><select onchange="updLine('${l.id}','c',this.value)">${Object.keys(CABLE_AMP).map(k=>`<option ${k===l.c?'selected':''}>${k}</option>`).join('')}</select></td>
    <td><input type="number" value="${l.len}" min="1" onchange="updLine('${l.id}','len',+this.value)"></td>
    <td><select onchange="updLine('${l.id}','rcd',+this.value)"><option value="10" ${l.rcd===10?'selected':''}>10 мА</option><option value="30" ${l.rcd===30?'selected':''}>30 мА</option></select></td>
-   ${P.phases==3?`<td><select onchange="updLine('${l.id}','phase',this.value)"><option value="auto" ${l.phase==='auto'?'selected':''}>Авто</option><option value="0" ${l.phase===0?'selected':''}>L1</option><option value="1" ${l.phase===1?'selected':''}>L2</option><option value="2" ${l.phase===2?'selected':''}>L3</option></select></td>`:''}
+   ${P.phases==3?`<td>${l.threePhase===true?'<span class="hint">L1 + L2 + L3</span>':`<select onchange="updLine('${l.id}','phase',this.value)"><option value="auto" ${l.phase==='auto'?'selected':''}>Авто</option><option value="0" ${l.phase===0?'selected':''}>L1</option><option value="1" ${l.phase===1?'selected':''}>L2</option><option value="2" ${l.phase===2?'selected':''}>L3</option></select>`}</td>`:''}
    <td><button class="ibtn" onclick="delLine('${l.id}')">✕</button></td>
   </tr>`).join('')||'<tr><td colspan="9"><div class="empty">Линий пока нет</div></td></tr>';
 }
@@ -2825,7 +2827,12 @@ function catalogModelsFor(d){
  const category=DEVICE_CATALOG_CATEGORY[d.kind];
  if(!category)return [];
  const poles=d.pole==null?0:Number(d.pole);
- return SB.byCategory(category).filter(x=>Number(x.poles||0)===poles);
+ const exact=SB.byCategory(category).filter(x=>Number(x.poles||0)===poles);
+ if(d.kind==='mcb'&&poles===3){
+  const threePole=SB.byCategory(SB.categories.MAIN_BREAKER).filter(x=>Number(x.poles||0)===3);
+  return [...exact,...threePole];
+ }
+ return exact;
 }
 function selectedCatalogModel(d){
  return d&&d.catalogId&&typeof SB!=='undefined'&&SB.getById?SB.getById(d.catalogId):null;
@@ -3008,14 +3015,23 @@ function renderPhases(){
   html+=`<p>Однофазная сеть: суммарная расчётная мощность <b>${(tot/1000).toFixed(2)} кВт</b>, ток <b>${I.toFixed(1)} А</b>. Вводной автомат: <b>${P.built?P.built.devices.find(d=>d.kind==='in')?.inA||'—':'—'} А</b>.</p>`;
   html+=linesTable(null);
  }else{
-  const ph=[[],[],[]];
-  const seen=new Set();
-  if(P.built) for(const d of P.built.devices){ if(d.kind==='mcb'&&d.lineId){ const l=lineById(d.lineId); if(l&&!seen.has(l.id)){seen.add(l.id);ph[clampPhase(d.ph??0)].push(l);} } }
-  for(const l of P.lines) if(!seen.has(l.id)) ph[clampPhase(l.phase==='auto'?0:l.phase)].push(l);
+  const ph=[[],[],[]], seen=new Set();
+  if(P.built) for(const d of P.built.devices){
+   if((d.kind==='mcb'||d.kind==='rcbo')&&d.lineId){
+    const l=lineById(d.lineId); if(!l||seen.has(l.id))continue;
+    seen.add(l.id);
+    if(l.threePhase===true) ph.forEach(arr=>arr.push(l));
+    else ph[clampPhase(d.ph??0)].push(l);
+   }
+  }
+  for(const l of P.lines) if(!seen.has(l.id)){
+   if(l.threePhase===true)ph.forEach(arr=>arr.push(l));
+   else ph[clampPhase(l.phase==='auto'?0:l.phase)].push(l);
+  }
   const capK=P.kW/3;
   html+='<table><tr><th>Фаза</th><th>Мощность</th><th>Загрузка от 1/3 выделенной</th></tr>';
   ph.forEach((arr,i)=>{
-   const w=arr.reduce((s,l)=>s+l.w,0);
+   const w=arr.reduce((s,l)=>s+(l.threePhase===true?l.w/3:l.w),0);
    const pct=Math.round(w/(capK*1000)*100);
    html+=`<tr><td><span class="chip" style="background:${PH_COLORS[i]}22;color:${PH_COLORS[i]}">L${i+1}</span></td><td class="num">${(w/1000).toFixed(2)} кВт</td><td class="num">${pct}%</td></tr>`;
   });
@@ -3025,16 +3041,19 @@ function renderPhases(){
  box.innerHTML=html;
 }
 function linesTable(ph){
- const rows=P.lines.filter(l=>ph==null||true).filter(l=>{
-  if(ph==null) return true;
-  if(P.built){ const d=P.built.devices.find(x=>x.lineId===l.id); if(d) return clampPhase(d.ph??0)===ph; }
+ const rows=P.lines.filter(l=>{
+  if(ph==null)return true;
+  if(l.threePhase===true)return true;
+  if(P.built){ const d=P.built.devices.find(x=>x.lineId===l.id); if(d)return clampPhase(d.ph??0)===ph; }
   return clampPhase(l.phase==='auto'?0:l.phase)===ph;
  });
- if(!rows.length) return '<p class="hint">Нет линий на этой фазе</p>';
+ if(!rows.length)return '<p class="hint">Нет линий на этой фазе</p>';
  return '<table><tr><th>Линия</th><th>Помещение</th><th>Мощн., Вт</th><th>Автомат</th></tr>'+rows.map(l=>{
   const I=lineCurrent(l),b=pickBreaker(I)||63;
   const d=P.built?.devices.find(x=>x.lineId===l.id);
-  return `<tr><td>${esc(l.name)}</td><td>${esc(roomById(l.room)?.name||'')}</td><td class="num">${l.w}</td><td class="num">C${d?d.inA:b}</td></tr>`;
+  const power=l.threePhase===true?Math.round(l.w/3):l.w;
+  const breaker=d?(d.pole===3?'3P C'+d.inA:(d.pole===4?'4P C':'C')+d.inA):('C'+b);
+  return `<tr><td>${esc(l.name)}${l.threePhase===true?' <span class="hint">(3 фазы)</span>':''}</td><td>${esc(roomById(l.room)?.name||'')}</td><td class="num">${power}</td><td class="num">${breaker}</td></tr>`;
  }).join('')+'</table>';
 }
 
