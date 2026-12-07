@@ -50,12 +50,15 @@
       heating: { diffCurrent: 10, type: 'A', note: 'тёплый пол и обогрев во влажных зонах: УЗО 10 мА' }
     },
     profiles: {
-      relaxed: { description: 'Мягкий режим', rules: { enabled: {}, severity_overrides: {} } },
+      relaxed: { description: 'Мягкий режим',
+        rules: { enabled: { load_breaker_high: false, rcd_diff_current: false },
+          severity_overrides: { chain_order: 'info', rcd_type_ac: 'info' } } },
       default: { description: 'Штатный режим', rules: { enabled: {}, severity_overrides: {} } },
       strict:  { description: 'Строгий режим',
-                 thresholds: { load_breaker_min_margin: 1.15, voltage_drop_warn_pct: 2,
-                               phase_imbalance_warn_pct: 10, capacity_free_modules_min: 4 },
-                 rules: { enabled: {}, severity_overrides: {} } }
+        thresholds: { load_breaker_min_margin: 1.15, voltage_drop_warn_pct: 2,
+          phase_imbalance_warn_pct: 10, capacity_free_modules_min: 4 },
+        rules: { enabled: { load_breaker_high: true, rcd_diff_current: true },
+          severity_overrides: { rcd_type_ac: 'error', solar_anti_islanding: 'error' } } }
     },
     rules: { enabled: {}, severity_overrides: {}, custom_messages: {} }
   };

@@ -131,3 +131,32 @@ test('демо-проект проходит через адаптер расш�
   assert.ok(Array.isArray(result));
   assert.ok(result.every(x => x && typeof x.code === 'string' && typeof x.message === 'string'));
 });
+
+test('глобальный порог минимального тока автомата влияет на валидатор', () => {
+  const ctx = context();
+  vm.runInContext(read('src/equipment-catalog.js'), ctx);
+  vm.runInContext(read('src/global-rules-loader.js'), ctx);
+  const result = vm.runInContext(
+    'SB.setGlobalRules({thresholds:{load_breaker_min_margin:1.5}});' +
+    'SB.validateLayout({phases:1,devices:[],lines:[{' +
+    'kind:"power",name:"Потребитель",power_w:2300,breaker_current:12}]})' +
+    '.some(x=>x.code==="load_breaker_low")',
+    ctx
+  );
+  assert.equal(result, true);
+});
+
+test('валидатор учитывает перекос фаз и пороги профиля', () => {
+  const ctx = context();
+  vm.runInContext(read('src/equipment-catalog.js'), ctx);
+  vm.runInContext(read('src/global-rules-loader.js'), ctx);
+  const result = vm.runInContext(
+    'SB.validateLayout({phases:3,devices:[],lines:[' +
+    '{kind:"power",power_w:3000,phase:0},' +
+    '{kind:"power",power_w:1000,phase:1},' +
+    '{kind:"power",power_w:1000,phase:2}]})' +
+    '.some(x=>x.code==="phase_imbalance")',
+    ctx
+  );
+  assert.equal(result, true);
+});

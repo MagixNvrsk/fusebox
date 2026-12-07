@@ -700,6 +700,13 @@
 
   function round1(x) { return Math.round(x * 10) / 10; }
 
+  // Пороги берутся из глобальной конфигурации, если загрузчик подключён.
+  function threshold(name, fallback) {
+    var sb = global.SB;
+    return sb && typeof sb.cfg === 'function'
+      ? sb.cfg('thresholds.' + name, fallback) : fallback;
+  }
+
   function loadCurrent(powerW, threePhase) {
     return powerW / (threePhase ? Math.sqrt(3) * 400 : 230);
   }
@@ -793,7 +800,7 @@
         'постоянного тока утечки 6 мА) — ГОСТ IEC 61851-1.', null);
     }
     if (line.breaker_current && rcdRated &&
-        rcdRated < line.breaker_current) {
+        rcdRated < line.breaker_current * threshold('rcd_margin_over_breaker', 1.0)) {
       push(issues, 'error', 'rcd_undercurrent',
         'Номинальный ток УЗО (' + rcdRated + ' А) меньше номинала автомата линии (' +
         line.breaker_current + ' А). Контакты УЗО могут перегреваться — ' +
@@ -812,13 +819,13 @@
         'от перегрузки и короткого замыкания (ПУЭ гл. 3.1).', null);
       return;
     }
-    if (b < iCalc * 1.1) {
+    if (b < iCalc * threshold('load_breaker_min_margin', 1.1)) {
       push(issues, 'error', 'load_breaker_low',
         'Номинал автомата ' + b + ' А меньше расчётного тока линии ' +
         round1(iCalc) + ' А (мощность ' + line.power_w + ' Вт): автомат ' +
         'будет отключаться в штатном режиме (ПУЭ гл. 3.1). ' +
         'Линия: ' + (line.name || '?'), null);
-    } else if (b > iCalc * 2.5 && line.kind !== 'motor') {
+    } else if (b > iCalc * threshold('load_breaker_high_factor', 2.5) && line.kind !== 'motor') {
       push(issues, 'warning', 'load_breaker_high',
         'Номинал автомата ' + b + ' А заметно выше расчётного тока ' +
         round1(iCalc) + ' А: защита от перегрузки ослаблена. ' +
@@ -829,12 +836,12 @@
       var u = line.three_phase ? 400 : 230;
       var drop = (line.three_phase ? 1.73 : 2) * 0.0175 * line.length_m *
                  iCalc / line.cable_mm2 / u * 100;
-      if (drop > 5) {
+      var dropError = threshold('voltage_drop_error_pct', 5);\n      var dropWarn = threshold('voltage_drop_warn_pct', 3);\n      if (drop > dropError) {
         push(issues, 'error', 'voltage_drop',
           'Падение напряжения на линии «' + (line.name || '?') + '» около ' +
           round1(drop) + '% (>5%). Увеличьте сечение или сократите длину.',
           null);
-      } else if (drop > 3) {
+      } else if (drop > dropWarn) {
         push(issues, 'warning', 'voltage_drop',
           'Падение напряжения на линии «' + (line.name || '?') + '» около ' +
           round1(drop) + '% — близко к пределу 5%. Проверьте сечение.',
@@ -905,6 +912,39 @@
           'Аппарат: ' + (d.name || d.id), d.id);
       }
     });
+  }
+
+  // Проверка баланса нагрузок по фазам. Выполняется только когда для
+  // каждой линии явно известна фаза; незаполненные назначения не угадываем.
+  function validatePhaseBalance(panel, issues) {
+    if (panel.phases !== 3 || !panel.lines || !panel.lines.length) return;
+    var totals = [0, 0, 0], assigned = 0;
+    panel.lines.forEach(function (line) {
+      var phase = Number(line.phase);
+      if (phase === 0 || phase === 1 || phase === 2) {
+        totals[phase] += line.power_w || 0;
+        assigned++;
+      }
+    });
+    if (assigned !== panel.lines.length) return;
+    var total = totals[0] + totals[1] + totals[2];
+    if (!total) return;
+    var average = total / 3;
+    var imbalance = (Math.max.apply(Math, totals) -
+      Math.min.apply(Math, totals)) / average * 100;
+    var warn = threshold('phase_imbalance_warn_pct', 15);
+    var error = threshold('phase_imbalance_error_pct', 25);
+    if (imbalance > error) {
+      push(issues, 'error', 'phase_imbalance',
+        'Перекос фаз около ' + round1(imbalance) +
+        '% превышает допустимый порог ' + error +
+        '%. Перераспределите однофазные нагрузки.', null);
+    } else if (imbalance > warn) {
+      push(issues, 'warning', 'phase_imbalance',
+        'Перекос фаз около ' + round1(imbalance) +
+        '% превышает рекомендуемый порог ' + warn +
+        '%. По возможности перераспределите нагрузки.', null);
+    }
   }
 
   // --- Правило 8: УЗИП требует аппарат перед ним ---
@@ -990,13 +1030,13 @@
       if (s.type === SOURCE_TYPES.GENERATOR) {
         var total = 0;
         (panel.lines || []).forEach(function (l) {
-          total += (l.power_w || 0) * (l.critical ? 1 : 0.4);
+          total += (l.power_w || 0) * (l.critical ? 1 : threshold('generator_coverage_factor', 0.4));
         });
         if (s.power_w && total > s.power_w * 0.8) {
           push(issues, 'warning', 'generator_power',
             'Мощность генератора ' + round1(s.power_w / 1000) + ' кВт мала для ' +
             'расчётной нагрузки ' + round1(total / 1000) + ' кВт (критические ' +
-            'линии считаются полностью, остальные с коэффициентом 0.4). ' +
+            'линии считаются полностью, остальные с коэффициентом ' + threshold('generator_coverage_factor', 0.4) + '). ' +
             'Оставьте критические линии или возьмите генератор мощнее.', null);
         }
       }
@@ -1054,7 +1094,7 @@
             'RDC-DD (ГОСТ IEC 61851-1).', null);
         } else {
           evLines.forEach(function (l) {
-            var needB = e.rules.min_breaker_a || 32;
+            var needB = Math.max(e.rules.min_breaker_a || 32, threshold('ev_min_breaker_a', 20));
             var needS = e.rules.min_cable_mm2 || 6;
             if (l.breaker_current && l.breaker_current < needB) {
               push(issues, 'error', 'ev_cable',
@@ -1104,7 +1144,7 @@
         'Занято ' + used + ' модулей при ёмкости щита ' +
         panel.capacity_modules + '. Превышение монтажного и теплового ' +
         'лимита НКУ (ГОСТ IEC 61439-1).', null);
-    } else if (used > 0 && panel.capacity_modules - used < 2) {
+    } else if (used > 0 && panel.capacity_modules - used < threshold('capacity_free_modules_min', 2)) {
       push(issues, 'warning', 'panel_capacity',
         'Осталось меньше 2 свободных модулей: запаса под расширение нет.', null);
     }
@@ -1142,7 +1182,7 @@
     validateSelectivity(panel.devices, issues);
     validateChain(panel.devices, issues);
     validateBuses(panel, issues);
-    validatePhases(panel, issues);
+    validatePhases(panel, issues);\n    validatePhaseBalance(panel, issues);
     validateSpd(panel.devices, issues);
     validateCapacity(panel, issues);
 

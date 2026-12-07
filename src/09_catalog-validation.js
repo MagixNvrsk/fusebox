@@ -55,7 +55,9 @@ function buildCatalogValidationInput(project){
    cable_mm2:Number(l.c)||null,length_m:Number(l.len)||0,
    breaker_id:null,breaker_current:breaker?breaker.inA:null,
    rcd_diff_current:rcd?rcd.ma:null,
-   rcd_rated_current:rcd?rcd.inA:null
+   rcd_rated_current:rcd?rcd.inA:null,
+   phase:breaker&&breaker.ph!=null?breaker.ph:
+    (l.phase==='auto'||l.phase==null?null:Number(l.phase))
   };
  });
  return {
