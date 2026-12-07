@@ -199,7 +199,7 @@ test('каталог моделей отдаёт устройства по то�
     'SB.byCategory(SB.categories.RCBO).some(x=>x.poles===2)]',
     ctx
   );
-  assert.deepEqual(Array.from(result), [true, true, true]);
+  assert.deepEqual(Array.from(result), [true, true, true, true]);
 });
 
 test('ширина выбранной модели учитывается при раскладке DIN-рейки', () => {
