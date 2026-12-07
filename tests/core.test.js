@@ -348,7 +348,7 @@ test('проверенные IEK UNION УЗО имеют подтверждён�
 test('проверенные IEK UNION трёхполюсные автоматы имеют точные артикулы и параметры', () => {
   const ctx = context();
   vm.runInContext(read('src/equipment-catalog.js'), ctx);
-  const ids = ['iek_union_c10_3p','iek_union_c16_3p','iek_union_c32_3p'];
+  const ids = ['iek_union_c10_3p','iek_union_c16_3p','iek_union_c20_3p','iek_union_c25_3p','iek_union_c32_3p','iek_union_c50_3p'];
   const result = vm.runInContext(
     'ids.map(id=>{const x=SB.getById(id);return [x.poles,x.rated_current,x.rated_voltage,x.trip_characteristic,x.breaking_capacity,x.width_modules,x.article,x.data_status,x.source_url.startsWith("https://www.iek.ru/")]})',
     Object.assign(ctx, { ids })
@@ -356,6 +356,9 @@ test('проверенные IEK UNION трёхполюсные автоматы
   assert.deepEqual(Array.from(result, row => Array.from(row)), [
     [3,10,400,'C',4.5,3,'UI-VA20-3-010-C','verified',true],
     [3,16,400,'C',4.5,3,'UI-VA20-3-016-C','verified',true],
-    [3,32,400,'C',4.5,3,'UI-VA20-3-032-C','verified',true]
+    [3,20,400,'C',4.5,3,'UI-VA20-3-020-C','verified',true],
+    [3,25,400,'C',4.5,3,'UI-VA20-3-025-C','verified',true],
+    [3,32,400,'C',4.5,3,'UI-VA20-3-032-C','verified',true],
+    [3,50,400,'C',4.5,3,'UI-VA20-3-050-C','verified',true]
   ]);
 });
