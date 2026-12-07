@@ -299,7 +299,7 @@ function buildWires(rows,items,itemTop){
  if(lastNIntro&&items[lastNIntro.id]){
   const it=items[lastNIntro.id], idx=poleIdx(lastNIntro,'N');
   const cx=termX(it,idx,termPoles(lastNIntro).length), cy=itemTop(it.ri)+MH;
-  const ny=feedY(rows.length-1,3), nx=NRX;
+  const ny=feedY(0,3), nx=NRX;
   seg([[cx,cy],[cx,cy+8],[nx,cy+8],[nx,ny]],WIREN,['B:BUS:N:IN',lastNIntro.id+':bot:'+idx],true);
   for(let ri=0;ri<rows.length;ri++){
    const heads=rows[ri].items.filter(x=>!x.dev.intro&&!x.dev.parent&&poleIdx(x.dev,'N')>=0);
