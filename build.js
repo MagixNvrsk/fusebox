@@ -22,6 +22,8 @@ try {
   fs.unlinkSync('.tmp_all.js');
 }
 
-fs.writeFileSync(OUT, head + body + '\n<script>\n' + js + '</script>\n</body>\n</html>\n');
+const html = head + body + '\n<script>\n' + js + '</script>\n</body>\n</html>\n';
+fs.writeFileSync(OUT, html);
+fs.writeFileSync(PAGES_OUT, html);
 const kb = (fs.statSync(OUT).size / 1024).toFixed(1);
 console.log('OK: ' + OUT + ' (' + kb + ' KiB)');
