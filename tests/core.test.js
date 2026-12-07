@@ -98,3 +98,21 @@ test('номинальный ток УЗО проверяется отдельн
   );
   assert.equal(issues.some(x => x.code === 'rcd_undercurrent'), true);
 });
+
+test('адаптер передаёт бытовую линию как 230 В и разделяет характеристики УЗО', () => {
+  const ctx = context();
+  vm.runInContext(read('src/03_data.js'), ctx);
+  vm.runInContext(read('src/equipment-catalog.js'), ctx);
+  vm.runInContext(read('src/global-rules-loader.js'), ctx);
+  vm.runInContext(read('src/04_calc.js'), ctx);
+  vm.runInContext(read('src/09_catalog-validation.js'), ctx);
+  const result = vm.runInContext(
+    'P={phases:3,rooms:[],lines:[{id:"l1",name:"Розетки",cat:"sock",w:2300,c:"2.5",len:10,rcd:30,room:"r1"}],' +
+    'built:{cap:24,devices:[{id:"main",kind:"in",inA:40,pole:4},{id:"diff",kind:"rcbo",inA:16,pole:2,ma:30,lineId:"l1"}]}};' +
+    'var input=buildCatalogValidationInput(P);' +
+    '[input.lines[0].three_phase,input.lines[0].breaker_current,input.lines[0].rcd_diff_current,' +
+    'input.lines[0].rcd_rated_current,SB.validateLayout(input).some(x=>x.code==="rcd_undercurrent")]',
+    ctx
+  );
+  assert.deepEqual(Array.from(result), [false, 16, 30, 16, false]);
+});

@@ -119,6 +119,20 @@ function renderBom(){
 function renderCheck(){
  const box=el('checkBox');
  const ck=crosscheck();
- if(!ck.length){box.innerHTML='<h2>Проверка проекта</h2><div class="ck i"><b>✔</b>Замечаний нет — конфигурация согласована.</div>';return;}
- box.innerHTML='<h2>Проверка проекта (Crosscheck)</h2>'+ck.map(([lv,t])=>`<div class="ck ${lv}"><b>${lv==='e'?'✕ ошибка':lv==='w'?'⚠ внимание':'i инфо'}</b><span>${t}</span></div>`).join('');
+ const advanced=typeof validateCatalogProject==='function'?validateCatalogProject():[];
+ if(!ck.length&&!advanced.length){
+  box.innerHTML='<h2>Проверка проекта</h2><div class="ck i"><b>✔</b>Замечаний нет.</div>';return;
+ }
+ let html='<h2>Проверка проекта</h2>';
+ if(ck.length){
+  html+='<h3>Базовые проверки</h3>'+ck.map(([lv,t])=>`<div class="ck ${lv}"><b>${lv==='e'?'✕ ошибка':lv==='w'?'⚠ внимание':'i инфо'}</b><span>${esc(t)}</span></div>`).join('');
+ }
+ if(advanced.length){
+  html+='<h3>Дополнительные проверки оборудования</h3>'+advanced.map(issue=>{
+   const lv=issue.severity==='error'?'e':issue.severity==='warning'?'w':'i';
+   const ref=SB.ruleReference(issue.code);
+   return `<div class="ck ${lv}"><b>${lv==='e'?'✕ ошибка':lv==='w'?'⚠ внимание':'i инфо'}</b><span>${esc(issue.message)}<small class="hint">${esc(ref)}</small></span></div>`;
+  }).join('');
+ }
+ box.innerHTML=html;
 }
