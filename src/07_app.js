@@ -216,14 +216,23 @@ function renderPhases(){
   html+=`<p>Однофазная сеть: суммарная расчётная мощность <b>${(tot/1000).toFixed(2)} кВт</b>, ток <b>${I.toFixed(1)} А</b>. Вводной автомат: <b>${P.built?P.built.devices.find(d=>d.kind==='in')?.inA||'—':'—'} А</b>.</p>`;
   html+=linesTable(null);
  }else{
-  const ph=[[],[],[]];
-  const seen=new Set();
-  if(P.built) for(const d of P.built.devices){ if(d.kind==='mcb'&&d.lineId){ const l=lineById(d.lineId); if(l&&!seen.has(l.id)){seen.add(l.id);ph[clampPhase(d.ph??0)].push(l);} } }
-  for(const l of P.lines) if(!seen.has(l.id)) ph[clampPhase(l.phase==='auto'?0:l.phase)].push(l);
+  const ph=[[],[],[]], seen=new Set();
+  if(P.built) for(const d of P.built.devices){
+   if((d.kind==='mcb'||d.kind==='rcbo')&&d.lineId){
+    const l=lineById(d.lineId); if(!l||seen.has(l.id))continue;
+    seen.add(l.id);
+    if(l.threePhase===true) ph.forEach(arr=>arr.push(l));
+    else ph[clampPhase(d.ph??0)].push(l);
+   }
+  }
+  for(const l of P.lines) if(!seen.has(l.id)){
+   if(l.threePhase===true)ph.forEach(arr=>arr.push(l));
+   else ph[clampPhase(l.phase==='auto'?0:l.phase)].push(l);
+  }
   const capK=P.kW/3;
   html+='<table><tr><th>Фаза</th><th>Мощность</th><th>Загрузка от 1/3 выделенной</th></tr>';
   ph.forEach((arr,i)=>{
-   const w=arr.reduce((s,l)=>s+l.w,0);
+   const w=arr.reduce((s,l)=>s+(l.threePhase===true?l.w/3:l.w),0);
    const pct=Math.round(w/(capK*1000)*100);
    html+=`<tr><td><span class="chip" style="background:${PH_COLORS[i]}22;color:${PH_COLORS[i]}">L${i+1}</span></td><td class="num">${(w/1000).toFixed(2)} кВт</td><td class="num">${pct}%</td></tr>`;
   });
@@ -233,16 +242,19 @@ function renderPhases(){
  box.innerHTML=html;
 }
 function linesTable(ph){
- const rows=P.lines.filter(l=>ph==null||true).filter(l=>{
-  if(ph==null) return true;
-  if(P.built){ const d=P.built.devices.find(x=>x.lineId===l.id); if(d) return clampPhase(d.ph??0)===ph; }
+ const rows=P.lines.filter(l=>{
+  if(ph==null)return true;
+  if(l.threePhase===true)return true;
+  if(P.built){ const d=P.built.devices.find(x=>x.lineId===l.id); if(d)return clampPhase(d.ph??0)===ph; }
   return clampPhase(l.phase==='auto'?0:l.phase)===ph;
  });
- if(!rows.length) return '<p class="hint">Нет линий на этой фазе</p>';
+ if(!rows.length)return '<p class="hint">Нет линий на этой фазе</p>';
  return '<table><tr><th>Линия</th><th>Помещение</th><th>Мощн., Вт</th><th>Автомат</th></tr>'+rows.map(l=>{
   const I=lineCurrent(l),b=pickBreaker(I)||63;
   const d=P.built?.devices.find(x=>x.lineId===l.id);
-  return `<tr><td>${esc(l.name)}</td><td>${esc(roomById(l.room)?.name||'')}</td><td class="num">${l.w}</td><td class="num">C${d?d.inA:b}</td></tr>`;
+  const power=l.threePhase===true?Math.round(l.w/3):l.w;
+  const breaker=d?(d.pole===3?'3P C'+d.inA:(d.pole===4?'4P C':'C')+d.inA):('C'+b);
+  return `<tr><td>${esc(l.name)}${l.threePhase===true?' <span class="hint">(3 фазы)</span>':''}</td><td>${esc(roomById(l.room)?.name||'')}</td><td class="num">${power}</td><td class="num">${breaker}</td></tr>`;
  }).join('')+'</table>';
 }
 
