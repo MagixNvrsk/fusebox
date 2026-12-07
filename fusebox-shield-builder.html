@@ -2667,7 +2667,7 @@ function buildWires(rows,items,itemTop){
    w+=`<path class="wire${cls}" data-t="${x.keys.join('|')}" ${dAttr} fill="none" stroke="${x.color}" stroke-width="${hot?3.2:1.7}" stroke-linejoin="round" opacity="${hot?0.98:match?0.12:0.92}"/>`;
   }
  }
- return {w,hotKeys};
+ return {w,hotKeys,wires};
 }
 /* --- перетаскивание модулей и трассировка клемм (pointer events) --- */
 /* --- перетаскивание модулей и трассировка клемм (pointer events) --- */
