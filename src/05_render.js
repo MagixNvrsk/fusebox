@@ -109,6 +109,10 @@ function renderMod(it,top,hotKeys){
  const tp=termPoles(d), n=tp.length;
  let s=`<g class="mod${d.intro?' intro':''}" data-id="${d.id}" data-x="${it.x}" data-w="${it.w}">`;
  s+=`<rect x="${x}" y="${y}" width="${w}" height="${MH}" rx="3" fill="${fill}" stroke="${stroke}" stroke-width="${selDev===d.id?2.4:1.3}"/>`;
+ const svgEntry=d.svgPath&&window.SB_SVG_CATALOG&&window.SB_SVG_CATALOG.find(v=>v.path===d.svgPath);
+ if(svgEntry){
+  s+=`<image href="${escSvg(svgEntry.path)}" x="${x+2}" y="${y+7}" width="${Math.max(1,w-4)}" height="${MH-14}" preserveAspectRatio="xMidYMid meet"/>`;
+ }
  for(let k=0;k<n;k++){
   const cx=termX(it,k,n), key=d.id+':top:'+k, hot=hotKeys&&hotKeys.has(key);
   s+=`<circle class="term" data-key="${key}" cx="${cx}" cy="${y}" r="3" fill="#39424e" stroke="${hot?'#f0a30a':'none'}" stroke-width="${hot?2.6:0}"/>`;
@@ -121,15 +125,15 @@ function renderMod(it,top,hotKeys){
  }
  const t1=(d.kind==='mcb'||d.kind==='rcbo'||d.kind==='in'||d.kind==='rin')?'C'+d.inA:(d.kind==='rcd'||d.kind==='pp')?d.inA+'А':'';
  const t2=(d.kind==='rcd'||d.kind==='rcbo'||d.kind==='pp')?d.ma+' мА':(d.kind==='cross')?P.kmSize+' мод.':(d.kind==='rin'||d.kind==='rp'||d.kind==='km')?(d.ph!=null?'L'+(d.ph+1):''):'';
- if(t1) s+=`<text x="${x+w/2}" y="${y+(n?24:16)}" font-size="11" font-weight="700" text-anchor="middle" fill="#1d2733">${t1}</text>`;
- if(t2) s+=`<text x="${x+w/2}" y="${y+(n?34:26)}" font-size="8" text-anchor="middle" fill="#66758a">${t2}</text>`;
+ if(t1&&!svgEntry) s+=`<text x="${x+w/2}" y="${y+(n?24:16)}" font-size="11" font-weight="700" text-anchor="middle" fill="#1d2733">${t1}</text>`;
+ if(t2&&!svgEntry) s+=`<text x="${x+w/2}" y="${y+(n?34:26)}" font-size="8" text-anchor="middle" fill="#66758a">${t2}</text>`;
  if(d.ph!=null&&d.ph!==''&&d.kind!=='cross'){
   const by=y+(n?40:32);
   s+=`<rect x="${x+w-11}" y="${by}" width="8" height="8" rx="2" fill="${PH_BADGE[d.ph]}"/>`;
   s+=`<text x="${x+w-7}" y="${by+6.4}" font-size="6.5" font-weight="700" text-anchor="middle" fill="#fff">${d.ph===0?'L1':d.ph===1?'L2':'L3'}</text>`;
  }
  const lbl=modLabel(d);
- if(lbl){
+ if(lbl&&!svgEntry){
   const t=lbl.length>22?lbl.slice(0,21)+'…':lbl;
   s+=`<text transform="translate(${x+w/2+4},${y+MH-16}) rotate(-90)" font-size="8" fill="#43506b">${escSvg(t)}</text>`;
  }

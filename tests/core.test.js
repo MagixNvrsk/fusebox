@@ -272,3 +272,11 @@ test('выбор SVG-чертежа не меняет электрические
   );
   assert.deepEqual(Array.from(result), ['svg/Автоматы/ABB_АВ_S201.svg', 16, 1, false]);
 });
+
+test('SVG-пути каталога указывают на существующие файлы', () => {
+  const ctx = context();
+  vm.runInContext(read('src/svg-catalog.js'), ctx);
+  const paths = vm.runInContext('window.SB_SVG_CATALOG.map(x=>x.path)', ctx);
+  assert.equal(paths.length, 1592);
+  assert.ok(paths.every(p => fs.existsSync(path.join(root, p))), 'all indexed SVG files must exist');
+});
