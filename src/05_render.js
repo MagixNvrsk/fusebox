@@ -476,8 +476,9 @@ function bindShieldDnD(){
  });
  svg.querySelectorAll('.mod').forEach(g=>{
   g.addEventListener('pointerdown',e=>{
-   if(e.button) return;
+   if(e.button||e.isPrimary===false) return;
    e.preventDefault();
+   const pointerId=e.pointerId;
    const dragId=g.dataset.id;
    let hover=null, ghost=null;
    const removePreview=()=>{
@@ -486,6 +487,7 @@ function bindShieldDnD(){
     hover=null;
    };
    const move=ev=>{
+    if(pointerId!==undefined&&ev.pointerId!==pointerId) return;
     const el=document.elementFromPoint?document.elementFromPoint(ev.clientX,ev.clientY):null;
     const gm=el&&el.closest?el.closest('.mod'):null;
     if(hover&&hover!==gm) hover.style.outline='';
@@ -517,7 +519,8 @@ function bindShieldDnD(){
     document.removeEventListener('pointercancel',cancel);
     removePreview();
    };
-   const up=()=>{
+   const up=ev=>{
+    if(pointerId!==undefined&&ev.pointerId!==pointerId) return;
     const target=hover;
     cleanup();
     if(target){
@@ -526,7 +529,10 @@ function bindShieldDnD(){
      if(from>=0&&to>=0&&from!==to){ arr.splice(to,0,arr.splice(from,1)[0]); renderShield(); save(); }
     }
    };
-   const cancel=()=>cleanup();
+   const cancel=ev=>{
+    if(pointerId!==undefined&&ev.pointerId!==pointerId) return;
+    cleanup();
+   };
    document.addEventListener('pointermove',move);
    document.addEventListener('pointerup',up);
    document.addEventListener('pointercancel',cancel);
