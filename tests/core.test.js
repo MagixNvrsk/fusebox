@@ -398,14 +398,12 @@ test('для трёхполюсного автомата конечной лин
   vm.runInContext(read('src/03_data.js'), ctx);
   vm.runInContext(read('src/equipment-catalog.js'), ctx);
   vm.runInContext(read('src/07_app.js'), ctx);
-  const ids = vm.runInContext('catalogModelsFor({kind:"mcb",pole:3}).map(x=>x.id)', ctx);
+  const models = vm.runInContext('catalogModelsFor({kind:"mcb",pole:3}).map(x=>[x.id,x.poles])', ctx);
+  const ids = Array.from(models, x => x[0]);
   const expected = [
     'iek_union_c10_3p','iek_union_c16_3p','iek_union_c20_3p',
     'iek_union_c25_3p','iek_union_c32_3p','iek_union_c50_3p'
   ];
   assert.ok(expected.every(id => Array.from(ids).includes(id)));
-  assert.ok(Array.from(ids).every(id => {
-    const model = SB.getById(id);
-    return model && model.poles === 3;
-  }));
+  assert.ok(Array.from(models).every(model => model[1] === 3));
 });
