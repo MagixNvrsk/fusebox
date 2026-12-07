@@ -113,7 +113,7 @@ function renderMod(it,top,hotKeys){
  if(d.kind==='cross'){fill='#eceff4';stroke='#b4bfce';}
  if(selDev===d.id){stroke='#2f6fed';}
  const tp=termPoles(d), n=tp.length;
- let s=`<g class="mod${d.intro?' intro':''}" data-id="${d.id}" data-x="${it.x}" data-w="${it.w}">`;
+ let s=`<g class="mod${d.intro?' intro':''}" data-id="${d.id}" data-x="${it.x}" data-y="${y}" data-w="${it.w}">`;
  s+=`<rect x="${x}" y="${y}" width="${w}" height="${MH}" rx="3" fill="${fill}" stroke="${stroke}" stroke-width="${selDev===d.id?2.4:1.3}"/>`;
  const svgEntry=d.svgPath&&window.SB_SVG_CATALOG&&window.SB_SVG_CATALOG.find(v=>v.path===d.svgPath);
  if(svgEntry){
@@ -479,47 +479,57 @@ function bindShieldDnD(){
    if(e.button) return;
    e.preventDefault();
    const dragId=g.dataset.id;
-   const src=P.built.devices.find(d=>d.id===dragId);
    let hover=null, ghost=null;
+   const removePreview=()=>{
+    if(ghost){ ghost.remove(); ghost=null; }
+    if(hover) hover.style.outline='';
+    hover=null;
+   };
    const move=ev=>{
-    /* призрак: контур места, куда встанет модуль (живой перерендер не делаем) */
-    const r=svg.getBoundingClientRect();
-    if(!ghost){
-     ghost=document.createElementNS('http://www.w3.org/2000/svg','rect');
-     ghost.setAttribute('fill','none');
-     ghost.setAttribute('stroke','#2f6fed');
-     ghost.setAttribute('stroke-dasharray','5 4');
-     ghost.setAttribute('pointer-events','none');
-     svg.appendChild(ghost);
-    }
-    const sw=src?devW(src):1;
-    const col=Math.max(0,Math.min(P.rowW-sw,Math.floor((ev.clientX-r.left-PAD)/MW)));
-    const row=Math.max(0,Math.min(P.rows-1,Math.floor((ev.clientY-r.top-34)/RAILH)));
-    const rowTop=PAD+row*RAILH+34;
-    ghost.setAttribute('x',String(PAD+col*MW+1.5));
-    ghost.setAttribute('y',String(rowTop));
-    ghost.setAttribute('width',String(sw*MW-3));
-    ghost.setAttribute('height',String(MH));
     const el=document.elementFromPoint?document.elementFromPoint(ev.clientX,ev.clientY):null;
     const gm=el&&el.closest?el.closest('.mod'):null;
     if(hover&&hover!==gm) hover.style.outline='';
-    hover=gm;
-    if(gm&&gm.dataset.id!==dragId) gm.style.outline='2px dashed #2f6fed';
+    hover=gm&&gm.dataset.id!==dragId?gm:null;
+    if(hover){
+     hover.style.outline='2px dashed #2f6fed';
+     /* Вертикальная метка показывает реальную точку вставки — перед целью.
+        Координаты берём из самой отрисованной группы, а не из указателя. */
+     if(!ghost){
+      ghost=document.createElementNS('http://www.w3.org/2000/svg','rect');
+      ghost.setAttribute('fill','#2f6fed');
+      ghost.setAttribute('fill-opacity','0.9');
+      ghost.setAttribute('pointer-events','none');
+      svg.appendChild(ghost);
+     }
+     const x=Number(hover.dataset.x), y=Number(hover.dataset.y);
+     ghost.setAttribute('x',String(PAD+x*MW-1.5));
+     ghost.setAttribute('y',String(y));
+     ghost.setAttribute('width','3');
+     ghost.setAttribute('height',String(MH));
+    }else if(ghost){
+     ghost.remove();
+     ghost=null;
+    }
    };
-   const up=()=>{
+   const cleanup=()=>{
     document.removeEventListener('pointermove',move);
     document.removeEventListener('pointerup',up);
-    if(ghost){ ghost.remove(); ghost=null; }
-    if(hover) hover.style.outline='';
-    if(hover&&hover.dataset.id!==dragId){
+    document.removeEventListener('pointercancel',cancel);
+    removePreview();
+   };
+   const up=()=>{
+    const target=hover;
+    cleanup();
+    if(target){
      const arr=P.built.devices;
-     const from=arr.findIndex(d=>d.id===dragId), to=arr.findIndex(d=>d.id===hover.dataset.id);
+     const from=arr.findIndex(d=>d.id===dragId), to=arr.findIndex(d=>d.id===target.dataset.id);
      if(from>=0&&to>=0&&from!==to){ arr.splice(to,0,arr.splice(from,1)[0]); renderShield(); save(); }
     }
-    hover=null;
    };
+   const cancel=()=>cleanup();
    document.addEventListener('pointermove',move);
    document.addEventListener('pointerup',up);
+   document.addEventListener('pointercancel',cancel);
   });
   g.addEventListener('click',()=>{ selDev=g.dataset.id; selTerm=null; renderShield(); renderProps(); });
  });
