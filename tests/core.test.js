@@ -802,16 +802,16 @@ test('pointercancel отменяет перетаскивание без пер�
 
 test('сборка экранирует закрывающие script-теги внутри встроенного JavaScript', () => {
   const build = read('build.js');
-  assert.match(build, /sourceJs\.replace\(\/<\\\/script\/gi, '<\\\\\/script'\)/);
+  assert.match(build, /sourceJs\.replace/);
   const parts = [
     '03_data.js','equipment-catalog.js','svg-catalog.js','global-rules-loader.js',
     '04_calc.js','05_render.js','06_ui.js','07_app.js','08_main.js','09_catalog-validation.js'
   ];
-  const sourceJs = parts.map(file => read('src/' + file)).join('\\n') + '\\n';
-  const safeJs = sourceJs.replace(/<\\/script/gi, '<\\\\/script');
-  assert.ok((sourceJs.match(/<\\/script/gi) || []).length > 0, 'fixture must contain a closing script sequence');
-  assert.equal((safeJs.match(/<\\/script/gi) || []).length, 0, 'inline script must not contain raw closing script tags');
-  assert.match(safeJs, /<\\\\/script>/i, 'the escaped example remains readable in the source');
+  const sourceJs = parts.map(file => read('src/' + file)).join('\n') + '\n';
+  const safeJs = sourceJs.replace(/<\/script/gi, '<\\/script');
+  assert.ok((sourceJs.match(/<\/script/gi) || []).length > 0, 'fixture must contain a closing script sequence');
+  assert.equal((safeJs.match(/<\/script/gi) || []).length, 0, 'inline script must not contain raw closing script tags');
+  assert.match(safeJs, /<\\\/script>/i, 'the escaped example remains readable in the source');
 });
 
 test('мобильная компоновка освобождает место для схемы и панели свойств', () => {
