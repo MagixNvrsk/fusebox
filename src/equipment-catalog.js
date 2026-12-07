@@ -837,7 +837,8 @@
       var drop = (line.three_phase ? 1.73 : 2) * 0.0175 * line.length_m *
                  iCalc / line.cable_mm2 / u * 100;
       var dropError = threshold('voltage_drop_error_pct', 5);
-      var dropWarn = threshold('voltage_drop_warn_pct', 3);\n      if (drop > dropError) {
+      var dropWarn = threshold('voltage_drop_warn_pct', 3);
+      if (drop > dropError) {
         push(issues, 'error', 'voltage_drop',
           'Падение напряжения на линии «' + (line.name || '?') + '» около ' +
           round1(drop) + '% (>5%). Увеличьте сечение или сократите длину.',
@@ -1184,7 +1185,8 @@
     validateSelectivity(panel.devices, issues);
     validateChain(panel.devices, issues);
     validateBuses(panel, issues);
-    validatePhases(panel, issues);\n    validatePhaseBalance(panel, issues);
+    validatePhases(panel, issues);
+    validatePhaseBalance(panel, issues);
     validateSpd(panel.devices, issues);
     validateCapacity(panel, issues);
 
