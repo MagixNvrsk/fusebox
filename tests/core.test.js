@@ -213,3 +213,31 @@ test('ширина выбранной модели учитывается при
   );
   assert.equal(width, 2);
 });
+
+test('SVG-чертежи назначены только существующим моделям', () => {
+  const ctx = context();
+  vm.runInContext(read('src/equipment-catalog.js'), ctx);
+  const paths = vm.runInContext(
+    '[SB.getById("abb_s201_c16").svg_path,SB.getById("abb_s203_c40").svg_path]',
+    ctx
+  );
+  assert.equal(paths[0], 'svg/Автоматы/ABB_AV_S201.svg');
+  assert.equal(paths[1], 'svg/Автоматы/ABB_AV_S203.svg');
+  assert.ok(fs.existsSync(path.join(root, paths[0])));
+  assert.ok(fs.existsSync(path.join(root, paths[1])));
+});
+
+test('выбор модели записывает её номинал и изготовителя в аппарат схемы', () => {
+  const ctx = context();
+  vm.runInContext(read('src/03_data.js'), ctx);
+  vm.runInContext(read('src/equipment-catalog.js'), ctx);
+  vm.runInContext(read('src/07_app.js'), ctx);
+  const result = vm.runInContext(
+    'P={built:{devices:[{id:"d1",kind:"mcb",pole:1,inA:10}]},autoBuilt:true};' +
+    'selDev="d1";renderShield=()=>{};renderProps=()=>{};refreshReports=()=>{};save=()=>{};' +
+    'window.setCatalogModel("abb_s201_c16");' +
+    '[P.built.devices[0].manufacturer,P.built.devices[0].inA,P.built.devices[0].catalogId,P.autoBuilt]',
+    ctx
+  );
+  assert.deepEqual(Array.from(result), ['ABB', 16, 'abb_s201_c16', false]);
+});
