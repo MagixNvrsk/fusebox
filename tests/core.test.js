@@ -241,3 +241,34 @@ test('выбор модели записывает её номинал и изг
   );
   assert.deepEqual(Array.from(result), ['ABB', 16, 'abb_s201_c16', false]);
 });
+
+test('SVG-библиотека содержит чертежи для ключевых категорий', () => {
+  const ctx = context();
+  vm.runInContext(read('src/svg-catalog.js'), ctx);
+  const result = vm.runInContext(
+    '[window.SB_SVG_CATALOG.length,' +
+    'window.SB_SVG_CATALOG.some(x=>x.category==="Автоматы"),' +
+    'window.SB_SVG_CATALOG.some(x=>x.category==="УЗО"),' +
+    'window.SB_SVG_CATALOG.some(x=>x.category==="УЗИП"),' +
+    'window.SB_SVG_CATALOG.every(x=>x.path.startsWith("svg/"))]',
+    ctx
+  );
+  assert.ok(result[0] > 1000);
+  assert.deepEqual(Array.from(result.slice(1)), [true, true, true, true]);
+});
+
+test('выбор SVG-чертежа не меняет электрические характеристики аппарата', () => {
+  const ctx = context();
+  vm.runInContext(read('src/03_data.js'), ctx);
+  vm.runInContext(read('src/equipment-catalog.js'), ctx);
+  vm.runInContext(read('src/svg-catalog.js'), ctx);
+  vm.runInContext(read('src/07_app.js'), ctx);
+  const result = vm.runInContext(
+    'P={built:{devices:[{id:"d1",kind:"mcb",pole:1,inA:16}]},autoBuilt:true};' +
+    'selDev="d1";renderShield=()=>{};renderProps=()=>{};save=()=>{};' +
+    'window.setDeviceSvg("svg/Автоматы/ABB_АВ_S201.svg");' +
+    '[P.built.devices[0].svgPath,P.built.devices[0].inA,P.built.devices[0].pole,P.autoBuilt]',
+    ctx
+  );
+  assert.deepEqual(Array.from(result), ['svg/Автоматы/ABB_АВ_S201.svg', 16, 1, false]);
+});

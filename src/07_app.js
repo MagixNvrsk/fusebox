@@ -61,6 +61,66 @@ window.setCatalogModel=id=>{
  P.autoBuilt=false;
  renderShield();renderProps();refreshReports();save();
 };
+const DEVICE_SVG_CATEGORIES={
+ in:['Автоматы'],rin:['Автоматы'],mcb:['Автоматы'],
+ rcd:['УЗО'],pp:['УЗО'],rcbo:['Дифавтоматы'],rn:['Реле'],
+ spd:['УЗИП'],km:['Контакторы'],rp:['Выключатели_нагрузки','Коммутационные_устройства'],
+ cross:['Распределительные_блоки'],busbar:['Шины'],accessory:['Аксессуары_щитов'],
+ ats:['Контроллеры']
+};
+function svgCandidatesFor(d){
+ const cats=DEVICE_SVG_CATEGORIES[d.kind]||[];
+ if(!window.SB_SVG_CATALOG||!cats.length)return [];
+ const all=window.SB_SVG_CATALOG.filter(x=>cats.includes(x.category));
+ const model=selectedCatalogModel(d);
+ if(model&&model.manufacturer){
+  const exact=all.filter(x=>String(x.manufacturer||'').toLowerCase().replace(/_/g,' ')===String(model.manufacturer).toLowerCase());
+  if(exact.length)return exact;
+ }
+ return all;
+}
+function svgOptionLabel(x){
+ return (x.manufacturer?x.manufacturer.replace(/_/g,' ')+' · ':'')+
+  (x.model||x.description||x.path.split('/').pop())+
+  (x.characteristics?' ['+x.characteristics+']':'');
+}
+window.setDeviceSvg=function(path){
+ const d=P.built&&P.built.devices.find(x=>x.id===selDev);if(!d)return;
+ const allowed=svgCandidatesFor(d);
+ if(path&&!allowed.some(x=>x.path===path)){toast('Чертёж не относится к категории этого аппарата');return;}
+ if(path)d.svgPath=path;else delete d.svgPath;
+ P.autoBuilt=false;renderShield();renderProps();save();
+};
+window.filterDeviceSvg=function(query){
+ const d=P.built&&P.built.devices.find(x=>x.id===selDev);if(!d)return;
+ const select=el('deviceSvgSelect');if(!select)return;
+ const q=String(query||'').toLowerCase().trim();
+ const rows=svgCandidatesFor(d).filter(x=>!q||[x.manufacturer,x.model,x.description,x.characteristics,x.path].join(' ').toLowerCase().includes(q));
+ const selected=d.svgPath||'';
+ const shown=rows.slice(0,80);
+ if(selected&&!shown.some(x=>x.path===selected)){
+  const current=svgCandidatesFor(d).find(x=>x.path===selected);if(current)shown.unshift(current);
+ }
+ select.innerHTML='<option value="">— без отдельного чертежа —</option>'+shown.map(x=>'<option value="'+esc(x.path)+'" '+(x.path===selected?'selected':'')+'>'+esc(svgOptionLabel(x))+'</option>').join('');
+ const status=el('deviceSvgCount');if(status)status.textContent=rows.length>80?'Найдено: '+rows.length+'. Показаны первые 80 — уточните поиск.':'Найдено: '+rows.length;
+};
+function deviceSvgField(d){
+ const cats=DEVICE_SVG_CATEGORIES[d.kind]||[];
+ if(!cats.length||!window.SB_SVG_CATALOG)return '';
+ const all=svgCandidatesFor(d),selected=d.svgPath||'';
+ const current=all.find(x=>x.path===selected);
+ const initial=all.slice(0,80);
+ if(current&&!initial.some(x=>x.path===selected))initial.unshift(current);
+ let html='<div class="fld"><label>Графический чертёж из SVG-библиотеки</label>'+
+  '<input type="search" placeholder="Поиск: производитель, серия, модель…" oninput="filterDeviceSvg(this.value)">'+
+  '<select id="deviceSvgSelect" size="5" style="height:auto;min-height:110px" onchange="setDeviceSvg(this.value)">'+
+  '<option value="">— без отдельного чертежа —</option>'+
+  initial.map(x=>'<option value="'+esc(x.path)+'" '+(x.path===selected?'selected':'')+'>'+esc(svgOptionLabel(x))+'</option>').join('')+
+  '</select><span class="hint" id="deviceSvgCount">В категории найдено: '+all.length+'. Выбор чертежа не меняет электрические характеристики аппарата.</span>';
+ if(current)html+='<img src="'+esc(current.path)+'" alt="'+esc(svgOptionLabel(current))+'" style="display:block;width:100%;max-width:230px;max-height:190px;object-fit:contain;background:#fff;border:1px solid #e1e6ee;border-radius:6px;padding:6px;margin-top:7px">';
+ html+='<span class="hint">Важно: графика из библиотеки может относиться к серии или похожему исполнению. Перед выпуском проекта сверьте точную модель с паспортом производителя.</span></div>';
+ return html;
+}
 function catalogModelField(d){
  const models=catalogModelsFor(d);
  const selected=d.catalogId||'';
@@ -100,6 +160,7 @@ function renderProps(){
  const rcds=P.built.devices.filter(x=>x.kind==='rcd');
  let html='<h4>'+(KND[d.kind]||'Аппарат')+'</h4>';
  html+=catalogModelField(d);
+ html+=deviceSvgField(d);
  if(isMc||isRcbo){
   html+=`<div class="fld"><label>Номинал, А</label><select onchange="setProp('inA',+this.value)">${BREAKERS.map(b=>`<option ${b===d.inA?'selected':''}>${b}</option>`).join('')}</select></div>`;
   if(P.lines.length) html+=`<div class="fld"><label>Подключённая линия</label><select onchange="setProp('lineId',this.value)"><option value="">— нет —</option>${P.lines.map(l=>`<option value="${l.id}" ${l.id===d.lineId?'selected':''}>${esc(l.name)}</option>`).join('')}</select></div>`;
