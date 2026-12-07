@@ -116,6 +116,18 @@ function renderBom(){
   html+=`<tr><td>${names[k]||k}</td><td class="num">${v.n}</td><td class="num">${pr[0]*v.n}</td><td class="num">${pr[1]*v.n}</td></tr>`; }
  html+=`<tr><th>Итого (ориентировочно)</th><th></th><th class="num">${sum0}</th><th class="num">${sum1}</th></tr></table>
  <p class="hint" style="margin-top:8px">Цены ориентировочные, для ориентира по бюджету. Кабель, щит, крепёж и монтажные работы не учтены.</p>`;
+ const selected=P.built.devices.filter(d=>d.catalogId&&selectedCatalogModel(d));
+ if(selected.length){
+  html+='<h3 style="margin-top:18px">Выбранные модели из каталога</h3><table><tr><th>Кол-во</th><th>Модель</th><th>Номинал</th><th>Модули</th></tr>';
+  selected.forEach(d=>{
+   const m=selectedCatalogModel(d);
+   const nominal=m.rated_current!=null?m.rated_current+' А':(m.diff_current!=null?m.diff_current+' мА':'—');
+   html+='<tr><td class="num">1</td><td>'+esc(m.name)+'</td><td>'+esc(nominal)+'</td><td class="num">'+esc(String(m.width_modules||'—'))+'</td></tr>';
+  });
+  html+='</table><p class="hint">Модели указаны по каталогу оборудования. Актуальные цены и наличие пока не привязаны к каталогу; итоговый диапазон выше остаётся ориентировочной оценкой по категориям.</p>';
+ }else{
+  html+='<p class="hint">Конкретные модели пока не выбраны. Их можно назначить, выбрав аппарат на схеме.</p>';
+ }
  box.innerHTML=html;
 }
 
