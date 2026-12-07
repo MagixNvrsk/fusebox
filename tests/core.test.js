@@ -526,3 +526,53 @@ test('перетаскивание не отделяет автомат от р�
   assert.equal(ids.filter(id=>id==='a').length,1);
   assert.equal(ids.filter(id=>id==='b').length,1);
 });
+
+
+test('многорядная разводка не заводит прямые участки проводов внутрь корпусов аппаратов', () => {
+  const ctx = context();
+  vm.runInContext(read('src/05_render.js'), ctx);
+  const result = vm.runInContext(`
+    P={phases:3,rowW:15,built:{devices:[
+      {id:'in',kind:'in',pole:4,intro:1},
+      {id:'r1',kind:'rcd',pole:4,inA:40,ma:30},
+      {id:'a1',kind:'mcb',pole:1,inA:16,ph:0,parent:'r1'},
+      {id:'a2',kind:'mcb',pole:1,inA:16,ph:1,parent:'r1'},
+      {id:'r2',kind:'rcd',pole:4,inA:40,ma:30},
+      {id:'b1',kind:'mcb',pole:1,inA:16,ph:2,parent:'r2'}
+    ]}};
+    const rows=[
+      {items:[
+        {dev:P.built.devices[0],x:0,w:4,ri:0},
+        {dev:P.built.devices[1],x:4,w:4,ri:0},
+        {dev:P.built.devices[2],x:8,w:1,ri:0}
+      ]},
+      {items:[
+        {dev:P.built.devices[3],x:0,w:1,ri:1},
+        {dev:P.built.devices[4],x:1,w:4,ri:1},
+        {dev:P.built.devices[5],x:5,w:1,ri:1}
+      ]}
+    ];
+    const items={}; rows.forEach(row=>row.items.forEach(x=>items[x.dev.id]=x));
+    const routed=buildWires(rows,items,ri=>PAD+ri*RAILH+34).wires;
+    const bands=rows.flatMap((row,ri)=>row.items.map(it=>({
+      id:it.dev.id,x0:PAD+it.x*MW,x1:PAD+(it.x+it.w)*MW-3,
+      y0:PAD+ri*RAILH+34,y1:PAD+ri*RAILH+34+MH
+    })));
+    const hits=[];
+    for(const wire of routed) for(let i=0;i<wire.pts.length-1;i++){
+      const a=wire.pts[i],b=wire.pts[i+1];
+      for(const box of bands){
+        const insideX=x=>x>box.x0+0.5&&x<box.x1-0.5;
+        const insideY=y=>y>box.y0+0.5&&y<box.y1-0.5;
+        if(Math.abs(a[1]-b[1])<0.01&&insideY(a[1])&&
+           Math.max(Math.min(a[0],b[0]),box.x0)<Math.min(Math.max(a[0],b[0]),box.x1))
+          hits.push({device:box.id,segment:[a,b]});
+        if(Math.abs(a[0]-b[0])<0.01&&insideX(a[0])&&
+           Math.max(Math.min(a[1],b[1]),box.y0)<Math.min(Math.max(a[1],b[1]),box.y1))
+          hits.push({device:box.id,segment:[a,b]});
+      }
+    }
+    hits
+  `,ctx);
+  assert.deepEqual(Array.from(result), [], 'wire segments must remain outside device bodies');
+});
