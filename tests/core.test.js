@@ -992,3 +992,23 @@ test('адаптер передаёт выбранную модель автом
   );
   assert.deepEqual(Array.from(result), ['iek_va47_c16_1p', 16, true]);
 });
+
+
+test('список моделей сначала показывает проверенные записи и сортирует их по номиналу', () => {
+  const ctx = context();
+  vm.runInContext(read('src/07_app.js'), ctx);
+  vm.runInContext(`
+    SB={
+      categories:{GROUP_BREAKER:'group_breaker',MAIN_BREAKER:'main_breaker'},
+      byCategory(category){
+        return category==='group_breaker'?[
+          {id:'u32',poles:1,rated_current:32,data_status:'unverified',name:'U32'},
+          {id:'v20',poles:1,rated_current:20,data_status:'verified',name:'V20'},
+          {id:'v10',poles:1,rated_current:10,data_status:'verified',name:'V10'}
+        ]:[];
+      }
+    };
+  `,ctx);
+  const ids=vm.runInContext('catalogModelsFor({kind:"mcb",pole:1}).map(x=>x.id)',ctx);
+  assert.deepEqual(Array.from(ids),['v10','v20','u32']);
+});
