@@ -1066,3 +1066,22 @@ test('адаптер передаёт реальные характеристи�
  `,ctx);
  assert.deepEqual(Array.from(result),['A',40,30,'iek_vd1_40_30a','A','iek_va47_c16_1p',16,1,0]);
 });
+
+
+test('адаптер передаёт тип AC выбранного УЗО и запускает профильное предупреждение', () => {
+ const ctx=context();
+ vm.runInContext(read('src/03_data.js'),ctx);
+ vm.runInContext(read('src/equipment-catalog.js'),ctx);
+ vm.runInContext(read('src/04_calc.js'),ctx);
+ vm.runInContext(read('src/09_catalog-validation.js'),ctx);
+ const result=vm.runInContext(`
+  P={phases:3,rooms:[],lines:[{id:'l1',name:'Трёхфазная нагрузка',cat:'power',w:11000,c:'6',len:10,rcd:30,threePhase:true}],
+   built:{cap:24,devices:[
+    {id:'r',kind:'rcd',inA:40,ma:30,pole:4,catalogId:'iek_union_vd1_40_30_ac_4p'},
+    {id:'a1',kind:'mcb',pole:3,inA:16,lineId:'l1',parent:'r'}
+   ]}};
+  [buildCatalogValidationInput(P).lines[0].rcd_type,
+   validateCatalogProject(P).filter(x=>x.code==='rcd_type_ac').length]
+ `,ctx);
+ assert.deepEqual(Array.from(result),['AC',1]);
+});
