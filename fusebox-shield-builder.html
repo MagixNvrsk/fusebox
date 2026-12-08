@@ -3448,10 +3448,18 @@ function buildCatalogValidationInput(project){
  const devices=raw.map(d=>{
   const category=categoryByKind[d.kind];
   if(!category) return null;
+  const model=d.catalogId&&SB.getById?SB.getById(d.catalogId):null;
   return {
-   id:d.id, category, name:d.label||d.srcName||d.kind,
-   rated_current:d.inA||null, poles:d.pole||1,
-   width_modules:devW(d), diff_current:d.ma||null,
+   id:d.id, catalog_id:model?model.id:null, category,
+   name:model?model.name:(d.label||d.srcName||d.kind),
+   manufacturer:model?model.manufacturer:null,
+   rated_current:model&&model.rated_current!=null?model.rated_current:(d.inA||null),
+   poles:model&&model.poles!=null?model.poles:(d.pole||1),
+   width_modules:model&&model.width_modules!=null?model.width_modules:devW(d),
+   diff_current:model&&model.diff_current!=null?model.diff_current:(d.ma||null),
+   diff_type:model?model.diff_type:null,
+   trip_characteristic:model?model.trip_characteristic:null,
+   breaking_capacity:model?model.breaking_capacity:null,
    rules:d.kind==='pp'?{fire_rcd:true}:{}
   };
  }).filter(Boolean);
@@ -3491,8 +3499,9 @@ function buildCatalogValidationInput(project){
    // характеристики, а не только номинал из упрощённой модели аппарата.
    breaker_id:breaker&&breaker.catalogId?breaker.catalogId:null,
    breaker_current:breaker?breaker.inA:null,
-   rcd_diff_current:rcd?rcd.ma:null,
-   rcd_rated_current:rcd?rcd.inA:null,
+   rcd_diff_current:rcd?(function(){const m=rcd.catalogId&&SB.getById?SB.getById(rcd.catalogId):null;return m&&m.diff_current!=null?m.diff_current:rcd.ma;}()):null,
+   rcd_rated_current:rcd?(function(){const m=rcd.catalogId&&SB.getById?SB.getById(rcd.catalogId):null;return m&&m.rated_current!=null?m.rated_current:rcd.inA;}()):null,
+   rcd_type:rcd?(function(){const m=rcd.catalogId&&SB.getById?SB.getById(rcd.catalogId):null;return m?m.diff_type:null;}()):null,
    phase:breaker&&breaker.ph!=null?breaker.ph:
     (l.phase==='auto'||l.phase==null?null:Number(l.phase))
   };
