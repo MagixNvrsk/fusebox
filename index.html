@@ -3110,7 +3110,7 @@ function breakerRecommendationField(device){
  }
  if(result.models.length){
   html+='<div class="hint" style="margin-top:6px">Проверенные записи каталога, удовлетворяющие указанному фильтру:</div><ul style="margin:5px 0 0;padding-left:18px">'+
-   result.models.map(m=>'<li>'+esc(m.manufacturer+' '+m.name)+' — '+m.rated_current+' А'+(m.trip_characteristic?' '+m.trip_characteristic:'')+'</li>').join('')+'</ul>';
+   result.models.map(m=>'<li>'+esc(m.manufacturer+' '+m.name)+' — '+m.rated_current+' А'+(m.trip_characteristic?' '+m.trip_characteristic:'')+' <button class="btn" type="button" onclick="setCatalogModel(\''+esc(m.id)+'\')">Выбрать модель</button></li>').join('')+'</ul>';
  }else{
   html+='<p class="hint">'+esc(result.reason||'Подходящие модели не найдены')+'. Не выбирайте автомат по этому списку вслепую.</p>';
  }
