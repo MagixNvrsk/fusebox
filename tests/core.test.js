@@ -846,3 +846,51 @@ test('мобильная компоновка освобождает место 
   assert.match(css, /\.shield-wrap\{max-height:70vh;padding:8px/);
   assert.match(css, /@media\s*\(min-width:\s*761px\)\s*and\s*\(max-width:\s*1100px\)/);
 });
+
+
+test('смешанная группа под 4P УЗО сохраняет отдельные 3P и однофазные автоматы с фазами', () => {
+  const ctx = context();
+  vm.runInContext(read('src/03_data.js'), ctx);
+  vm.runInContext(read('src/04_calc.js'), ctx);
+  const result = vm.runInContext(
+    'P={phases:3,kW:30,rowW:36,rows:2,inPoles:4,kmSize:0,rn:0,spd:false,pp:false,sources:[],rooms:[],' +
+    'lines:[' +
+    '{id:"l3",name:"Трёхфазная нагрузка",w:11000,c:"6",len:10,rcd:30,threePhase:true},' +
+    '{id:"l1",name:"Фаза L1",w:3680,c:"2.5",len:10,rcd:30,phase:0},' +
+    '{id:"l2",name:"Фаза L2",w:3680,c:"2.5",len:10,rcd:30,phase:1},' +
+    '{id:"l4",name:"Фаза L3",w:3680,c:"2.5",len:10,rcd:30,phase:2}]};' +
+    'assemble(); ({rcd:P.built.devices.filter(d=>d.kind==="rcd").map(d=>[d.pole,d.inA]),' +
+    'children:P.built.devices.filter(d=>d.parent).map(d=>[d.lineId,d.kind,d.pole,d.ph]),' +
+    'errors:crosscheck().filter(x=>x[0]==="e")})',
+    ctx
+  );
+  assert.deepEqual(Array.from(result.rcd, x => Array.from(x)), [[4,40]]);
+  assert.deepEqual(
+    Array.from(result.children, x => Array.from(x)).sort((a,b)=>a[0].localeCompare(b[0])),
+    [['l1','mcb',1,0],['l2','mcb',1,1],['l3','mcb',3,null],['l4','mcb',1,2]]
+  );
+  assert.deepEqual(Array.from(result.errors), []);
+});
+
+test('проверка выявляет неправильные полюса и неназначенную фазу в смешанной группе', () => {
+  const ctx = context();
+  vm.runInContext(read('src/03_data.js'), ctx);
+  vm.runInContext(read('src/04_calc.js'), ctx);
+  const errors = vm.runInContext(
+    'P={phases:3,rooms:[],lines:[' +
+    '{id:"l3",name:"Трёхфазная нагрузка",threePhase:true,w:11000,c:"6"},' +
+    '{id:"l1",name:"Однофазная линия",w:2300,c:"2.5"}],' +
+    'built:{cap:36,used:8,devices:[' +
+    '{id:"r",kind:"rcd",pole:2,inA:40,ma:30},' +
+    '{id:"a3",kind:"mcb",pole:1,inA:16,lineId:"l3",parent:"r",ph:0},' +
+    '{id:"a1",kind:"mcb",pole:1,inA:16,lineId:"l1",parent:"r",ph:null}]}};' +
+    'crosscheck().filter(x=>x[0]==="e").map(x=>x[1])',
+    ctx
+  );
+  const messages = Array.from(errors);
+  assert.equal(messages.length, 4);
+  assert.ok(messages.some(x => x.includes('должно быть четырёхполюсным')));
+  assert.ok(messages.some(x => x.includes('трёхфазной линии нужен автомат 3P')));
+  assert.ok(messages.some(x => x.includes('не должен быть закреплён за одной фазой')));
+  assert.ok(messages.some(x => x.includes('нужно назначить фазу')));
+});
