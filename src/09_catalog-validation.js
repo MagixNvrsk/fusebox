@@ -50,6 +50,8 @@ function buildCatalogValidationInput(project){
   const breaker=raw.find(d=>d.lineId===l.id&&(d.kind==='mcb'||d.kind==='rcbo'));
   const rcd=breaker?(breaker.kind==='rcbo'?breaker:
    (breaker.parent?raw.find(d=>d.id===breaker.parent&&d.kind==='rcd'):null)):null;
+  const breakerModel=breaker&&breaker.catalogId&&SB.getById?SB.getById(breaker.catalogId):null;
+  const rcdModel=rcd&&rcd.catalogId&&SB.getById?SB.getById(rcd.catalogId):null;
   const room=(p.rooms||[]).find(r=>r.id===l.room);
   let kind='power';
   if(room&&room.wet) kind='wet';
@@ -63,11 +65,11 @@ function buildCatalogValidationInput(project){
    cable_mm2:Number(l.c)||null,length_m:Number(l.len)||0,
    // Передаём ID выбранной модели: валидатор должен проверять её реальные
    // характеристики, а не только номинал из упрощённой модели аппарата.
-   breaker_id:breaker&&breaker.catalogId?breaker.catalogId:null,
-   breaker_current:breaker?breaker.inA:null,
-   rcd_diff_current:rcd?(function(){const m=rcd.catalogId&&SB.getById?SB.getById(rcd.catalogId):null;return m&&m.diff_current!=null?m.diff_current:rcd.ma;}()):null,
-   rcd_rated_current:rcd?(function(){const m=rcd.catalogId&&SB.getById?SB.getById(rcd.catalogId):null;return m&&m.rated_current!=null?m.rated_current:rcd.inA;}()):null,
-   rcd_type:rcd?(function(){const m=rcd.catalogId&&SB.getById?SB.getById(rcd.catalogId):null;return m?m.diff_type:null;}()):null,
+   breaker_id:breakerModel?breakerModel.id:null,
+   breaker_current:breakerModel&&breakerModel.rated_current!=null?breakerModel.rated_current:(breaker?breaker.inA:null),
+   rcd_diff_current:rcd?(rcdModel&&rcdModel.diff_current!=null?rcdModel.diff_current:rcd.ma):null,
+   rcd_rated_current:rcd?(rcdModel&&rcdModel.rated_current!=null?rcdModel.rated_current:rcd.inA):null,
+   rcd_type:rcd?(rcdModel?rcdModel.diff_type:null):null,
    phase:breaker&&breaker.ph!=null?breaker.ph:
     (l.phase==='auto'||l.phase==null?null:Number(l.phase))
   };
