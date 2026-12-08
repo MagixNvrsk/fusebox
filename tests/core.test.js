@@ -1142,3 +1142,35 @@ test('при вводном автомате 4P входная N проходи�
  assert.ok(downstream);
  assert.ok(downstream.keys.includes('main4p:bot:3'));
 });
+
+
+test('выходная N дифавтомата имеет собственную шину и не объединяется с N-входом', () => {
+ const ctx=context();
+ vm.runInContext(read('src/05_render.js'),ctx);
+ const result=vm.runInContext(`
+  P={phases:3,rowW:24,built:{devices:[
+   {id:'in',kind:'in',pole:4,intro:1},
+   {id:'rcbo1',kind:'rcbo',pole:2,inA:16,ma:30,ph:0},
+   {id:'r1',kind:'rcd',pole:4,inA:40,ma:30},
+   {id:'a1',kind:'mcb',pole:1,inA:16,ph:1,parent:'r1'}
+  ]}};
+  const row={items:[
+   {dev:P.built.devices[0],x:0,w:4,ri:0},
+   {dev:P.built.devices[1],x:4,w:2,ri:0},
+   {dev:P.built.devices[2],x:6,w:4,ri:0},
+   {dev:P.built.devices[3],x:10,w:1,ri:0}
+  ]};
+  const items={};row.items.forEach(x=>items[x.dev.id]=x);
+  buildWires([row],items,()=>PAD+34).wires;
+ `,ctx);
+ const incoming=Array.from(result).filter(w=>w.keys.includes('B:BUS:N:IN'));
+ const outgoing=Array.from(result).find(w=>w.keys.includes('B:BUS:N:OUT:rcbo1'));
+ assert.ok(incoming.some(w=>w.keys.includes('rcbo1:top:1')),
+  'incoming N must reach the RCBO upper neutral terminal');
+ assert.ok(outgoing,'the RCBO must have its own outgoing neutral bus');
+ assert.ok(outgoing.keys.includes('rcbo1:bot:1'));
+ assert.ok(!outgoing.keys.includes('B:BUS:N:IN'),
+  'the RCBO output must not share the incoming N bus key');
+ assert.ok(!outgoing.keys.includes('B:BUS:N:OUT:r1'),
+  'the RCBO output must not share another RCD output bus');
+});
