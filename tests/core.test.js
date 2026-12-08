@@ -1263,3 +1263,48 @@ test('валидатор не предупреждает, если номина�
   `,ctx);
   assert.equal(Array.from(issues).filter(x=>x.code==='rcd_upstream_overcurrent').length,0);
 });
+
+
+// Проверка селективности должна проходить по каждой групповой ветви.
+test('проверка селективности отдельно оценивает каждую групповую ветвь', () => {
+  const ctx = context();
+  vm.runInContext(read('src/equipment-catalog.js'), ctx);
+  const result = vm.runInContext(
+    'SB.validateLayout({phases:1,devices:[' +
+    '{id:"main",category:SB.categories.MAIN_BREAKER,rated_current:63},' +
+    '{id:"small",category:SB.categories.GROUP_BREAKER,rated_current:16},' +
+    '{id:"large",category:SB.categories.GROUP_BREAKER,rated_current:80}],lines:[]})' +
+    '.filter(x=>x.code==="selectivity").map(x=>[x.device_id,x.severity])',
+    ctx
+  );
+  assert.deepEqual(Array.from(result, x => Array.from(x)), [
+    ['small','warning'], ['large','error']
+  ]);
+});
+
+test('при нескольких вводных автоматах валидатор не угадывает вышестоящую пару', () => {
+  const ctx = context();
+  vm.runInContext(read('src/equipment-catalog.js'), ctx);
+  const result = vm.runInContext(
+    'SB.validateLayout({phases:3,devices:[' +
+    '{id:"main1",category:SB.categories.MAIN_BREAKER,rated_current:63},' +
+    '{id:"main2",category:SB.categories.MAIN_BREAKER,rated_current:40},' +
+    '{id:"group",category:SB.categories.GROUP_BREAKER,rated_current:16}],lines:[]})' +
+    '.filter(x=>x.code==="selectivity_upstream_ambiguous").map(x=>x.device_id)',
+    ctx
+  );
+  assert.deepEqual(Array.from(result), ['group']);
+});
+
+test('проверка селективности сообщает об отсутствующем номинале аппарата', () => {
+  const ctx = context();
+  vm.runInContext(read('src/equipment-catalog.js'), ctx);
+  const result = vm.runInContext(
+    'SB.validateLayout({phases:1,devices:[' +
+    '{id:"main",category:SB.categories.MAIN_BREAKER,rated_current:63},' +
+    '{id:"group",category:SB.categories.GROUP_BREAKER,rated_current:null}],lines:[]})' +
+    '.filter(x=>x.code==="selectivity_data_missing").map(x=>x.device_id)',
+    ctx
+  );
+  assert.deepEqual(Array.from(result), ['group']);
+});
