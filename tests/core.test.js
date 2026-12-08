@@ -983,7 +983,7 @@ test('адаптер передаёт выбранную модель автом
   vm.runInContext(read('src/04_calc.js'), ctx);
   vm.runInContext(read('src/09_catalog-validation.js'), ctx);
   const result = vm.runInContext(
-    'P={phases:1,rooms:[],lines:[{id:"l1",name:"Проверочная линия",cat:"light",w:300,c:"1.5",len:10,rcd:30,room:"r1"}],' +
+    'P={phases:1,rooms:[],lines:[{id:"l1",name:"Проверочная линия",cat:"light",w:300,c:"1.0",len:10,rcd:30,room:"r1"}],' +
     'built:{cap:24,devices:[{id:"main",kind:"in",inA:40,pole:2},{id:"a1",kind:"mcb",pole:1,inA:16,lineId:"l1",catalogId:"iek_va47_c16_1p"}]}};' +
     'var input=buildCatalogValidationInput(P);' +
     '[input.lines[0].breaker_id,SB.getById(input.lines[0].breaker_id).rated_current,' +
