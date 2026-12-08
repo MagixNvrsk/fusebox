@@ -992,7 +992,7 @@
     if (!dev) return -1;
     var i = CHAIN_ORDER.indexOf(dev.category);
     if (dev.category === CATEGORY.RCD && dev.diff_current &&
-        dev.diff_current <= 100 && !dev.rules.fire_rcd) {
+        dev.diff_current <= 100 && !(dev.rules || {}).fire_rcd) {
       i = CHAIN_ORDER.indexOf(CATEGORY.RCBO); // обычное УЗО — не противопожарное
     }
     return i;
