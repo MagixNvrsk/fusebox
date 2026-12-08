@@ -52,6 +52,50 @@ function catalogModelsFor(d){
    String(a.name||'').localeCompare(String(b.name||''));
  });
 }
+/* --- предварительный shortlist автоматов для выбранной линии ---
+ * Это фильтр каталога, а не автоматический выбор защиты. Токовая таблица
+ * каталога предполагает ограниченные условия прокладки и требует проверки.
+ */
+function breakerRecommendationsForLine(line, pole){
+ if(!line||typeof SB==='undefined'||!SB.tables)return {models:[],reason:'Нет данных каталога'};
+ const current=typeof lineCurrent==='function'?Number(lineCurrent(line)):NaN;
+ if(!Number.isFinite(current)||current<=0)return {models:[],reason:'Не удалось рассчитать ток нагрузки'};
+ const section=Number(line.c);
+ if(!Number.isFinite(section)||section<=0)return {models:[],reason:'Не задано сечение кабеля'};
+ const allowed=SB.tables.allowedCurrent[String(section)];
+ if(!Number.isFinite(Number(allowed)))return {models:[],reason:'Для этого сечения нет токового ограничения в таблице каталога'};
+ const minimum=current*1.15;
+ const candidates=catalogModelsFor({kind:'mcb',pole:Number(pole)});
+ const verified=candidates.filter(m=>{
+  const nominal=Number(m.rated_current);
+  const minSection=SB.tables.minSection[String(nominal)];
+  return m.data_status==='verified'&&Number.isFinite(nominal)&&
+   nominal>=minimum&&nominal<=Number(allowed)&&
+   Number.isFinite(Number(minSection))&&section>=Number(minSection);
+ }).sort((x,y)=>Number(x.rated_current)-Number(y.rated_current));
+ return {current,minimum,allowed,section,models:verified,
+  unverified:candidates.filter(m=>m.data_status!=='verified').length,
+  reason:verified.length?'':'Нет проверенной модели, одновременно проходящей фильтр тока, сечения и числа полюсов'};
+}
+function breakerRecommendationField(device){
+ if(!device||device.kind!=='mcb'||!device.lineId)return '';
+ const line=lineById(device.lineId);if(!line)return '';
+ const pole=line.threePhase===true?3:1;
+ const result=breakerRecommendationsForLine(line,pole);
+ let html='<div class="fld"><label>Предварительный подбор автомата для линии</label>';
+ if(result.current!=null){
+  html+='<div class="hint">Расчётный ток: <b>'+result.current.toFixed(1)+' А</b>; ориентир с запасом 15%: '+result.minimum.toFixed(1)+' А; ограничение таблицы для кабеля '+result.section+' мм²: '+result.allowed+' А; полюса: '+pole+'P.</div>';
+ }
+ if(result.models.length){
+  html+='<div class="hint" style="margin-top:6px">Проверенные записи каталога, удовлетворяющие указанному фильтру:</div><ul style="margin:5px 0 0;padding-left:18px">'+
+   result.models.map(m=>'<li>'+esc(m.manufacturer+' '+m.name)+' — '+m.rated_current+' А'+(m.trip_characteristic?' '+m.trip_characteristic:'')+'</li>').join('')+'</ul>';
+ }else{
+  html+='<p class="hint">'+esc(result.reason||'Подходящие модели не найдены')+'. Не выбирайте автомат по этому списку вслепую.</p>';
+ }
+ if(result.unverified)html+='<p class="hint">Неподтверждённых записей в категории: '+result.unverified+' — они не включены в рекомендации.</p>';
+ html+='<p class="hint">Фильтр использует упрощённую таблицу каталога. Он не учитывает способ прокладки, материал и тип изоляции, температуру, группировку кабелей, петлю короткого замыкания, пусковые токи и селективность. Это предварительный список, не проектное решение.</p></div>';
+ return html;
+}
 function selectedCatalogModel(d){
  return d&&d.catalogId&&typeof SB!=='undefined'&&SB.getById?SB.getById(d.catalogId):null;
 }
@@ -178,6 +222,7 @@ function renderProps(){
  if(!d){selDev=null;box.innerHTML='';return;}
  const isMc=d.kind==='mcb', isRcd=d.kind==='rcd', isRcbo=d.kind==='rcbo';
  const rcds=P.built.devices.filter(x=>x.kind==='rcd');
+ html+=breakerRecommendationField(d);
  let html='<h4>'+(KND[d.kind]||'Аппарат')+'</h4>';
  html+=catalogModelField(d);
  html+=deviceSvgField(d);
