@@ -1308,3 +1308,43 @@ test('проверка селективности сообщает об отсу
   );
   assert.deepEqual(Array.from(result), ['group']);
 });
+
+
+test('неназначенная однофазная клемма в трёхфазном щите не маскируется под L1', () => {
+  const ctx = context();
+  vm.runInContext(read('src/05_render.js'), ctx);
+  const result = vm.runInContext(
+    'P={phases:3}; var d={id:"a1",kind:"mcb",pole:1,ph:null};' +
+    '[termPoles(d),poleIdx(d,"L1"),poleIdx(d,"L2"),devPoleName(d)]',
+    ctx
+  );
+  assert.deepEqual(Array.from(result[0]), ['?']);
+  assert.equal(result[1], -1);
+  assert.equal(result[2], -1);
+  assert.equal(result[3], null);
+});
+
+test('двухполюсный аппарат без назначения фазы сохраняет N, но не подключается к L1', () => {
+  const ctx = context();
+  vm.runInContext(read('src/05_render.js'), ctx);
+  const result = vm.runInContext(
+    'P={phases:3}; var d={id:"a1",kind:"mcb",pole:2,ph:null};' +
+    '[termPoles(d),poleIdx(d,"L1"),poleIdx(d,"N")]',
+    ctx
+  );
+  assert.deepEqual(Array.from(result[0]), ['?','N']);
+  assert.equal(result[1], -1);
+  assert.equal(result[2], 1);
+});
+
+test('однофазный щит сохраняет подключение L1 по умолчанию', () => {
+  const ctx = context();
+  vm.runInContext(read('src/05_render.js'), ctx);
+  const result = vm.runInContext(
+    'P={phases:1}; var d={id:"a1",kind:"mcb",pole:1};' +
+    '[termPoles(d),poleIdx(d,"L1")]',
+    ctx
+  );
+  assert.deepEqual(Array.from(result[0]), ['L1']);
+  assert.equal(result[1], 0);
+});
