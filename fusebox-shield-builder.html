@@ -2978,11 +2978,23 @@ function catalogModelsFor(d){
  if(!category)return [];
  const poles=d.pole==null?0:Number(d.pole);
  const exact=SB.byCategory(category).filter(x=>Number(x.poles||0)===poles);
+ let models=exact;
  if(d.kind==='mcb'&&Number(d.pole||0)===3){
   const threePole=SB.byCategory(SB.categories.MAIN_BREAKER).filter(x=>Number(x.poles||0)===3);
-  return [...exact,...threePole];
+  models=[...exact,...threePole];
  }
- return exact;
+ // Сначала показываем модели с подтверждёнными данными, затем —
+ // по возрастанию номинала. Это помогает сравнить варианты, но не
+ // выбирает аппарат автоматически и не заменяет расчёт защиты.
+ return models.slice().sort((a,b)=>{
+  const verified=(b.data_status==='verified'?1:0)-(a.data_status==='verified'?1:0);
+  if(verified)return verified;
+  const ai=Number(a.rated_current),bi=Number(b.rated_current);
+  if(Number.isFinite(ai)&&Number.isFinite(bi)&&ai!==bi)return ai-bi;
+  if(Number.isFinite(ai)!==Number.isFinite(bi))return Number.isFinite(ai)?-1:1;
+  return String(a.manufacturer||'').localeCompare(String(b.manufacturer||''))||
+   String(a.name||'').localeCompare(String(b.name||''));
+ });
 }
 function selectedCatalogModel(d){
  return d&&d.catalogId&&typeof SB!=='undefined'&&SB.getById?SB.getById(d.catalogId):null;
