@@ -1501,20 +1501,40 @@ const lineById=id=>P.lines.find(l=>l.id===id);
     });
   }
 
-  // Проверка баланса нагрузок по фазам. Выполняется только когда для
-  // каждой линии явно известна фаза; незаполненные назначения не угадываем.
+  // Проверка баланса нагрузок: трёхфазная мощность распределяется
+  // равномерно, однофазные линии учитываются только при явном назначении.
+  // Неизвестную фазу не приписываем автоматически к L1.
   function validatePhaseBalance(panel, issues) {
     if (panel.phases !== 3 || !panel.lines || !panel.lines.length) return;
-    var totals = [0, 0, 0], assigned = 0;
+    var totals = [0, 0, 0], missing = [];
     panel.lines.forEach(function (line) {
-      if (line.phase === null || line.phase === undefined || line.phase === '') return;
-      var phase = Number(line.phase);
-      if (phase === 0 || phase === 1 || phase === 2) {
-        totals[phase] += line.power_w || 0;
-        assigned++;
+      var power = Number(line.power_w) || 0;
+      if (line.three_phase === true) {
+        var perPhase = power / 3;
+        totals[0] += perPhase;
+        totals[1] += perPhase;
+        totals[2] += perPhase;
+        return;
       }
+
+      var phase = line.phase === null || line.phase === undefined ||
+        line.phase === '' ? NaN : Number(line.phase);
+      if (phase !== 0 && phase !== 1 && phase !== 2) {
+        missing.push(line);
+        return;
+      }
+      totals[phase] += power;
     });
-    if (assigned !== panel.lines.length) return;
+
+    missing.forEach(function (line) {
+      push(issues, 'warning', 'phase_assignment_missing',
+        'Для однофазной линии «' + (line.name || line.id || '?') +
+        '» не назначена корректная фаза L1/L2/L3. Назначьте фазу, чтобы ' +
+        'проверка распределения нагрузки по фазам была достоверной.',
+        line.id || null);
+    });
+    if (missing.length) return;
+
     var total = totals[0] + totals[1] + totals[2];
     if (!total) return;
     var average = total / 3;
