@@ -2340,7 +2340,7 @@ let selTerm=null; /* ключ подсвеченной клеммы: devId:side:
 
 function termPoles(d){
  if(d.kind==='cross') return [];
- const ph=(d.ph!=null&&d.ph!=='')?('L'+(d.ph+1)):'L1';
+ const ph=devPoleName(d)||'?';
  const map={1:[ph],2:[ph,'N'],3:['L1','L2','L3'],4:['L1','L2','L3','N']};
  return map[Math.min(d.pole||2,4)]||['L','N'];
 }
@@ -2357,7 +2357,13 @@ function termX(it,pi,n){
 }
 /* реальный полюс клеммы прибора: 'L1'/'L2'/'L3'/'N' по индексу клеммы */
 function devPoleName(d){
- return d.ph!=null?('L'+(d.ph+1)):'L1';
+ if(d.ph!=null&&d.ph!==''){
+  const phase=Number(d.ph);
+  return Number.isInteger(phase)&&phase>=0&&phase<=2?'L'+(phase+1):null;
+ }
+ // В трёхфазном щите неизвестную фазу нельзя молча рисовать как L1.
+ // Однофазный щит сохраняет прежнее поведение по умолчанию.
+ return P&&P.phases===3?null:'L1';
 }
 function poleIdx(d,pt){
  const tp=termPoles(d);
