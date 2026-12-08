@@ -1012,3 +1012,33 @@ test('список моделей сначала показывает прове
   const ids=vm.runInContext('catalogModelsFor({kind:"mcb",pole:1}).map(x=>x.id)',ctx);
   assert.deepEqual(Array.from(ids),['v10','v20','u32']);
 });
+
+
+test('предварительный подбор автомата фильтрует по току, кабелю, полюсам и подтверждённости', () => {
+ const ctx=context();
+ vm.runInContext(read('src/03_data.js'),ctx);
+ vm.runInContext(read('src/equipment-catalog.js'),ctx);
+ vm.runInContext(read('src/04_calc.js'),ctx);
+ vm.runInContext(read('src/07_app.js'),ctx);
+ const result=vm.runInContext(`
+  P={phases:1};
+  var line={w:2300,c:'2.5',threePhase:false};
+  var pick=breakerRecommendationsForLine(line,1);
+  [pick.current,pick.minimum,pick.allowed,pick.models.map(x=>x.id),
+   pick.models.every(x=>x.data_status==='verified'&&x.poles===1)]
+ `,ctx);
+ assert.equal(result[0],10);
+ assert.equal(result[1],11.5);
+ assert.equal(result[2],27);
+ assert.deepEqual(Array.from(result[3]),['iek_va47_c16_1p','iek_union_c16_1p']);
+ assert.equal(result[4],true);
+});
+
+test('предварительный подбор не рекомендует модели при неизвестном сечении', () => {
+ const ctx=context();
+ vm.runInContext(read('src/equipment-catalog.js'),ctx);
+ vm.runInContext(read('src/07_app.js'),ctx);
+ vm.runInContext('lineCurrent=()=>10; var pick=breakerRecommendationsForLine({w:2300,c:"99"},1)',ctx);
+ assert.equal(vm.runInContext('pick.models.length',ctx),0);
+ assert.match(vm.runInContext('pick.reason',ctx),/нет токового ограничения/);
+});
