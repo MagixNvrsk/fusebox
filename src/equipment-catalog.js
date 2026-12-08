@@ -861,33 +861,67 @@
     }
   }
 
-  // --- Правило 2: селективность АВ (ПУЭ 3.1.8) ---
+  // --- Правило 2: предварительная проверка селективности АВ ---
+  // Сравнение номиналов не доказывает селективность: для подтверждения нужны
+  // времятоковые кривые, ток КЗ в точке установки и таблицы координации изготовителя.
+  // Проверяем каждую групповую ветвь, а не только аппарат с максимальным In.
   function validateSelectivity(devices, issues) {
-    var main = null, maxGroup = null;
-    (devices || []).forEach(function (d) {
-      if (d.category === CATEGORY.MAIN_BREAKER) main = d;
-      if (d.category === CATEGORY.GROUP_BREAKER &&
-          (!maxGroup || d.rated_current > maxGroup.rated_current)) {
-        maxGroup = d;
+    var all = devices || [];
+    var mains = all.filter(function (d) {
+      return d.category === CATEGORY.MAIN_BREAKER;
+    });
+    var groups = all.filter(function (d) {
+      return d.category === CATEGORY.GROUP_BREAKER;
+    });
+    if (!groups.length) return;
+
+    groups.forEach(function (group) {
+      var groupCurrent = Number(group.rated_current);
+      if (!Number.isFinite(groupCurrent) || groupCurrent <= 0) {
+        push(issues, 'warning', 'selectivity_data_missing',
+          'Не задан корректный номинальный ток группового автомата «' +
+          (group.name || group.id) + '». Предварительное сравнение селективности невозможно; ' +
+          'уточните характеристики аппарата.', group.id);
+        return;
+      }
+
+      if (mains.length !== 1) {
+        push(issues, 'warning', 'selectivity_upstream_ambiguous',
+          mains.length === 0
+            ? 'Для группового автомата «' + (group.name || group.id) +
+              '» не найден вводной автомат. Нельзя определить вышестоящую ступень защиты.'
+            : 'Для группового автомата «' + (group.name || group.id) +
+              '» найдено несколько вводных автоматов. Связь аппаратов по ветвям не задана, ' +
+              'поэтому нельзя достоверно выбрать вышестоящий аппарат для сравнения.',
+          group.id);
+        return;
+      }
+
+      var main = mains[0];
+      var mainCurrent = Number(main.rated_current);
+      if (!Number.isFinite(mainCurrent) || mainCurrent <= 0) {
+        push(issues, 'warning', 'selectivity_data_missing',
+          'Не задан корректный номинальный ток вводного автомата «' +
+          (main.name || main.id) + '». Предварительное сравнение с группой «' +
+          (group.name || group.id) + '» невозможно.', group.id);
+        return;
+      }
+
+      if (mainCurrent <= groupCurrent) {
+        push(issues, 'error', 'selectivity',
+          'Вводной автомат ' + mainCurrent + ' А не выше группового автомата «' +
+          (group.name || group.id) + '» ' + groupCurrent + ' А. Номиналы не образуют ' +
+          'ожидаемую ступень защиты; при коротком замыкании возможно отключение вводного ' +
+          'аппарата. Проверьте схему и характеристики обоих аппаратов.', group.id);
+      } else {
+        push(issues, 'warning', 'selectivity',
+          'Вводной автомат ' + mainCurrent + ' А выше группового автомата «' +
+          (group.name || group.id) + '» ' + groupCurrent + ' А. Это только предварительное ' +
+          'соотношение номиналов и не подтверждает селективность. Сверьте времятоковые ' +
+          'характеристики, ожидаемый ток КЗ и таблицы координации производителя для этой пары.',
+          group.id);
       }
     });
-    if (!main || !maxGroup ||
-        !Number.isFinite(Number(main.rated_current)) ||
-        !Number.isFinite(Number(maxGroup.rated_current))) return;
-
-    if (Number(main.rated_current) <= Number(maxGroup.rated_current)) {
-      push(issues, 'error', 'selectivity',
-        'Вводной автомат ' + main.rated_current + ' А не выше максимального группового ' +
-        maxGroup.rated_current + ' А. Базовое соотношение номиналов для селективности не выполнено; ' +
-        'при коротком замыкании возможно отключение вводного аппарата. Проверьте ступени защиты ' +
-        'и таблицы селективности изготовителя.', maxGroup.id);
-    } else {
-      push(issues, 'warning', 'selectivity',
-        'По номиналам вводной автомат ' + main.rated_current + ' А выше максимального группового ' +
-        maxGroup.rated_current + ' А, но этого недостаточно, чтобы подтвердить селективность. ' +
-        'Нужно сверить времятоковые характеристики, ожидаемый ток короткого замыкания и таблицы ' +
-        'селективности производителя для выбранной пары аппаратов.', maxGroup.id);
-    }
   }
 
   // --- Правило 3: УЗО линии — номинал, тип, дифток ---
