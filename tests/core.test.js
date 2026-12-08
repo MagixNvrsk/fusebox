@@ -1233,3 +1233,33 @@ test('PE-шина сохраняет общую непрерывную трас�
  assert.equal(xs[0].pts[1][1],ys[1].pts[0][1],'the riser must end at the last row PE rail');
  assert.ok(pe.every(w=>w.color==='#7aa428'),'PE path must retain the PE conductor color');
 });
+
+
+test('валидатор предупреждает, если вводной автомат выше номинала контактов УЗО', () => {
+  const ctx = context();
+  vm.runInContext(read('src/equipment-catalog.js'), ctx);
+  const issues = vm.runInContext(`
+    SB.validateLayout({phases:3,devices:[
+      {id:'main',category:'main_breaker',name:'Вводной автомат',rated_current:63,poles:4},
+      {id:'rcd',category:'rcd',name:'Групповое УЗО',rated_current:40,diff_current:30,poles:4},
+      {id:'mcb',category:'group_breaker',rated_current:16,poles:1}
+    ],lines:[]})
+  `,ctx);
+  const issue=Array.from(issues).find(x=>x.code==='rcd_upstream_overcurrent');
+  assert.ok(issue,'the validator must flag unconfirmed overload protection of the RCD');
+  assert.equal(issue.severity,'warning');
+  assert.equal(issue.device_id,'rcd');
+});
+
+test('валидатор не предупреждает, если номинал вводного автомата не выше номинала УЗО', () => {
+  const ctx = context();
+  vm.runInContext(read('src/equipment-catalog.js'), ctx);
+  const issues = vm.runInContext(`
+    SB.validateLayout({phases:3,devices:[
+      {id:'main',category:'main_breaker',rated_current:32,poles:4},
+      {id:'rcd',category:'rcd',rated_current:40,diff_current:30,poles:4},
+      {id:'mcb',category:'group_breaker',rated_current:16,poles:1}
+    ],lines:[]})
+  `,ctx);
+  assert.equal(Array.from(issues).filter(x=>x.code==='rcd_upstream_overcurrent').length,0);
+});
