@@ -1115,3 +1115,30 @@ test('входная N подключается к первому 4P аппар�
  assert.ok(output,'downstream N distribution must remain separate');
  assert.ok(output.keys.includes('relay4p:bot:3'),'downstream N must leave from the last N-capable intro device');
 });
+
+
+
+test('при вводном автомате 4P входная N проходит через его верхнюю клемму', () => {
+ const ctx=context();
+ vm.runInContext(read('src/05_render.js'),ctx);
+ const result=vm.runInContext(`
+  P={phases:3,rowW:24,built:{devices:[
+   {id:'main4p',kind:'in',pole:4,intro:1},
+   {id:'r1',kind:'rcd',pole:4},
+   {id:'a1',kind:'mcb',pole:1,ph:0,parent:'r1'}
+  ]}};
+  const row={items:[
+   {dev:P.built.devices[0],x:0,w:4,ri:0},
+   {dev:P.built.devices[1],x:4,w:4,ri:0},
+   {dev:P.built.devices[2],x:8,w:1,ri:0}
+  ]};
+  const items={};row.items.forEach(x=>items[x.dev.id]=x);
+  buildWires([row],items,()=>PAD+34).wires;
+ `,ctx);
+ const supply=Array.from(result).find(w=>w.keys.includes('B:BUS:N:SUPPLY'));
+ assert.ok(supply);
+ assert.ok(supply.keys.includes('main4p:top:3'));
+ const downstream=Array.from(result).find(w=>w.keys.includes('B:BUS:N:IN'));
+ assert.ok(downstream);
+ assert.ok(downstream.keys.includes('main4p:bot:3'));
+});
