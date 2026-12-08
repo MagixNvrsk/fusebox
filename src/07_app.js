@@ -34,7 +34,7 @@ function catalogModelsFor(d){
  if(!category)return [];
  const poles=d.pole==null?0:Number(d.pole);
  const exact=SB.byCategory(category).filter(x=>Number(x.poles||0)===poles);
- if(d.kind==='mcb'&&poles===3){
+ if(d.kind==='mcb'&&Number(d.pole||0)===3){
   const threePole=SB.byCategory(SB.categories.MAIN_BREAKER).filter(x=>Number(x.poles||0)===3);
   return [...exact,...threePole];
  }
