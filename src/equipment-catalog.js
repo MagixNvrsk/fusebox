@@ -1012,6 +1012,33 @@
     }
   }
 
+  // --- Проверка защиты УЗО от сверхтока со стороны ввода ---
+  // Номинал УЗО по дифференциальному току (мА) не заменяет его
+  // номинальный ток контактов (А). Если вводной автомат выше In УЗО,
+  // наличие подходящей защиты от перегрузки не подтверждено.
+  function validateRcdOvercurrentProtection(devices, issues) {
+    var mains = (devices || []).filter(function (d) {
+      return d.category === CATEGORY.MAIN_BREAKER &&
+        Number.isFinite(Number(d.rated_current)) && Number(d.rated_current) > 0;
+    });
+    if (!mains.length) return;
+    var upstream = mains[mains.length - 1];
+    (devices || []).forEach(function (d) {
+      if (d.category !== CATEGORY.RCD ||
+          !Number.isFinite(Number(d.rated_current)) ||
+          Number(d.rated_current) <= 0) return;
+      if (Number(upstream.rated_current) > Number(d.rated_current)) {
+        push(issues, 'warning', 'rcd_upstream_overcurrent',
+          'Номинал вводного автомата (' + upstream.rated_current +
+          ' А) выше номинального тока УЗО «' + (d.name || d.id) +
+          '» (' + d.rated_current + ' А). По этим данным не подтверждена ' +
+          'защита УЗО от перегрузки. Проверьте допустимую защиту и координацию ' +
+          'по документации производителя; может потребоваться отдельная ' +
+          'защита или другой номинал УЗО.', d.id);
+      }
+    });
+  }
+
   // --- Правило 6: шины N и PE (ПУЭ гл. 1.7, ГОСТ 32395-2020) ---
   function validateBuses(panel, issues) {
     var hasN = false, hasPE = false;
@@ -1315,6 +1342,7 @@
     // Щитовые аппараты.
     validateSelectivity(panel.devices, issues);
     validateChain(panel.devices, issues);
+    validateRcdOvercurrentProtection(panel.devices, issues);
     validateBuses(panel, issues);
     validatePhases(panel, issues);
     validatePhaseBalance(panel, issues);
