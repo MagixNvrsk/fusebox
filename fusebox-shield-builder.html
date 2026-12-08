@@ -2363,7 +2363,7 @@ function devPoleName(d){
  }
  // В трёхфазном щите неизвестную фазу нельзя молча рисовать как L1.
  // Однофазный щит сохраняет прежнее поведение по умолчанию.
- return P&&P.phases===3?null:'L1';
+ return typeof P!=='undefined'&&P.phases===3?null:'L1';
 }
 function poleIdx(d,pt){
  const tp=termPoles(d);
