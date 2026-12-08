@@ -1203,3 +1203,33 @@ test('входная нейтраль последовательно прохо�
  assert.ok(downstream&&downstream.keys.includes('relay:bot:3'),
   'the downstream neutral bus must leave the last N-capable intro device');
 });
+
+
+test('PE-шина сохраняет общую непрерывную трассу между рядами схемы', () => {
+ const ctx=context();
+ vm.runInContext(read('src/05_render.js'),ctx);
+ const result=vm.runInContext(`
+  P={phases:3,rowW:8,built:{devices:[
+   {id:'in',kind:'in',pole:4,intro:1},
+   {id:'r1',kind:'rcd',pole:4},
+   {id:'a1',kind:'mcb',pole:1,ph:0,parent:'r1'},
+   {id:'a2',kind:'mcb',pole:1,ph:1,parent:'r1'}
+  ]}};
+  const rows=[
+   {items:[{dev:P.built.devices[0],x:0,w:4,ri:0},{dev:P.built.devices[1],x:4,w:4,ri:0}]},
+   {items:[{dev:P.built.devices[2],x:0,w:1,ri:1},{dev:P.built.devices[3],x:1,w:1,ri:1}]}
+  ];
+  const items={};rows.forEach(row=>row.items.forEach(x=>items[x.dev.id]=x));
+  buildWires(rows,items,ri=>PAD+ri*RAILH+34).wires
+ `,ctx);
+ const pe=Array.from(result).filter(w=>w.keys.includes('B:BUS:PE')&&w.pts.length>1);
+ assert.equal(pe.length,3,'two row rails and one vertical PE riser are expected');
+ const ys=pe.filter(w=>Math.abs(w.pts[0][1]-w.pts[1][1])<0.01);
+ const xs=pe.filter(w=>Math.abs(w.pts[0][0]-w.pts[1][0])<0.01);
+ assert.equal(ys.length,2,'each row must have its own horizontal PE rail');
+ assert.equal(xs.length,1,'multi-row layout must have one shared vertical PE riser');
+ assert.equal(xs[0].pts[0][0],xs[0].pts[1][0],'the PE riser must be vertical');
+ assert.equal(xs[0].pts[0][1],ys[0].pts[0][1],'the riser must start at the first row PE rail');
+ assert.equal(xs[0].pts[1][1],ys[1].pts[0][1],'the riser must end at the last row PE rail');
+ assert.ok(pe.every(w=>w.color==='#7aa428'),'PE path must retain the PE conductor color');
+});
