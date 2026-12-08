@@ -908,3 +908,30 @@ test('панель выбора модели автомата открывает
   );
   assert.deepEqual(Array.from(result), [true, true]);
 });
+
+
+test('проверка селективности не считает разницу номиналов доказательством селективности', () => {
+  const ctx = context();
+  vm.runInContext(read('src/equipment-catalog.js'), ctx);
+  const result = vm.runInContext(
+    'SB.validateLayout({phases:1,devices:[' +
+    '{id:"main",category:SB.categories.MAIN_BREAKER,rated_current:63},' +
+    '{id:"group",category:SB.categories.GROUP_BREAKER,rated_current:16}],lines:[]})' +
+    '.filter(x=>x.code==="selectivity").map(x=>x.severity)',
+    ctx
+  );
+  assert.deepEqual(Array.from(result), ['warning']);
+});
+
+test('проверка селективности выдаёт ошибку, если вводной номинал не выше группового', () => {
+  const ctx = context();
+  vm.runInContext(read('src/equipment-catalog.js'), ctx);
+  const result = vm.runInContext(
+    'SB.validateLayout({phases:1,devices:[' +
+    '{id:"main",category:SB.categories.MAIN_BREAKER,rated_current:25},' +
+    '{id:"group",category:SB.categories.GROUP_BREAKER,rated_current:32}],lines:[]})' +
+    '.filter(x=>x.code==="selectivity").map(x=>x.severity)',
+    ctx
+  );
+  assert.deepEqual(Array.from(result), ['error']);
+});
