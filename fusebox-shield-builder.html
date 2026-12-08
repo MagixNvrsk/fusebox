@@ -3430,7 +3430,10 @@ function buildCatalogValidationInput(project){
    id:l.id,name:l.name,kind,power_w:Number(l.w)||0,
    three_phase:l.threePhase===true,
    cable_mm2:Number(l.c)||null,length_m:Number(l.len)||0,
-   breaker_id:null,breaker_current:breaker?breaker.inA:null,
+   // Передаём ID выбранной модели: валидатор должен проверять её реальные
+   // характеристики, а не только номинал из упрощённой модели аппарата.
+   breaker_id:breaker&&breaker.catalogId?breaker.catalogId:null,
+   breaker_current:breaker?breaker.inA:null,
    rcd_diff_current:rcd?rcd.ma:null,
    rcd_rated_current:rcd?rcd.inA:null,
    phase:breaker&&breaker.ph!=null?breaker.ph:
