@@ -1368,3 +1368,49 @@ test('предварительный подбор позволяет назна�
   assert.match(html, /setCatalogModel\('iek_va47_c16_1p'\)/);
   assert.match(html, /Выбрать модель/);
 });
+
+
+test('проверка баланса требует назначить фазу каждой однофазной линии', () => {
+  const ctx = context();
+  vm.runInContext(read('src/equipment-catalog.js'), ctx);
+  const issues = vm.runInContext(`
+    SB.validateLayout({phases:3,devices:[],lines:[
+      {id:'l1',name:'Освещение',power_w:800,three_phase:false,phase:0},
+      {id:'l2',name:'Розетки',power_w:1800,three_phase:false,phase:null}
+    ]})
+  `, ctx);
+  const issue = Array.from(issues).find(x => x.code === 'phase_assignment_missing');
+  assert.ok(issue);
+  assert.equal(issue.device_id, 'l2');
+  assert.equal(Array.from(issues).filter(x => x.code === 'phase_imbalance').length, 0,
+    'do not calculate balance from incomplete phase assignments');
+});
+
+test('трёхфазная нагрузка распределяется поровну по фазам при расчёте баланса', () => {
+  const ctx = context();
+  vm.runInContext(read('src/equipment-catalog.js'), ctx);
+  const issues = vm.runInContext(`
+    SB.validateLayout({phases:3,devices:[],lines:[
+      {id:'motor',name:'Двигатель',power_w:9000,three_phase:true,phase:null},
+      {id:'light',name:'Освещение',power_w:1000,three_phase:false,phase:0},
+      {id:'socket',name:'Розетки',power_w:1000,three_phase:false,phase:1},
+      {id:'pump',name:'Насос',power_w:1000,three_phase:false,phase:2}
+    ]})
+  `, ctx);
+  assert.equal(Array.from(issues).filter(x => x.code === 'phase_assignment_missing').length, 0);
+  assert.equal(Array.from(issues).filter(x => x.code === 'phase_imbalance').length, 0,
+    'balanced three-phase load must contribute equally to all three phase totals');
+});
+
+test('некорректное значение фазы не игнорируется валидатором', () => {
+  const ctx = context();
+  vm.runInContext(read('src/equipment-catalog.js'), ctx);
+  const issues = vm.runInContext(`
+    SB.validateLayout({phases:3,devices:[],lines:[
+      {id:'bad',name:'Линия с неверной фазой',power_w:1200,phase:7}
+    ]})
+  `, ctx);
+  const issue = Array.from(issues).find(x => x.code === 'phase_assignment_missing');
+  assert.ok(issue);
+  assert.equal(issue.device_id, 'bad');
+});
