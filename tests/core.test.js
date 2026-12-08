@@ -1348,3 +1348,23 @@ test('однофазный щит сохраняет подключение L1 �
   assert.deepEqual(Array.from(result[0]), ['L1']);
   assert.equal(result[1], 0);
 });
+
+
+test('предварительный подбор позволяет назначить рекомендованную модель явным действием', () => {
+  const ctx = context();
+  vm.runInContext(read('src/03_data.js'), ctx);
+  vm.runInContext(read('src/equipment-catalog.js'), ctx);
+  vm.runInContext(read('src/04_calc.js'), ctx);
+  vm.runInContext(read('src/07_app.js'), ctx);
+  vm.runInContext(
+    'P={phases:1}; lineById=()=>({w:2300,c:"2.5",threePhase:false});' +
+    'lineCurrent=()=>10; esc=value=>String(value);',
+    ctx
+  );
+  const html = vm.runInContext(
+    'breakerRecommendationField({kind:"mcb",lineId:"l1"})',
+    ctx
+  );
+  assert.match(html, /setCatalogModel\('iek_va47_c16_1p'\)/);
+  assert.match(html, /Выбрать модель/);
+});
