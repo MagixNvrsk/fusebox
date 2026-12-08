@@ -222,8 +222,8 @@ function renderProps(){
  if(!d){selDev=null;box.innerHTML='';return;}
  const isMc=d.kind==='mcb', isRcd=d.kind==='rcd', isRcbo=d.kind==='rcbo';
  const rcds=P.built.devices.filter(x=>x.kind==='rcd');
- html+=breakerRecommendationField(d);
  let html='<h4>'+(KND[d.kind]||'Аппарат')+'</h4>';
+ html+=breakerRecommendationField(d);
  html+=catalogModelField(d);
  html+=deviceSvgField(d);
  if(isMc||isRcbo){
