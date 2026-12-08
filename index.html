@@ -2566,7 +2566,17 @@ function buildWires(rows,items,itemTop){
  /* 4) Нейтраль: вход N до защитных аппаратов и отдельные выходные N-шины.
     Нельзя объединять N после разных УЗО/дифавтоматов: это обходит дифференциальную защиту. */
  const nIntro=intro.filter(d=>poleIdx(d,'N')>=0);
+ const firstNIntro=nIntro.length?nIntro[0]:null;
  const lastNIntro=nIntro.length?nIntro[nIntro.length-1]:null;
+ /* Вход N подаётся на верхнюю клемму первого аппарата с N-полюсом.
+    Отдельный уровень трассы не позволяет замкнуть вход на выходную N-шину. */
+ if(firstNIntro&&items[firstNIntro.id]){
+  const first=items[firstNIntro.id], idx=poleIdx(firstNIntro,'N');
+  const x=termX(first,idx,termPoles(firstNIntro).length);
+  const y=feedY(first.ri,4);
+  seg([[NRX,y],[x,y],[x,itemTop(first.ri)]],WIREN,
+      ['B:BUS:N:SUPPLY',firstNIntro.id+':top:'+idx],true);
+ }
  if(lastNIntro&&items[lastNIntro.id]){
   const it=items[lastNIntro.id], idx=poleIdx(lastNIntro,'N');
   const cx=termX(it,idx,termPoles(lastNIntro).length), cy=itemTop(it.ri)+MH;
