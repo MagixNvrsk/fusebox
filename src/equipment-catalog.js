@@ -871,11 +871,22 @@
         maxGroup = d;
       }
     });
-    if (main && maxGroup && main.rated_current <= maxGroup.rated_current) {
+    if (!main || !maxGroup ||
+        !Number.isFinite(Number(main.rated_current)) ||
+        !Number.isFinite(Number(maxGroup.rated_current))) return;
+
+    if (Number(main.rated_current) <= Number(maxGroup.rated_current)) {
       push(issues, 'error', 'selectivity',
-        'Нарушена селективность: вводной автомат ' + main.rated_current +
-        ' А не больше группового ' + maxGroup.rated_current + ' А. При аварии ' +
-        'отключится весь щит (ПУЭ 3.1.8).', maxGroup.id);
+        'Вводной автомат ' + main.rated_current + ' А не выше максимального группового ' +
+        maxGroup.rated_current + ' А. Базовое соотношение номиналов для селективности не выполнено; ' +
+        'при коротком замыкании возможно отключение вводного аппарата. Проверьте ступени защиты ' +
+        'и таблицы селективности изготовителя.', maxGroup.id);
+    } else {
+      push(issues, 'warning', 'selectivity',
+        'По номиналам вводной автомат ' + main.rated_current + ' А выше максимального группового ' +
+        maxGroup.rated_current + ' А, но этого недостаточно, чтобы подтвердить селективность. ' +
+        'Нужно сверить времятоковые характеристики, ожидаемый ток короткого замыкания и таблицы ' +
+        'селективности производителя для выбранной пары аппаратов.', maxGroup.id);
     }
   }
 
