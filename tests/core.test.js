@@ -1085,3 +1085,33 @@ test('адаптер передаёт тип AC выбранного УЗО и �
  `,ctx);
  assert.deepEqual(Array.from(result),['AC',1]);
 });
+
+
+
+test('входная N подключается к первому 4P аппарату после вводного автомата 3P', () => {
+ const ctx=context();
+ vm.runInContext(read('src/05_render.js'),ctx);
+ const result=vm.runInContext(`
+  P={phases:3,rowW:24,built:{devices:[
+   {id:'main3p',kind:'in',pole:3,intro:1},
+   {id:'relay4p',kind:'rn',pole:4,intro:1},
+   {id:'rcd4p',kind:'rcd',pole:4,parent:null},
+   {id:'load',kind:'mcb',pole:1,ph:0,parent:'rcd4p'}
+  ]}};
+  const row={items:[
+   {dev:P.built.devices[0],x:0,w:3,ri:0},
+   {dev:P.built.devices[1],x:3,w:2,ri:0},
+   {dev:P.built.devices[2],x:5,w:4,ri:0},
+   {dev:P.built.devices[3],x:9,w:1,ri:0}
+  ]};
+  const items={};row.items.forEach(x=>items[x.dev.id]=x);
+  buildWires([row],items,()=>PAD+34).wires;
+ `,ctx);
+ const supply=Array.from(result).find(w=>w.keys.includes('B:BUS:N:SUPPLY'));
+ assert.ok(supply,'a distinct incoming N supply path must exist');
+ assert.ok(supply.keys.includes('relay4p:top:3'),'supply must reach the first N-capable intro device');
+ assert.ok(!supply.keys.includes('main3p:top:3'),'a 3P device has no N terminal');
+ const output=Array.from(result).find(w=>w.keys.includes('B:BUS:N:IN'));
+ assert.ok(output,'downstream N distribution must remain separate');
+ assert.ok(output.keys.includes('relay4p:bot:3'),'downstream N must leave from the last N-capable intro device');
+});
