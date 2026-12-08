@@ -890,7 +890,7 @@ test('проверка выявляет неправильные полюса и
   const messages = Array.from(errors);
   assert.equal(messages.length, 4);
   assert.ok(messages.some(x => x.includes('должно быть четырёхполюсным')));
-  assert.ok(messages.some(x => x.includes('трёхфазной линии нужен автомат 3P')));
+  assert.ok(messages.some(x => x.includes('трёхфазной линии под групповым УЗО нужен автомат 3P')));
   assert.ok(messages.some(x => x.includes('не должен быть закреплён за одной фазой')));
   assert.ok(messages.some(x => x.includes('нужно назначить фазу')));
 });
