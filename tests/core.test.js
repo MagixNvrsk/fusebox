@@ -1054,17 +1054,17 @@ test('адаптер передаёт реальные характеристи�
   P={phases:1,rooms:[],lines:[{id:'l1',name:'Розетки',cat:'sock',w:2300,c:'2.5',len:10,rcd:30,room:'r1'}],
    built:{cap:24,devices:[
     {id:'main',kind:'in',inA:40,pole:2},
-    {id:'r',kind:'rcd',inA:40,ma:30,pole:2,catalogId:'iek_vd1_40_30a'},
-    {id:'a1',kind:'mcb',pole:1,inA:16,lineId:'l1',parent:'r',catalogId:'iek_va47_c16_1p'}
+    {id:'r',kind:'rcd',inA:25,ma:10,pole:2,catalogId:'iek_vd1_40_30a'},
+    {id:'a1',kind:'mcb',pole:1,inA:20,lineId:'l1',parent:'r',catalogId:'iek_va47_c16_1p'}
    ]}};
   var input=buildCatalogValidationInput(P);
   var r=input.devices.find(x=>x.id==='r');
   var a=input.devices.find(x=>x.id==='a1');
-  [input.lines[0].rcd_type,input.lines[0].rcd_rated_current,input.lines[0].rcd_diff_current,
+  [input.lines[0].rcd_type,input.lines[0].rcd_rated_current,input.lines[0].rcd_diff_current,input.lines[0].breaker_current,
    r.catalog_id,r.diff_type,a.catalog_id,a.rated_current,a.poles,
    SB.validateLayout(input).filter(x=>x.code==='rcd_type_ac').length]
  `,ctx);
- assert.deepEqual(Array.from(result),['A',40,30,'iek_vd1_40_30a','A','iek_va47_c16_1p',16,1,0]);
+ assert.deepEqual(Array.from(result),['A',40,30,16,'iek_vd1_40_30a','A','iek_va47_c16_1p',16,1,0]);
 });
 
 
