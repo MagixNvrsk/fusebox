@@ -150,6 +150,19 @@ function crosscheck(){
    const sumIn=groupPhaseCurrents(kids.map(x=>({pole:x.pole,inA:x.inA,ph:x.ph})),P.phases);
    if(sumIn>d.inA) out.push(['e',`УЗО ${d.inA} А: расчётная сумма номиналов на наиболее нагруженной фазе ${sumIn} А превышает номинал УЗО.`]);
    if(!kids.length) out.push(['w',`УЗО ${d.inA} А / ${d.ma} мА: к нему не подключён ни один автомат.`]);
+    if(P.phases===3){
+     if(d.pole!==4) out.push(['e',`УЗО ${d.inA} А / ${d.ma} мА: в трёхфазном щите групповое УЗО должно быть четырёхполюсным (4P).`]);
+     for(const k of kids){
+      if(k.kind!=='mcb') continue;
+      const line=lineById(k.lineId);
+      const three=line?line.threePhase===true:k.pole>=3;
+      const expectedPole=three?3:1;
+      const label=line?line.name:(k.lineId||k.id);
+      if(k.pole!==expectedPole) out.push(['e',`«${label}»: для ${three?'трёхфазной':'однофазной'} линии под групповым УЗО нужен автомат ${expectedPole}P, сейчас ${k.pole}P.`]);
+      if(three&&k.ph!=null&&k.ph!=='') out.push(['e',`«${label}»: трёхфазный автомат не должен быть закреплён за одной фазой — он занимает L1, L2 и L3.`]);
+      if(!three&&(k.ph==null||k.ph===''||![0,1,2].includes(Number(k.ph)))) out.push(['e',`«${label}»: однофазному автомату под четырёхполюсным УЗО нужно назначить фазу L1, L2 или L3.`]);
+     }
+    }
   }
   if(d.kind==='rin'&&d.ph!=null) out.push(['i',`Резервный автомат ${d.inA} А питает только фазу L${d.ph+1} — при переключении на резерв остальные фазы останутся без питания.`]);
  }
