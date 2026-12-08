@@ -935,3 +935,41 @@ test('проверка селективности выдаёт ошибку, е�
   );
   assert.deepEqual(Array.from(result), ['error']);
 });
+
+
+test('импорт JSON принимает корректный проект старого формата', () => {
+  const ctx = context();
+  vm.runInContext(read('src/08_main.js'), ctx);
+  const result = vm.runInContext(
+    'parseProjectJson(JSON.stringify({lines:[{id:"l1"}]}))',
+    ctx
+  );
+  assert.equal(result.lines.length, 1);
+});
+
+test('импорт JSON отклоняет неверную структуру до замены проекта', () => {
+  const ctx = context();
+  vm.runInContext(read('src/08_main.js'), ctx);
+  const errors = vm.runInContext(
+    '[{lines:{}} ,{lines:[],rooms:{}},{lines:[],built:{devices:{}}},' +
+    '{lines:[null]}].map(x=>{try{parseProjectJson(JSON.stringify(x));return false;}catch(e){return true;}})',
+    ctx
+  );
+  assert.deepEqual(Array.from(errors), [true,true,true,true]);
+});
+
+test('импорт JSON сохраняет вложенные аппараты и проверяет их записи', () => {
+  const ctx = context();
+  vm.runInContext(read('src/08_main.js'), ctx);
+  const result = vm.runInContext(
+    'parseProjectJson(JSON.stringify({lines:[],rooms:[],sources:[],' +
+    'built:{devices:[{id:"x12",kind:"mcb"}]}})).built.devices[0].id',
+    ctx
+  );
+  assert.equal(result, 'x12');
+  const invalid = vm.runInContext(
+    '(()=>{try{parseProjectJson(JSON.stringify({lines:[],built:{devices:[null]}}));return false;}catch(e){return true;}})()',
+    ctx
+  );
+  assert.equal(invalid, true);
+});
