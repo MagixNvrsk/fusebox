@@ -894,3 +894,17 @@ test('проверка выявляет неправильные полюса и
   assert.ok(messages.some(x => x.includes('не должен быть закреплён за одной фазой')));
   assert.ok(messages.some(x => x.includes('нужно назначить фазу')));
 });
+
+
+test('панель выбора модели автомата открывается для 1P и 3P без ошибки области видимости', () => {
+  const ctx = context();
+  vm.runInContext(read('src/equipment-catalog.js'), ctx);
+  vm.runInContext(read('src/07_app.js'), ctx);
+  vm.runInContext('esc=value=>String(value)', ctx);
+  const result = vm.runInContext(
+    '[catalogModelField({kind:"mcb",pole:1}).includes("совпадающей категорией"),' +
+    'catalogModelField({kind:"mcb",pole:3}).includes("модели 3P из каталога вводных автоматов")]',
+    ctx
+  );
+  assert.deepEqual(Array.from(result), [true, true]);
+});
