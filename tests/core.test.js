@@ -1357,8 +1357,8 @@ test('предварительный подбор позволяет назна�
   vm.runInContext(read('src/04_calc.js'), ctx);
   vm.runInContext(read('src/07_app.js'), ctx);
   vm.runInContext(
-    'P={phases:1}; lineById=()=>({w:2300,c:"2.5",threePhase:false});' +
-    'lineCurrent=()=>10; esc=value=>String(value);',
+    'P={phases:1,lines:[{id:"l1",w:2300,c:"2.5",threePhase:false}]};' +
+    'esc=value=>String(value);',
     ctx
   );
   const html = vm.runInContext(
