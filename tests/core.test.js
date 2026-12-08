@@ -973,3 +973,22 @@ test('импорт JSON сохраняет вложенные аппараты �
   );
   assert.equal(invalid, true);
 });
+
+
+test('адаптер передаёт выбранную модель автомата в валидатор каталога', () => {
+  const ctx = context();
+  vm.runInContext(read('src/03_data.js'), ctx);
+  vm.runInContext(read('src/equipment-catalog.js'), ctx);
+  vm.runInContext(read('src/global-rules-loader.js'), ctx);
+  vm.runInContext(read('src/04_calc.js'), ctx);
+  vm.runInContext(read('src/09_catalog-validation.js'), ctx);
+  const result = vm.runInContext(
+    'P={phases:1,rooms:[],lines:[{id:"l1",name:"Проверочная линия",cat:"light",w:300,c:"1.5",len:10,rcd:30,room:"r1"}],' +
+    'built:{cap:24,devices:[{id:"main",kind:"in",inA:40,pole:2},{id:"a1",kind:"mcb",pole:1,inA:16,lineId:"l1",catalogId:"iek_va47_c16_1p"}]}};' +
+    'var input=buildCatalogValidationInput(P);' +
+    '[input.lines[0].breaker_id,SB.getById(input.lines[0].breaker_id).rated_current,' +
+    'SB.validateLayout(input).some(x=>x.code==="cable_section")]',
+    ctx
+  );
+  assert.deepEqual(Array.from(result), ['iek_va47_c16_1p', 16, true]);
+});
