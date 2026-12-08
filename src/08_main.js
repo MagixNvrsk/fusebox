@@ -69,6 +69,30 @@ function renderLib(){
  box.innerHTML=lib.map(p=>`<li class="lib-item"><a onclick="loadFromLib('${p.id}')" title="${esc(p.name)} · сохранён ${esc(p.date)}"><span class="t">${esc(p.name)}</span><span class="d">${esc(p.date)}</span></a><button class="ibtn" onclick="delLib('${p.id}')" title="Удалить">✕</button></li>`).join('')
   ||'<li class="lib-empty">Пока нет сохранённых проектов</li>';
 }
+function parseProjectJson(raw){
+ const project=JSON.parse(raw);
+ if(!project||typeof project!=='object'||Array.isArray(project))
+  throw new Error('Корневой объект проекта отсутствует');
+ if(!Array.isArray(project.lines))
+  throw new Error('В проекте должен быть массив линий');
+ ['rooms','sources'].forEach(key=>{
+  if(project[key]!=null&&!Array.isArray(project[key]))
+   throw new Error('Поле «'+key+'» должно быть массивом');
+  if(Array.isArray(project[key])&&project[key].some(item=>!item||typeof item!=='object'||Array.isArray(item)))
+   throw new Error('В поле «'+key+'» обнаружена некорректная запись');
+ });
+ if(project.lines.some(item=>!item||typeof item!=='object'||Array.isArray(item)))
+  throw new Error('В списке линий обнаружена некорректная запись');
+ if(project.built!=null){
+  if(typeof project.built!=='object'||Array.isArray(project.built))
+   throw new Error('Раздел схемы имеет неверный формат');
+  if(project.built.devices!=null&&!Array.isArray(project.built.devices))
+   throw new Error('Список аппаратов должен быть массивом');
+  if(Array.isArray(project.built.devices)&&project.built.devices.some(item=>!item||typeof item!=='object'||Array.isArray(item)))
+   throw new Error('В списке аппаратов обнаружена некорректная запись');
+ }
+ return project;
+}
 function exportJson(){
  const blob=new Blob([JSON.stringify(P,null,2)],{type:'application/json'});
  const a=document.createElement('a');a.href=URL.createObjectURL(blob);
