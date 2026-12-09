@@ -13,7 +13,7 @@ let selTerm=null; /* ключ подсвеченной клеммы: devId:side:
 
 function termPoles(d){
  if(d.kind==='cross') return [];
- const ph=(d.ph!=null&&d.ph!=='')?('L'+(d.ph+1)):'L1';
+ const ph=devPoleName(d)||'?';
  const map={1:[ph],2:[ph,'N'],3:['L1','L2','L3'],4:['L1','L2','L3','N']};
  return map[Math.min(d.pole||2,4)]||['L','N'];
 }
@@ -30,7 +30,13 @@ function termX(it,pi,n){
 }
 /* реальный полюс клеммы прибора: 'L1'/'L2'/'L3'/'N' по индексу клеммы */
 function devPoleName(d){
- return d.ph!=null?('L'+(d.ph+1)):'L1';
+ if(d.ph!=null&&d.ph!==''){
+  const phase=Number(d.ph);
+  return Number.isInteger(phase)&&phase>=0&&phase<=2?'L'+(phase+1):null;
+ }
+ // В трёхфазном щите неизвестную фазу нельзя молча рисовать как L1.
+ // Однофазный щит сохраняет прежнее поведение по умолчанию.
+ return typeof P!=='undefined'&&P.phases===3?null:'L1';
 }
 function poleIdx(d,pt){
  const tp=termPoles(d);
@@ -48,9 +54,15 @@ function railLayout(){
   if(consumed.has(d.id)){ i++; continue; }
   if(d.kind==='rcd'){
    const unit=[d]; consumed.add(d.id);
-   for(let j=i+1;j<devs.length;j++){ const k=devs[j];
-    if(k.parent===d.id&&!consumed.has(k.id)){ unit.push(k); consumed.add(k.id); } }
+   /* Дети принадлежат УЗО независимо от порядка в массиве:
+      drag-and-drop может переставить запись ребёнка перед родителем. */
+   for(const k of devs){
+    if(k.parent===d.id){ unit.push(k); consumed.add(k.id); }
+   }
    units.push(unit);
+  } else if(d.parent&&devs.some(x=>x.id===d.parent&&x.kind==='rcd')){
+   /* Не размещаем ребёнка отдельно, даже если он оказался раньше родителя. */
+   consumed.add(d.id);
   } else { units.push([d]); }
   i++;
  }
@@ -70,7 +82,7 @@ function escSvg(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').r
 function modLabel(d){
  const l=d.lineId?lineById(d.lineId):null;
  if(l) return l.name;
- return d.label||KND[d.kind]||'';
+ return d.catalogName||d.label||KND[d.kind]||'';
 }
 function renderShield(){
  const box=document.getElementById('shield');
@@ -107,8 +119,12 @@ function renderMod(it,top,hotKeys){
  if(d.kind==='cross'){fill='#eceff4';stroke='#b4bfce';}
  if(selDev===d.id){stroke='#2f6fed';}
  const tp=termPoles(d), n=tp.length;
- let s=`<g class="mod${d.intro?' intro':''}" data-id="${d.id}" data-x="${it.x}" data-w="${it.w}">`;
+ let s=`<g class="mod${d.intro?' intro':''}" data-id="${d.id}" data-x="${it.x}" data-y="${y}" data-w="${it.w}">`;
  s+=`<rect x="${x}" y="${y}" width="${w}" height="${MH}" rx="3" fill="${fill}" stroke="${stroke}" stroke-width="${selDev===d.id?2.4:1.3}"/>`;
+ const svgEntry=d.svgPath&&window.SB_SVG_CATALOG&&window.SB_SVG_CATALOG.find(v=>v.path===d.svgPath);
+ if(svgEntry){
+  s+=`<image href="${escSvg(svgEntry.path)}" x="${x+2}" y="${y+7}" width="${Math.max(1,w-4)}" height="${MH-14}" preserveAspectRatio="xMidYMid meet"/>`;
+ }
  for(let k=0;k<n;k++){
   const cx=termX(it,k,n), key=d.id+':top:'+k, hot=hotKeys&&hotKeys.has(key);
   s+=`<circle class="term" data-key="${key}" cx="${cx}" cy="${y}" r="3" fill="#39424e" stroke="${hot?'#f0a30a':'none'}" stroke-width="${hot?2.6:0}"/>`;
@@ -121,15 +137,15 @@ function renderMod(it,top,hotKeys){
  }
  const t1=(d.kind==='mcb'||d.kind==='rcbo'||d.kind==='in'||d.kind==='rin')?'C'+d.inA:(d.kind==='rcd'||d.kind==='pp')?d.inA+'А':'';
  const t2=(d.kind==='rcd'||d.kind==='rcbo'||d.kind==='pp')?d.ma+' мА':(d.kind==='cross')?P.kmSize+' мод.':(d.kind==='rin'||d.kind==='rp'||d.kind==='km')?(d.ph!=null?'L'+(d.ph+1):''):'';
- if(t1) s+=`<text x="${x+w/2}" y="${y+(n?24:16)}" font-size="11" font-weight="700" text-anchor="middle" fill="#1d2733">${t1}</text>`;
- if(t2) s+=`<text x="${x+w/2}" y="${y+(n?34:26)}" font-size="8" text-anchor="middle" fill="#66758a">${t2}</text>`;
+ if(t1&&!svgEntry) s+=`<text x="${x+w/2}" y="${y+(n?24:16)}" font-size="11" font-weight="700" text-anchor="middle" fill="#1d2733">${t1}</text>`;
+ if(t2&&!svgEntry) s+=`<text x="${x+w/2}" y="${y+(n?34:26)}" font-size="8" text-anchor="middle" fill="#66758a">${t2}</text>`;
  if(d.ph!=null&&d.ph!==''&&d.kind!=='cross'){
   const by=y+(n?40:32);
   s+=`<rect x="${x+w-11}" y="${by}" width="8" height="8" rx="2" fill="${PH_BADGE[d.ph]}"/>`;
   s+=`<text x="${x+w-7}" y="${by+6.4}" font-size="6.5" font-weight="700" text-anchor="middle" fill="#fff">${d.ph===0?'L1':d.ph===1?'L2':'L3'}</text>`;
  }
  const lbl=modLabel(d);
- if(lbl){
+ if(lbl&&!svgEntry){
   const t=lbl.length>22?lbl.slice(0,21)+'…':lbl;
   s+=`<text transform="translate(${x+w/2+4},${y+MH-16}) rotate(-90)" font-size="8" fill="#43506b">${escSvg(t)}</text>`;
  }
@@ -288,35 +304,94 @@ function buildWires(rows,items,itemTop){
    }
   }
  }
- /* 4) N-шина: рядовые линии от NRX до крайнего N-клеммы + общий стояк */
- const rowsN=[];
- for(let ri=0;ri<rows.length;ri++){
-  const nDevs=rows[ri].items.filter(it=>termPoles(it.dev).some(t=>t==='N'));
-  if(!nDevs.length) continue;
-  const y=chN0(ri);
-  const xs=nDevs.map(it=>{const tp=termPoles(it.dev); return termX(it,tp.indexOf('N'),tp.length);});
-  const keys=nDevs.map(it=>it.dev.id+':bot:'+termPoles(it.dev).indexOf('N'));
-  seg([[NRX,y],[Math.max(NRX,...xs),y]],WIREN,keys,true);
-  for(const it of nDevs){
-   const tp=termPoles(it.dev), cx=termX(it,tp.indexOf('N'),tp.length);
-   seg([[cx,itemTop(ri)+MH],[cx,y]],WIREN,[it.dev.id+':bot:'+tp.indexOf('N')],true);
-  }
-  rowsN.push(ri);
+ /* 4) Нейтраль: вход N до защитных аппаратов и отдельные выходные N-шины.
+    Нельзя объединять N после разных УЗО/дифавтоматов: это обходит дифференциальную защиту. */
+ const nIntro=intro.filter(d=>poleIdx(d,'N')>=0);
+ const firstNIntro=nIntro.length?nIntro[0]:null;
+ const lastNIntro=nIntro.length?nIntro[nIntro.length-1]:null;
+ /* Вход N подаётся на верхнюю клемму первого аппарата с N-полюсом.
+    Отдельный уровень трассы не позволяет замкнуть вход на выходную N-шину. */
+ if(firstNIntro&&items[firstNIntro.id]){
+  const first=items[firstNIntro.id], idx=poleIdx(firstNIntro,'N');
+  const x=termX(first,idx,termPoles(firstNIntro).length);
+  const y=feedY(first.ri,4);
+  seg([[NRX,y],[x,y],[x,itemTop(first.ri)]],WIREN,
+      ['B:BUS:N:SUPPLY',firstNIntro.id+':top:'+idx],true);
  }
- if(rowsN.length){
-  if(rowsN.length>1){
-   let tap=null;
-   for(const d of intro){ if(poleIdx(d,'N')>=0) tap=d; }
-   if(tap&&items[tap.id]&&rowsN.includes(items[tap.id].ri)){
-    const it=items[tap.id], tp=termPoles(tap);
-    const cx=termX(it,tp.indexOf('N'),tp.length);
-    seg([[cx,itemTop(it.ri)+MH],[cx,itemTop(it.ri)+MH+8],[NRX,itemTop(it.ri)+MH+8],[NRX,chN0(rowsN[rowsN.length-1])]],WIREN,['B:BUS:N'],true);
-   }else{
-    seg([[NRX,chN0(rowsN[0])],[NRX,chN0(rowsN[rowsN.length-1])]],WIREN,['B:BUS:N'],true);
+ if(lastNIntro&&items[lastNIntro.id]){
+  const it=items[lastNIntro.id], idx=poleIdx(lastNIntro,'N');
+  const cx=termX(it,idx,termPoles(lastNIntro).length), cy=itemTop(it.ri)+MH;
+  const ny=feedY(0,3), nx=NRX;
+  seg([[cx,cy],[cx,cy+8],[nx,cy+8],[nx,ny]],WIREN,['B:BUS:N:IN',lastNIntro.id+':bot:'+idx],true);
+  for(let ri=0;ri<rows.length;ri++){
+   const heads=rows[ri].items.filter(x=>!x.dev.intro&&!x.dev.parent&&poleIdx(x.dev,'N')>=0);
+   if(!heads.length) continue;
+   const xs=heads.map(x=>termX(x,poleIdx(x.dev,'N'),termPoles(x.dev).length));
+   const y=feedY(ri,3);
+   seg([[nx,y],[Math.max(nx,...xs),y]],WIREN,['B:BUS:N:IN',...heads.map(x=>x.dev.id+':top:'+poleIdx(x.dev,'N'))],true);
+   for(const h of heads){
+    const hx=termX(h,poleIdx(h.dev,'N'),termPoles(h.dev).length);
+    seg([[hx,y],[hx,itemTop(ri)]],WIREN,['B:BUS:N:IN',h.dev.id+':top:'+poleIdx(h.dev,'N')],true);
    }
   }
-  wires.push({pts:[],color:WIREN,keys:[],label:'N',x:P.rowW*MW+PAD*2-30,y:chN0(0)-6});
+ }else{
+  /* При вводном автомате 3P нейтраль не проходит через него:
+     подаём N напрямую на входные клеммы головных УЗО/дифавтоматов. */
+  const nx=NRX;
+  for(let ri=0;ri<rows.length;ri++){
+   const heads=rows[ri].items.filter(x=>!x.dev.intro&&!x.dev.parent&&poleIdx(x.dev,'N')>=0);
+   if(!heads.length) continue;
+   const xs=heads.map(x=>termX(x,poleIdx(x.dev,'N'),termPoles(x.dev).length));
+   const y=feedY(ri,3);
+   const keys=['B:BUS:N:IN',...heads.map(x=>x.dev.id+':top:'+poleIdx(x.dev,'N'))];
+   seg([[nx,y],[Math.max(nx,...xs),y]],WIREN,keys,true);
+   for(const h of heads){
+    const hx=termX(h,poleIdx(h.dev,'N'),termPoles(h.dev).length);
+    seg([[hx,y],[hx,itemTop(ri)]],WIREN,['B:BUS:N:IN',h.dev.id+':top:'+poleIdx(h.dev,'N')],true);
+   }
+  }
  }
+ /* Выходная нейтраль каждой группы УЗО остаётся изолированной от входной N-шины
+    и от выходов других УЗО. Горизонтальный участок — условное обозначение N-шины группы. */
+ const nLabels=[];
+ for(const d of devs){
+  if(d.kind==='rcd'){
+   const r=byId[d.id];
+   if(!r) continue;
+   const nIdx=poleIdx(d,'N');
+   if(nIdx<0) continue;
+   const kids=devs.filter(x=>x.parent===d.id).map(x=>byId[x.id]).filter(Boolean);
+   if(!kids.length) continue;
+   const y=chN0(r.ri), x0=termX(r,nIdx,termPoles(d).length);
+   const busKey='B:BUS:N:OUT:'+d.id;
+   const sameRow=kids.filter(k=>k.ri===r.ri);
+   const sameXs=sameRow.map(k=>PAD+k.x*MW+k.w*MW/2);
+   const sameRight=Math.max(x0,...sameXs);
+   seg([[x0,itemTop(r.ri)+MH],[x0,y],[sameRight,y]],WIREN,[d.id+':bot:'+nIdx,busKey],true);
+   if(sameXs.length) nLabels.push({x:(Math.min(x0,...sameXs)+sameRight)/2,y:y-5});
+   /* Если группа не помещается в один ряд, продолжаем её собственную N-шину
+      через межрядный жёлоб. Не подключаем её к входной N или соседним группам. */
+   const otherRows=[...new Set(kids.filter(k=>k.ri!==r.ri).map(k=>k.ri))].sort((a,b)=>a-b);
+   for(const ri of otherRows){
+    const rowKids=kids.filter(k=>k.ri===ri);
+    const xs=rowKids.map(k=>PAD+k.x*MW+k.w*MW/2);
+    const vx=gutterX(rowKids[0]);
+    const targetY=chN0(ri), targetX=Math.max(vx,...xs);
+    const path=[[x0,y],[vx,y]];
+    for(let rr=r.ri;rr<ri;rr++) path.push([vx,chN0(rr)+2],[vx,chN0(rr+1)]);
+    path.push([vx,targetY],[targetX,targetY]);
+    seg(path,WIREN,[d.id+':bot:'+nIdx,busKey],true);
+    nLabels.push({x:(Math.min(vx,...xs)+targetX)/2,y:targetY-5});
+   }
+  }else if(d.kind==='rcbo'){
+   const it=byId[d.id], nIdx=poleIdx(d,'N');
+   if(!it||nIdx<0) continue;
+   const x=termX(it,nIdx,termPoles(d).length), y=chN0(it.ri);
+   seg([[x,itemTop(it.ri)+MH],[x,y],[x+Math.max(12,it.w*MW/2),y]],WIREN,[d.id+':bot:'+nIdx,'B:BUS:N:OUT:'+d.id],true);
+   nLabels.push({x:x+Math.max(12,it.w*MW/4),y:y-5});
+  }
+ }
+ for(const p of nLabels) wires.push({pts:[],color:WIREN,keys:[],label:'N',x:p.x,y:p.y});
  /* 5) PE-шина: линия в каждом ряду + общий стояк, без отводов к аппаратам */
  const wEnd=Math.max(PEX+20,P.rowW*MW+PAD);
  for(let ri=0;ri<rows.length;ri++) seg([[PEX,chPE(ri)],[wEnd,chPE(ri)]],WIREE,['B:BUS:PE'],true);
@@ -411,7 +486,7 @@ function buildWires(rows,items,itemTop){
    w+=`<path class="wire${cls}" data-t="${x.keys.join('|')}" ${dAttr} fill="none" stroke="${x.color}" stroke-width="${hot?3.2:1.7}" stroke-linejoin="round" opacity="${hot?0.98:match?0.12:0.92}"/>`;
   }
  }
- return {w,hotKeys};
+ return {w,hotKeys,wires};
 }
 /* --- перетаскивание модулей и трассировка клемм (pointer events) --- */
 /* --- перетаскивание модулей и трассировка клемм (pointer events) --- */
@@ -433,50 +508,75 @@ function bindShieldDnD(){
  });
  svg.querySelectorAll('.mod').forEach(g=>{
   g.addEventListener('pointerdown',e=>{
-   if(e.button) return;
+   /* Клеммы выбираются касанием; pointerdown не должен запускать drag
+      родительского аппарата и отменять синтетический click на телефоне. */
+   if(e.target&&e.target.closest&&e.target.closest('.term-hit')) return;
+   if(e.button||e.isPrimary===false) return;
    e.preventDefault();
+   const pointerId=e.pointerId;
    const dragId=g.dataset.id;
-   const src=P.built.devices.find(d=>d.id===dragId);
-   let hover=null, ghost=null;
+   const startX=e.clientX, startY=e.clientY;
+   let dragging=false, hover=null, ghost=null;
+   const removePreview=()=>{
+    if(ghost){ ghost.remove(); ghost=null; }
+    if(hover) hover.style.outline='';
+    hover=null;
+   };
    const move=ev=>{
-    /* призрак: контур места, куда встанет модуль (живой перерендер не делаем) */
-    const r=svg.getBoundingClientRect();
-    if(!ghost){
-     ghost=document.createElementNS('http://www.w3.org/2000/svg','rect');
-     ghost.setAttribute('fill','none');
-     ghost.setAttribute('stroke','#2f6fed');
-     ghost.setAttribute('stroke-dasharray','5 4');
-     ghost.setAttribute('pointer-events','none');
-     svg.appendChild(ghost);
+    if(pointerId!==undefined&&ev.pointerId!==pointerId) return;
+    if(!dragging){
+     const dx=ev.clientX-startX, dy=ev.clientY-startY;
+     if(dx*dx+dy*dy<36) return;
+     dragging=true;
     }
-    const sw=src?devW(src):1;
-    const col=Math.max(0,Math.min(P.rowW-sw,Math.floor((ev.clientX-r.left-PAD)/MW)));
-    const row=Math.max(0,Math.min(P.rows-1,Math.floor((ev.clientY-r.top-34)/RAILH)));
-    const rowTop=PAD+row*RAILH+34;
-    ghost.setAttribute('x',String(PAD+col*MW+1.5));
-    ghost.setAttribute('y',String(rowTop));
-    ghost.setAttribute('width',String(sw*MW-3));
-    ghost.setAttribute('height',String(MH));
     const el=document.elementFromPoint?document.elementFromPoint(ev.clientX,ev.clientY):null;
     const gm=el&&el.closest?el.closest('.mod'):null;
     if(hover&&hover!==gm) hover.style.outline='';
-    hover=gm;
-    if(gm&&gm.dataset.id!==dragId) gm.style.outline='2px dashed #2f6fed';
+    hover=gm&&gm.dataset.id!==dragId?gm:null;
+    if(hover){
+     hover.style.outline='2px dashed #2f6fed';
+     /* Вертикальная метка показывает реальную точку вставки — перед целью.
+        Координаты берём из самой отрисованной группы, а не из указателя. */
+     if(!ghost){
+      ghost=document.createElementNS('http://www.w3.org/2000/svg','rect');
+      ghost.setAttribute('fill','#2f6fed');
+      ghost.setAttribute('fill-opacity','0.9');
+      ghost.setAttribute('pointer-events','none');
+      svg.appendChild(ghost);
+     }
+     const x=Number(hover.dataset.x), y=Number(hover.dataset.y);
+     ghost.setAttribute('x',String(PAD+x*MW-1.5));
+     ghost.setAttribute('y',String(y));
+     ghost.setAttribute('width','3');
+     ghost.setAttribute('height',String(MH));
+    }else if(ghost){
+     ghost.remove();
+     ghost=null;
+    }
    };
-   const up=()=>{
+   const cleanup=()=>{
     document.removeEventListener('pointermove',move);
     document.removeEventListener('pointerup',up);
-    if(ghost){ ghost.remove(); ghost=null; }
-    if(hover) hover.style.outline='';
-    if(hover&&hover.dataset.id!==dragId){
+    document.removeEventListener('pointercancel',cancel);
+    removePreview();
+   };
+   const up=ev=>{
+    if(pointerId!==undefined&&ev.pointerId!==pointerId) return;
+    const target=hover;
+    cleanup();
+    if(target){
      const arr=P.built.devices;
-     const from=arr.findIndex(d=>d.id===dragId), to=arr.findIndex(d=>d.id===hover.dataset.id);
+     const from=arr.findIndex(d=>d.id===dragId), to=arr.findIndex(d=>d.id===target.dataset.id);
      if(from>=0&&to>=0&&from!==to){ arr.splice(to,0,arr.splice(from,1)[0]); renderShield(); save(); }
     }
-    hover=null;
+   };
+   const cancel=ev=>{
+    if(pointerId!==undefined&&ev.pointerId!==pointerId) return;
+    cleanup();
    };
    document.addEventListener('pointermove',move);
    document.addEventListener('pointerup',up);
+   document.addEventListener('pointercancel',cancel);
   });
   g.addEventListener('click',()=>{ selDev=g.dataset.id; selTerm=null; renderShield(); renderProps(); });
  });

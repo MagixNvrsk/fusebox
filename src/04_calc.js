@@ -1,10 +1,31 @@
 /* ===== Расчёт автоматики (автосборка) ===== */
 function lineCurrent(l){
- return P.phases==1? l.w/(230*COSF) : l.w/(Math.sqrt(3)*400*COSF);
+ // Обычная конечная линия в бытовом щите однофазная, даже если ввод щита
+ // трёхфазный: она подключена к одной фазе и N (230 В).
+ // Трёхфазный потребитель должен быть явно помечен threePhase=true.
+ const voltage=l.threePhase===true?Math.sqrt(3)*400:230;
+ return l.w/(voltage*COSF);
 }
 function pickBreaker(i){ for(const b of BREAKERS){ if(b>=i) return b; } return null; }
 function leakOf(l){ return 0.01*lineCurrent(l)+0.001*(l.len||0); } /* мА: ~10 мкА/А + 1 мкА/м */
 function sumLeakOk(leak,ma){ return leak<=ma/3; }
+/* Номинал группового УЗО проверяется по наибольшему току одной фазы.
+   Трёхполюсный автомат проводит свой номинальный ток по каждой фазе,
+   а не складывает его трижды в общий ток УЗО. */
+function groupPhaseCurrents(lines,phases){
+ const currents=[0,0,0];
+ for(const x of lines){
+  if(x.l?x.l.threePhase===true:x.pole>=3){
+   currents[0]+=x.b??x.inA??0;
+   currents[1]+=x.b??x.inA??0;
+   currents[2]+=x.b??x.inA??0;
+  }else{
+   const ph=phases===1?0:clampPhase(x.phase??x.ph??x.l?.phase??0);
+   currents[ph]+=x.b??x.inA??0;
+  }
+ }
+ return phases===1?currents[0]:Math.max(...currents);
+}
 
 function assemble(){
  const errs=[],warns=[];
@@ -44,10 +65,11 @@ function assemble(){
  });
  /* --- распределение по фазам (auto) --- */
  if(P.phases==3){
-  const auto=calcLines.filter(x=>x.l.phase==='auto'||x.l.phase==null).sort((a,b)=>b.l.w-a.l.w);
+  const auto=calcLines.filter(x=>!x.l.threePhase&&(x.l.phase==='auto'||x.l.phase==null)).sort((a,b)=>b.l.w-a.l.w);
   const load=[0,0,0];
+  calcLines.filter(x=>x.l.threePhase).forEach(x=>{load[0]+=x.l.w/3;load[1]+=x.l.w/3;load[2]+=x.l.w/3;});
   for(const x of auto){ const f=load.indexOf(Math.min(...load)); x.phase=f; load[f]+=x.l.w; }
-  calcLines.forEach(x=>{ if(x.l.phase!=='auto') x.phase=clampPhase(x.l.phase); });
+  calcLines.forEach(x=>{ if(x.l.threePhase)x.phase=null; else if(x.l.phase!=='auto'&&x.l.phase!=null) x.phase=clampPhase(x.l.phase); });
  }
  /* --- группировка линий под УЗО --- */
  const groups=[]; const used=new Set();
@@ -58,9 +80,10 @@ function assemble(){
   const grp={ma:x.l.rcd,lines:[x]};
   for(const y of sorted){
    if(used.has(y.l.id)||y.l.rcd!==grp.ma) continue;
-   const newSum=grp.lines.reduce((s,g2)=>s+g2.b,0)+y.b;
+   const candidateLines=[...grp.lines,y];
+   const newSum=groupPhaseCurrents(candidateLines,P.phases);
    const newLeak=grp.lines.reduce((s,g2)=>s+g2.leak,0)+y.leak;
-   const rcdPick=RCD_ROW.find(r=>r>=newSum&&r>=Math.max(...grp.lines.map(g2=>g2.b),y.b)&&r<=(grp.ma===10?63:100));
+   const rcdPick=RCD_ROW.find(r=>r>=newSum&&r<=(grp.ma===10?63:100));
    if(rcdPick&&sumLeakOk(newLeak,grp.ma)){ grp.lines.push(y); used.add(y.l.id); }
   }
   groups.push(grp);
@@ -68,18 +91,17 @@ function assemble(){
  /* --- создание устройств --- */
  const pole=P.phases==1?2:4;
  for(const g of groups){
-  const sumIn=g.lines.reduce((s,x)=>s+x.b,0);
+  const sumIn=groupPhaseCurrents(g.lines,P.phases);
   const sumLeak=g.lines.reduce((s,x)=>s+x.leak,0);
-  const maxB=Math.max(...g.lines.map(x=>x.b));
-  const rcdA=RCD_ROW.find(r=>r>=sumIn&&r>=maxB&&r<=(g.ma===10?63:100))||63;
-  if(g.lines.length===1){
+  const rcdA=RCD_ROW.find(r=>r>=sumIn&&r<=(g.ma===10?63:100))||63;
+  if(g.lines.length===1&&!g.lines[0].l.threePhase){
    const x=g.lines[0];
-   add({kind:'rcbo',pole,inA:x.b,ma:g.ma,lineId:x.l.id,ph:P.phases==3?x.phase:null});
+   add({kind:'rcbo',pole:P.phases==1?2:2,inA:x.b,ma:g.ma,lineId:x.l.id,ph:P.phases==3?x.phase:null});
    if(sumLeak>g.ma/3) warns.push(`«${x.l.name}»: расчётная утечка ${sumLeak.toFixed(2)} мА близка к порогу УЗО ${g.ma} мА.`);
   }else{
    const rcd=add({kind:'rcd',pole,inA:rcdA,ma:g.ma});
    if(sumLeak>g.ma/3) warns.push(`УЗО ${rcdA} А / ${g.ma} мА: суммарная утечка линий ${sumLeak.toFixed(2)} мА превышает треть номинала — разнесите линии по разным УЗО.`);
-   for(const x of g.lines) add({kind:'mcb',pole:1,inA:x.b,lineId:x.l.id,parent:rcd.id,ph:P.phases==3?x.phase:null});
+   for(const x of g.lines) add({kind:'mcb',pole:x.l.threePhase?3:1,inA:x.b,lineId:x.l.id,parent:rcd.id,ph:(!x.l.threePhase&&P.phases==3)?x.phase:null});
   }
  }
  /* --- упаковка по рейкам --- */
@@ -93,6 +115,8 @@ function assemble(){
 }
 function clampPhase(p){ p=parseInt(p); return [0,1,2].includes(p)?p:0; }
 function devW(d){
+ if(d.catalogWidth!=null&&Number.isFinite(Number(d.catalogWidth))&&Number(d.catalogWidth)>0)
+  return Number(d.catalogWidth);
  switch(d.kind){
   case 'mcb': return d.pole||1;
   case 'rcbo': case 'rcd': return d.pole>=3?4:2;
@@ -114,6 +138,7 @@ function crosscheck(){
  const c=P.built;
  if(c.used>c.cap) out.push(['e',`Ёмкость щита: занято ${c.used} из ${c.cap} модулей.`]);
  for(const l of P.lines){
+  if(l.threePhase===true&&P.phases!==3) out.push(['e',`«${l.name}»: трёхфазную линию нельзя подключить к однофазному щиту.`]);
   const I=lineCurrent(l), b=pickBreaker(I);
   if(b){ const maxB=CABLE_AMP[l.c]||16;
    if(b>maxB) out.push(['e',`«${l.name}»: автомат ${b} А превышает допустимый ток кабеля ${l.c} мм² (${maxB} А).`]);
@@ -122,9 +147,22 @@ function crosscheck(){
  for(const d of c.devices){
   if(d.kind==='rcd'){
    const kids=c.devices.filter(x=>x.parent===d.id);
-   const sumIn=kids.reduce((s,x)=>s+x.inA,0);
-   if(sumIn>d.inA) out.push(['e',`УЗО ${d.inA} А: сумма номиналов подключённых автоматов ${sumIn} А превышает номинал УЗО.`]);
+   const sumIn=groupPhaseCurrents(kids.map(x=>({pole:x.pole,inA:x.inA,ph:x.ph})),P.phases);
+   if(sumIn>d.inA) out.push(['e',`УЗО ${d.inA} А: расчётная сумма номиналов на наиболее нагруженной фазе ${sumIn} А превышает номинал УЗО.`]);
    if(!kids.length) out.push(['w',`УЗО ${d.inA} А / ${d.ma} мА: к нему не подключён ни один автомат.`]);
+    if(P.phases===3){
+     if(d.pole!==4) out.push(['e',`УЗО ${d.inA} А / ${d.ma} мА: в трёхфазном щите групповое УЗО должно быть четырёхполюсным (4P).`]);
+     for(const k of kids){
+      if(k.kind!=='mcb') continue;
+      const line=lineById(k.lineId);
+      const three=line?line.threePhase===true:k.pole>=3;
+      const expectedPole=three?3:1;
+      const label=line?line.name:(k.lineId||k.id);
+      if(k.pole!==expectedPole) out.push(['e',`«${label}»: для ${three?'трёхфазной':'однофазной'} линии под групповым УЗО нужен автомат ${expectedPole}P, сейчас ${k.pole}P.`]);
+      if(three&&k.ph!=null&&k.ph!=='') out.push(['e',`«${label}»: трёхфазный автомат не должен быть закреплён за одной фазой — он занимает L1, L2 и L3.`]);
+      if(!three&&(k.ph==null||k.ph===''||![0,1,2].includes(Number(k.ph)))) out.push(['e',`«${label}»: однофазному автомату под четырёхполюсным УЗО нужно назначить фазу L1, L2 или L3.`]);
+     }
+    }
   }
   if(d.kind==='rin'&&d.ph!=null) out.push(['i',`Резервный автомат ${d.inA} А питает только фазу L${d.ph+1} — при переключении на резерв остальные фазы останутся без питания.`]);
  }

@@ -1,42 +1,40 @@
-# Сборка fusebox-shield-builder в репозитории
+# Сборка ShieldBuilder
+
+## Быстрый запуск
+
+Готовая самодостаточная страница находится в корне репозитория:
+
+`fusebox-shield-builder.html`
+
+Её можно открыть в современном браузере. Проекты и настройки сохраняются в
+localStorage браузера.
+
+## Пересборка после изменения исходников
+
+Требуется Node.js 20 или новее:
+
+```bash
+npm test
+npm run build
+```
+
+Команда `npm test` запускает регрессионные тесты. `npm run build` проверяет
+синтаксис и собирает `fusebox-shield-builder.html` из файлов `src/`.
+
+Альтернативная сборка в Linux/macOS:
+
+```bash
+bash build.sh
+```
 
 ## Структура
-```
-src/                       исходники по модулям
-build.js                   сборка через node
-build.sh                   сборка через bash (node опционально)
-fusebox-shield-builder.html  результат сборки
-```
 
-## Сборка
-```
-node build.js      # сборка + проверка синтаксиса
-bash build.sh      # без node
-```
+- `src/01_head.html`, `src/02_body.html` — оболочка и интерфейс.
+- `src/03_data.js` — базовая модель проекта и справочники потребителей.
+- `src/equipment-catalog.js`, `src/global-rules-loader.js` — каталог и правила проверки.
+- `src/04_calc.js` … `src/08_main.js` — расчёт, схема, интерфейс и хранение.
+- `src/09_catalog-validation.js` — адаптер модели проекта к расширенному валидатору.
+- `tests/` — регрессионные тесты.
+- `fusebox-shield-builder.html` — собранное приложение; обновляется сборкой.
 
-## Выложить в репозиторий
-```
-git clone git@git.sourcecraft.dev/magix27/fusebox.git
-cd fusebox
-cp -r <путь>/src .
-cp build.js build.sh package.json .
-bash build.sh
-git add -A
-git commit -m "Исходники по модулям + скрипты сборки"
-git push origin main
-```
-
-Если репозиторий уже склонирован и заполнен:
-```
-cd fusebox
-git pull
-cp -r <путь>/src .
-bash build.sh
-git add -A && git commit -m "Обновление исходников" && git push
-```
-
-## Проверка после сборки
-1. Открыть fusebox-shield-builder.html в браузере - демо "Дом в Раевской" собирается автоматически.
-2. Клик по клемме на схеме - подсветка пути провода (шины толстые, провода тонкие).
-3. "Сохранить проект" в сайдбаре - запись в списке "Проекты", загрузка и удаление.
-4. Экспорт/импорт JSON, печать/PDF.
+Все изменения приложения вносите в `src/`, а не непосредственно в собранный HTML.

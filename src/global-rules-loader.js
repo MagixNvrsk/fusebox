@@ -50,17 +50,23 @@
       heating: { diffCurrent: 10, type: 'A', note: 'тёплый пол и обогрев во влажных зонах: УЗО 10 мА' }
     },
     profiles: {
-      relaxed: { description: 'Мягкий режим', rules: { enabled: {}, severity_overrides: {} } },
+      relaxed: { description: 'Мягкий режим',
+        rules: { enabled: { load_breaker_high: false, rcd_diff_current: false },
+          severity_overrides: { chain_order: 'info', rcd_type_ac: 'info' } } },
       default: { description: 'Штатный режим', rules: { enabled: {}, severity_overrides: {} } },
       strict:  { description: 'Строгий режим',
-                 thresholds: { load_breaker_min_margin: 1.15, voltage_drop_warn_pct: 2,
-                               phase_imbalance_warn_pct: 10, capacity_free_modules_min: 4 },
-                 rules: { enabled: {}, severity_overrides: {} } }
+        thresholds: { load_breaker_min_margin: 1.15, voltage_drop_warn_pct: 2,
+          phase_imbalance_warn_pct: 10, capacity_free_modules_min: 4 },
+        rules: { enabled: { load_breaker_high: true, rcd_diff_current: true },
+          severity_overrides: { rcd_type_ac: 'error', solar_anti_islanding: 'error' } } }
     },
     rules: { enabled: {}, severity_overrides: {}, custom_messages: {} }
   };
 
   var config = JSON.parse(JSON.stringify(DEFAULT_CONFIG));
+  // Профили строятся от базовой конфигурации, а не от предыдущего профиля.
+  var baseThresholds = JSON.parse(JSON.stringify(DEFAULT_CONFIG.thresholds));
+  var baseRules = JSON.parse(JSON.stringify(DEFAULT_CONFIG.rules));
   var baseValidate = null; // оригинальный validateLayout
 
   function isObj(x) { return x && typeof x === 'object' && !Array.isArray(x); }
@@ -87,11 +93,14 @@
       return config;
     }
     config.active_profile = name;
+    config.thresholds = JSON.parse(JSON.stringify(baseThresholds));
     if (prof.thresholds) deepMerge(config.thresholds, prof.thresholds);
     var profRules = prof.rules || {};
-    config.rules.enabled = deepMerge({}, profRules.enabled || {});
-    config.rules.severity_overrides = deepMerge({}, profRules.severity_overrides || {});
-    // custom_messages из базового конфига сохраняются между профилями.
+    config.rules.enabled = deepMerge(
+      deepMerge({}, baseRules.enabled || {}), profRules.enabled || {});
+    config.rules.severity_overrides = deepMerge(
+      deepMerge({}, baseRules.severity_overrides || {}), profRules.severity_overrides || {});
+    config.rules.custom_messages = deepMerge({}, baseRules.custom_messages || {});
     if (!silent) console.info('[SB] Профиль правил: ' + name);
     return config;
   }
@@ -145,13 +154,17 @@
 
   var SB = global.SB = global.SB || {};
   SB.setGlobalRules = function (patch) {
+    patch = patch || {};
+    if (isObj(patch.thresholds)) deepMerge(baseThresholds, patch.thresholds);
+    if (isObj(patch.rules)) deepMerge(baseRules, patch.rules);
     deepMerge(config, patch);
-    applyToCatalog();
     applyProfileInternal(config.active_profile || 'default', true);
+    applyToCatalog();
     return config;
   };
   SB.applyProfile = function (name) {
     applyProfileInternal(name, false);
+    applyToCatalog();
     return config;
   };
   SB.activeProfile = function () { return config.active_profile; };

@@ -138,8 +138,10 @@
     D({ id: 'iek_vm47_c25_2p', category: 'main_breaker',
       name: 'Автомат вводной IEK ВА47-29 2P C25 4.5кА (1ф до 5.5 кВт)',
       manufacturer: 'IEK', series: 'ВА47-29', poles: 2, rated_current: 25,
-      trip_characteristic: 'C', rated_voltage: 230, breaking_capacity: 4.5,
-      width_modules: 2, standards: ['ГОСТ IEC 60898-1'],
+      trip_characteristic: 'C', rated_voltage: 400, breaking_capacity: 4.5,
+      width_modules: 2, article: 'MVA20-2-025-C', data_status: 'verified',
+      source_url: 'https://www.iek.ru/products/catalog/modulnoe_oborudovanie/modulnoe_oborudovanie_karat/modulnye_avtomaticheskie_vyklyuchateli_karat/modulnye_avtomaticheskie_vyklyuchateli_va47_29/modulnye_avtomaticheskie_vyklyuchateli_va47_29_khar_ka_c/karat_avtomaticheskiy_vyklyuchatel_va47_29_2p_c_25a_4_5ka_iek',
+      standards: ['ГОСТ IEC 60898-1'],
       recommended_for: ['ввод 1ф 5.5 кВт'],
       rules: { position: 'first' } }),
     D({ id: 'iek_vm47_c32_2p', category: 'main_breaker',
@@ -181,8 +183,48 @@
       name: 'Автомат вводной ABB S203 C40 3P 6кА',
       manufacturer: 'ABB', series: 'S200', poles: 3, rated_current: 40,
       trip_characteristic: 'C', rated_voltage: 400, breaking_capacity: 6,
-      width_modules: 3, standards: ['ГОСТ IEC 60898-1'],
+      width_modules: 3, standards: ['ГОСТ IEC 60898-1'], svg_path: 'svg/Автоматы/ABB_AV_S203.svg',
       recommended_for: ['ввод 3ф, повышенная отключающая способность'],
+      rules: { position: 'first' } }),
+
+    D({ id: 'iek_va47_c50_4p', category: 'main_breaker',
+      name: 'Автомат вводной IEK ВА47-29 4P C50 4,5кА',
+      manufacturer: 'IEK', series: 'ВА47-29', poles: 4, rated_current: 50,
+      trip_characteristic: 'C', rated_voltage: 400, breaking_capacity: 4.5,
+      width_modules: 4, article: 'UI-VA20-4-050-C', data_status: 'verified',
+      source_url: 'https://www.iek.ru/products/catalog/modulnoe_oborudovanie/modulnoe_oborudovanie_union/modulnye_avtomaticheskie_vyklyuchateli_union/modulnye_avtomaticheskie_vyklyuchateli_va47_29/modulnye_avtomaticheskie_vyklyuchateli_va47_29_khar_ka_c/avtomaticheskiy_vyklyuchatel_va47_29_4p_c_50a_4_5ka_union_iek',
+      standards: ['ГОСТ IEC 60898-1'],
+      recommended_for: ['ввод 3ф с нейтралью, 4P'],
+      rules: { position: 'first' } }),
+
+    D({ id: 'iek_union_c10_1p', category: 'group_breaker',
+      name: 'Автомат IEK ВА47-29 UNION 1P C10 4,5кА',
+      manufacturer: 'IEK', series: 'ВА47-29 UNION', poles: 1, rated_current: 10,
+      trip_characteristic: 'C', rated_voltage: 230, breaking_capacity: 4.5,
+      width_modules: 1, article: 'UI-VA20-1-010-C', data_status: 'verified',
+      source_url: 'https://www.iek.ru/products/catalog/modulnoe_oborudovanie/modulnoe_oborudovanie_union/modulnye_avtomaticheskie_vyklyuchateli_union/modulnye_avtomaticheskie_vyklyuchateli_va47_29/modulnye_avtomaticheskie_vyklyuchateli_va47_29_khar_ka_c/avtomaticheskiy_vyklyuchatel_va47_29_1p_c_10a_4_5ka_union_iek',
+      standards: ['ГОСТ IEC 60898-1'],
+      recommended_for: ['однофазные линии освещения'],
+      rules: { position: 'group' } }),
+
+    D({ id: 'iek_union_c16_2p', category: 'main_breaker',
+      name: 'Автомат IEK ВА47-29 UNION 2P C16 4,5кА',
+      manufacturer: 'IEK', series: 'ВА47-29 UNION', poles: 2, rated_current: 16,
+      trip_characteristic: 'C', rated_voltage: 400, breaking_capacity: 4.5,
+      width_modules: 2, article: 'UI-VA20-2-016-C', data_status: 'verified',
+      source_url: 'https://www.iek.ru/products/catalog/modulnoe_oborudovanie/modulnoe_oborudovanie_union/modulnye_avtomaticheskie_vyklyuchateli_union/modulnye_avtomaticheskie_vyklyuchateli_va47_29/modulnye_avtomaticheskie_vyklyuchateli_va47_29_khar_ka_c/avtomaticheskiy_vyklyuchatel_va47_29_2p_c_16a_4_5ka_union_iek',
+      standards: ['ГОСТ IEC 60898-1'],
+      recommended_for: ['двухполюсная защита однофазной цепи'],
+      rules: { position: 'first' } }),
+
+    D({ id: 'iek_union_c16_4p', category: 'main_breaker',
+      name: 'Автомат IEK ВА47-29 UNION 4P C16 4,5кА',
+      manufacturer: 'IEK', series: 'ВА47-29 UNION', poles: 4, rated_current: 16,
+      trip_characteristic: 'C', rated_voltage: 400, breaking_capacity: 4.5,
+      width_modules: 4, article: 'UI-VA20-4-016-C', data_status: 'verified',
+      source_url: 'https://www.iek.ru/products/catalog/modulnoe_oborudovanie/modulnoe_oborudovanie_union/modulnye_avtomaticheskie_vyklyuchateli_union/modulnye_avtomaticheskie_vyklyuchateli_va47_29/modulnye_avtomaticheskie_vyklyuchateli_va47_29_khar_ka_c/avtomaticheskiy_vyklyuchatel_va47_29_4p_c_16a_4_5ka_union_iek',
+      standards: ['ГОСТ IEC 60898-1'],
+      recommended_for: ['четырёхполюсная защита трёхфазной цепи с нейтралью'],
       rules: { position: 'first' } }),
 
     // ---------- Групповые автоматы ----------
@@ -204,7 +246,9 @@
       name: 'Автомат IEK ВА47-29 1P C16 4.5кА',
       manufacturer: 'IEK', series: 'ВА47-29', poles: 1, rated_current: 16,
       trip_characteristic: 'C', rated_voltage: 230, breaking_capacity: 4.5,
-      width_modules: 1, standards: ['ГОСТ IEC 60898-1'],
+      width_modules: 1, article: 'UI-VA20-1-016-C', data_status: 'verified',
+      source_url: 'https://www.iek.ru/products/catalog/modulnoe_oborudovanie/modulnoe_oborudovanie_union/modulnye_avtomaticheskie_vyklyuchateli_union/modulnye_avtomaticheskie_vyklyuchateli_va47_29/modulnye_avtomaticheskie_vyklyuchateli_va47_29_khar_ka_c/avtomaticheskiy_vyklyuchatel_va47_29_1p_c_16a_4_5ka_union_iek',
+      standards: ['ГОСТ IEC 60898-1'],
       recommended_for: ['розеточные группы', 'стандартные линии'],
       rules: { position: 'group' } }),
     D({ id: 'iek_va47_c20_1p', category: 'group_breaker',
@@ -253,14 +297,14 @@
       name: 'Автомат ABB S201 C10 6кА',
       manufacturer: 'ABB', series: 'S200', poles: 1, rated_current: 10,
       trip_characteristic: 'C', rated_voltage: 230, breaking_capacity: 6,
-      width_modules: 1, standards: ['ГОСТ IEC 60898-1'],
+      width_modules: 1, standards: ['ГОСТ IEC 60898-1'], svg_path: 'svg/Автоматы/ABB_AV_S201.svg',
       recommended_for: ['освещение, премиум-серия'],
       rules: { position: 'group' } }),
     D({ id: 'abb_s201_c16', category: 'group_breaker',
       name: 'Автомат ABB S201 C16 6кА',
       manufacturer: 'ABB', series: 'S200', poles: 1, rated_current: 16,
       trip_characteristic: 'C', rated_voltage: 230, breaking_capacity: 6,
-      width_modules: 1, standards: ['ГОСТ IEC 60898-1'],
+      width_modules: 1, standards: ['ГОСТ IEC 60898-1'], svg_path: 'svg/Автоматы/ABB_AV_S201.svg',
       compatible_with: ['abb_comb_guide'],
       recommended_for: ['розеточные группы, 6 кА'],
       rules: { position: 'group' } }),
@@ -268,7 +312,7 @@
       name: 'Автомат ABB S201 C20 6кА',
       manufacturer: 'ABB', series: 'S200', poles: 1, rated_current: 20,
       trip_characteristic: 'C', rated_voltage: 230, breaking_capacity: 6,
-      width_modules: 1, standards: ['ГОСТ IEC 60898-1'],
+      width_modules: 1, standards: ['ГОСТ IEC 60898-1'], svg_path: 'svg/Автоматы/ABB_AV_S201.svg',
       recommended_for: ['усиленные розеточные группы'],
       rules: { position: 'group' } }),
 
@@ -295,7 +339,84 @@
       recommended_for: ['резерв 3ф до 40 кВт'],
       rules: { position: 'input' } }),
 
+    // Проверенные трёхполюсные автоматы IEK ВА47-29 UNION.
+    D({ id: 'iek_union_c10_3p', category: 'main_breaker',
+      name: 'Автомат IEK ВА47-29 UNION 3P C10 4,5кА',
+      manufacturer: 'IEK', series: 'ВА47-29 UNION', poles: 3, rated_current: 10,
+      trip_characteristic: 'C', rated_voltage: 400, breaking_capacity: 4.5,
+      width_modules: 3, article: 'UI-VA20-3-010-C', data_status: 'verified',
+      source_url: 'https://www.iek.ru/products/catalog/modulnoe_oborudovanie/modulnoe_oborudovanie_union/modulnye_avtomaticheskie_vyklyuchateli_union/modulnye_avtomaticheskie_vyklyuchateli_va47_29/modulnye_avtomaticheskie_vyklyuchateli_va47_29_khar_ka_c/avtomaticheskiy_vyklyuchatel_va47_29_3p_c_10a_4_5ka_union_iek',
+      standards: ['ГОСТ IEC 60898-1'],
+      recommended_for: ['трёхфазные вводные и распределительные линии; номинал проверять по кабелю и нагрузке'],
+      rules: { position: 'first' } }),
+    D({ id: 'iek_union_c16_3p', category: 'main_breaker',
+      name: 'Автомат IEK ВА47-29 UNION 3P C16 4,5кА',
+      manufacturer: 'IEK', series: 'ВА47-29 UNION', poles: 3, rated_current: 16,
+      trip_characteristic: 'C', rated_voltage: 400, breaking_capacity: 4.5,
+      width_modules: 3, article: 'UI-VA20-3-016-C', data_status: 'verified',
+      source_url: 'https://www.iek.ru/products/catalog/modulnoe_oborudovanie/modulnoe_oborudovanie_union/modulnye_avtomaticheskie_vyklyuchateli_union/modulnye_avtomaticheskie_vyklyuchateli_va47_29?page=eJyLVgqvci33rSzPTAnPMYoM8Sz3zXI09HX3zYwIVIoFAKHcChI',
+      standards: ['ГОСТ IEC 60898-1'],
+      recommended_for: ['трёхфазные вводные и распределительные линии; номинал проверять по кабелю и нагрузке'],
+      rules: { position: 'first' } }),
+    D({ id: 'iek_union_c32_3p', category: 'main_breaker',
+      name: 'Автомат IEK ВА47-29 UNION 3P C32 4,5кА',
+      manufacturer: 'IEK', series: 'ВА47-29 UNION', poles: 3, rated_current: 32,
+      trip_characteristic: 'C', rated_voltage: 400, breaking_capacity: 4.5,
+      width_modules: 3, article: 'UI-VA20-3-032-C', data_status: 'verified',
+      source_url: 'https://www.iek.ru/products/catalog/modulnoe_oborudovanie/modulnoe_oborudovanie_union/modulnye_avtomaticheskie_vyklyuchateli_union/modulnye_avtomaticheskie_vyklyuchateli_va47_29/modulnye_avtomaticheskie_vyklyuchateli_va47_29_khar_ka_c/avtomaticheskiy_vyklyuchatel_va47_29_3p_c_32a_4_5ka_union_iek',
+      standards: ['ГОСТ IEC 60898-1'],
+      recommended_for: ['трёхфазные вводные и распределительные линии; номинал проверять по кабелю и нагрузке'],
+      rules: { position: 'first' } }),
+
+    D({ id: 'iek_union_c20_3p', category: 'main_breaker',
+      name: 'Автомат IEK ВА47-29 UNION 3P C20 4,5кА',
+      manufacturer: 'IEK', series: 'ВА47-29 UNION', poles: 3, rated_current: 20,
+      trip_characteristic: 'C', rated_voltage: 400, breaking_capacity: 4.5,
+      width_modules: 3, article: 'UI-VA20-3-020-C', data_status: 'verified',
+      source_url: 'https://www.iek.ru/products/catalog/modulnoe_oborudovanie/modulnoe_oborudovanie_union/modulnye_avtomaticheskie_vyklyuchateli_union/modulnye_avtomaticheskie_vyklyuchateli_va47_29/modulnye_avtomaticheskie_vyklyuchateli_va47_29_khar_ka_c/avtomaticheskiy_vyklyuchatel_va47_29_3p_c_20a_4_5ka_union_iek',
+      standards: ['ГОСТ IEC 60898-1'],
+      recommended_for: ['трёхфазные вводные и распределительные линии; номинал проверять по кабелю и нагрузке'],
+      rules: { position: 'first' } }),
+    D({ id: 'iek_union_c25_3p', category: 'main_breaker',
+      name: 'Автомат IEK ВА47-29 UNION 3P C25 4,5кА',
+      manufacturer: 'IEK', series: 'ВА47-29 UNION', poles: 3, rated_current: 25,
+      trip_characteristic: 'C', rated_voltage: 400, breaking_capacity: 4.5,
+      width_modules: 3, article: 'UI-VA20-3-025-C', data_status: 'verified',
+      source_url: 'https://www.iek.ru/products/catalog/modulnoe_oborudovanie/modulnoe_oborudovanie_union/modulnye_avtomaticheskie_vyklyuchateli_union/modulnye_avtomaticheskie_vyklyuchateli_va47_29/modulnye_avtomaticheskie_vyklyuchateli_va47_29_khar_ka_c/avtomaticheskiy_vyklyuchatel_va47_29_3p_c_25a_4_5ka_union_iek',
+      standards: ['ГОСТ IEC 60898-1'],
+      recommended_for: ['трёхфазные вводные и распределительные линии; номинал проверять по кабелю и нагрузке'],
+      rules: { position: 'first' } }),
+    D({ id: 'iek_union_c50_3p', category: 'main_breaker',
+      name: 'Автомат IEK ВА47-29 UNION 3P C50 4,5кА',
+      manufacturer: 'IEK', series: 'ВА47-29 UNION', poles: 3, rated_current: 50,
+      trip_characteristic: 'C', rated_voltage: 400, breaking_capacity: 4.5,
+      width_modules: 3, article: 'UI-VA20-3-050-C', data_status: 'verified',
+      source_url: 'https://www.iek.ru/products/catalog/modulnoe_oborudovanie/modulnoe_oborudovanie_union/modulnye_avtomaticheskie_vyklyuchateli_union/modulnye_avtomaticheskie_vyklyuchateli_va47_29/modulnye_avtomaticheskie_vyklyuchateli_va47_29_khar_ka_c/avtomaticheskiy_vyklyuchatel_va47_29_3p_c_50a_4_5ka_union_iek',
+      standards: ['ГОСТ IEC 60898-1'],
+      recommended_for: ['трёхфазные вводные и распределительные линии; номинал проверять по кабелю и нагрузке'],
+      rules: { position: 'first' } }),
     // ---------- УЗО ----------
+    // Проверенные модели IEK UNION по официальным карточкам производителя.
+    D({ id: 'iek_union_vd1_40_30_ac_4p', category: 'rcd',
+      name: 'УЗО IEK ВД1-63 UNION 4P 40А 30мА тип AC 6кА',
+      manufacturer: 'IEK', series: 'ВД1-63 UNION', poles: 4, rated_current: 40,
+      rated_voltage: 400, diff_current: 30, diff_type: 'AC',
+      conditional_short_circuit_current: 6, width_modules: 4,
+      article: 'UI-DV20-4-040-030', data_status: 'verified',
+      source_url: 'https://www.iek.ru/products/catalog/modulnoe_oborudovanie/modulnoe_oborudovanie_union/ustroystva_differentsialnoy_zashchity_union/vyklyuchateli_differentsialnye_vd_uzo/vyklyuchateli_differentsialnogo_toka_uzo_vd1_63_tip_ac_6ka/vyklyuchatel_differentsialnogo_toka_uzo_vd1_63_4p_40a_30ma_6ka_tip_ac_union_iek',
+      standards: ['ГОСТ IEC 61008-1'],
+      recommended_for: ['трёхфазные цепи с нейтралью; нагрузка без выраженной пульсирующей составляющей'],
+      rules: { position: 'after_main_before_groups' } }),
+    D({ id: 'iek_union_vd1_40_30_a_4p', category: 'rcd',
+      name: 'УЗО IEK ВД1-63 UNION 4P 40А 30мА тип A 6кА',
+      manufacturer: 'IEK', series: 'ВД1-63 UNION', poles: 4, rated_current: 40,
+      rated_voltage: 400, diff_current: 30, diff_type: 'A',
+      conditional_short_circuit_current: 6, width_modules: 4,
+      article: 'UI-DV21-4-040-030', data_status: 'verified',
+      source_url: 'https://www.iek.ru/products/catalog/modulnoe_oborudovanie/modulnoe_oborudovanie_union/ustroystva_differentsialnoy_zashchity_union/vyklyuchateli_differentsialnye_vd_uzo/vyklyuchateli_differentsialnogo_toka_uzo_vd1_63_tip_a_6ka/vyklyuchatel_differentsialnogo_toka_uzo_vd1_63_4p_40a_30ma_6ka_tip_a_union_iek',
+      standards: ['ГОСТ IEC 61008-1'],
+      recommended_for: ['трёхфазные цепи с нейтралью; бытовая электроника и импульсные блоки питания'],
+      rules: { position: 'after_main_before_groups' } }),
     D({ id: 'iek_vd1_25_10a', category: 'rcd',
       name: 'УЗО IEK ВД1-63 2P 25А 10мА тип A',
       manufacturer: 'IEK', series: 'ВД1-63', poles: 2, rated_current: 25,
@@ -700,6 +821,13 @@
 
   function round1(x) { return Math.round(x * 10) / 10; }
 
+  // Пороги берутся из глобальной конфигурации, если загрузчик подключён.
+  function threshold(name, fallback) {
+    var sb = global.SB;
+    return sb && typeof sb.cfg === 'function'
+      ? sb.cfg('thresholds.' + name, fallback) : fallback;
+  }
+
   function loadCurrent(powerW, threePhase) {
     return powerW / (threePhase ? Math.sqrt(3) * 400 : 230);
   }
@@ -733,31 +861,81 @@
     }
   }
 
-  // --- Правило 2: селективность АВ (ПУЭ 3.1.8) ---
+  // --- Правило 2: предварительная проверка селективности АВ ---
+  // Сравнение номиналов не доказывает селективность: для подтверждения нужны
+  // времятоковые кривые, ток КЗ в точке установки и таблицы координации изготовителя.
+  // Проверяем каждую групповую ветвь, а не только аппарат с максимальным In.
   function validateSelectivity(devices, issues) {
-    var main = null, maxGroup = null;
-    (devices || []).forEach(function (d) {
-      if (d.category === CATEGORY.MAIN_BREAKER) main = d;
-      if (d.category === CATEGORY.GROUP_BREAKER &&
-          (!maxGroup || d.rated_current > maxGroup.rated_current)) {
-        maxGroup = d;
+    var all = devices || [];
+    var mains = all.filter(function (d) {
+      return d.category === CATEGORY.MAIN_BREAKER;
+    });
+    var groups = all.filter(function (d) {
+      return d.category === CATEGORY.GROUP_BREAKER;
+    });
+    if (!groups.length) return;
+
+    groups.forEach(function (group) {
+      var groupCurrent = Number(group.rated_current);
+      if (!Number.isFinite(groupCurrent) || groupCurrent <= 0) {
+        push(issues, 'warning', 'selectivity_data_missing',
+          'Не задан корректный номинальный ток группового автомата «' +
+          (group.name || group.id) + '». Предварительное сравнение селективности невозможно; ' +
+          'уточните характеристики аппарата.', group.id);
+        return;
+      }
+
+      if (mains.length !== 1) {
+        push(issues, 'warning', 'selectivity_upstream_ambiguous',
+          mains.length === 0
+            ? 'Для группового автомата «' + (group.name || group.id) +
+              '» не найден вводной автомат. Нельзя определить вышестоящую ступень защиты.'
+            : 'Для группового автомата «' + (group.name || group.id) +
+              '» найдено несколько вводных автоматов. Связь аппаратов по ветвям не задана, ' +
+              'поэтому нельзя достоверно выбрать вышестоящий аппарат для сравнения.',
+          group.id);
+        return;
+      }
+
+      var main = mains[0];
+      var mainCurrent = Number(main.rated_current);
+      if (!Number.isFinite(mainCurrent) || mainCurrent <= 0) {
+        push(issues, 'warning', 'selectivity_data_missing',
+          'Не задан корректный номинальный ток вводного автомата «' +
+          (main.name || main.id) + '». Предварительное сравнение с группой «' +
+          (group.name || group.id) + '» невозможно.', group.id);
+        return;
+      }
+
+      if (mainCurrent <= groupCurrent) {
+        push(issues, 'error', 'selectivity',
+          'Вводной автомат ' + mainCurrent + ' А не выше группового автомата «' +
+          (group.name || group.id) + '» ' + groupCurrent + ' А. Номиналы не образуют ' +
+          'ожидаемую ступень защиты; при коротком замыкании возможно отключение вводного ' +
+          'аппарата. Проверьте схему и характеристики обоих аппаратов.', group.id);
+      } else {
+        push(issues, 'warning', 'selectivity',
+          'Вводной автомат ' + mainCurrent + ' А выше группового автомата «' +
+          (group.name || group.id) + '» ' + groupCurrent + ' А. Это только предварительное ' +
+          'соотношение номиналов и не подтверждает селективность. Сверьте времятоковые ' +
+          'характеристики, ожидаемый ток КЗ и таблицы координации производителя для этой пары.',
+          group.id);
       }
     });
-    if (main && maxGroup && main.rated_current <= maxGroup.rated_current) {
-      push(issues, 'error', 'selectivity',
-        'Нарушена селективность: вводной автомат ' + main.rated_current +
-        ' А не больше группового ' + maxGroup.rated_current + ' А. При аварии ' +
-        'отключится весь щит (ПУЭ 3.1.8).', maxGroup.id);
-    }
   }
 
   // --- Правило 3: УЗО линии — номинал, тип, дифток ---
   function validateRcdForLine(line, issues) {
     if (!line) return;
     var policy = RCD_POLICY[line.kind];
-    var rcdC = line.rcd_current, rcdT = line.rcd_type;
+    // Дифференциальный ток (мА) и номинальный ток контактов (А) —
+    // разные характеристики. Старое поле rcd_current оставлено как
+    // совместимый источник только для дифференциальной уставки.
+    var rcdDiff = line.rcd_diff_current || line.rcd_current;
+    var rcdRated = line.rcd_rated_current;
+    var rcdT = line.rcd_type;
     var mandatory = { wet: 1, socket: 1, ev: 1, heating: 1 };
-    if (!rcdC) {
+    if (!rcdDiff) {
       if (mandatory[line.kind]) {
         push(issues, 'error', 'load_rcd_missing',
           'Линия «' + (line.name || line.kind) + '» обязана иметь УЗО ' +
@@ -770,10 +948,10 @@
       }
       return;
     }
-    if (policy && rcdC > policy.diffCurrent) {
+    if (policy && rcdDiff > policy.diffCurrent) {
       push(issues, 'warning', 'rcd_diff_current',
         'Для «' + line.kind + '» рекомендуется УЗО ' + policy.diffCurrent +
-        ' мА, установлено ' + rcdC + ' мА. ' + policy.note +
+        ' мА, установлено ' + rcdDiff + ' мА. ' + policy.note +
         '. Линия: ' + (line.name || '?'), null);
     }
     if (rcdT === 'AC' && policy) {
@@ -787,11 +965,11 @@
         'Для зарядки EV нужен тип B или тип A с RDC-DD (обнаружение ' +
         'постоянного тока утечки 6 мА) — ГОСТ IEC 61851-1.', null);
     }
-    if (line.breaker_current && rcdC < line.breaker_current) {
+    if (line.breaker_current && rcdRated &&
+        rcdRated < line.breaker_current * threshold('rcd_margin_over_breaker', 1.0)) {
       push(issues, 'error', 'rcd_undercurrent',
-        'Номинал УЗО (' + rcdC + ' А) меньше номинала автомата линии (' +
-        line.breaker_current + ' А). Контакты УЗО будут перегреваться — ' +
-        'возьмите УЗО на ступень выше.', null);
+        'Номинальный ток УЗО (' + rcdRated + ' А) меньше номинала автомата линии (' +
+        line.breaker_current + ' А). Контакты УЗО могут перегреваться — ' +        'возьмите УЗО с номиналом не ниже автомата.', null);
     }
   }
 
@@ -806,13 +984,13 @@
         'от перегрузки и короткого замыкания (ПУЭ гл. 3.1).', null);
       return;
     }
-    if (b < iCalc * 1.1) {
+    if (b < iCalc * threshold('load_breaker_min_margin', 1.1)) {
       push(issues, 'error', 'load_breaker_low',
         'Номинал автомата ' + b + ' А меньше расчётного тока линии ' +
         round1(iCalc) + ' А (мощность ' + line.power_w + ' Вт): автомат ' +
         'будет отключаться в штатном режиме (ПУЭ гл. 3.1). ' +
         'Линия: ' + (line.name || '?'), null);
-    } else if (b > iCalc * 2.5 && line.kind !== 'motor') {
+    } else if (b > iCalc * threshold('load_breaker_high_factor', 2.5) && line.kind !== 'motor') {
       push(issues, 'warning', 'load_breaker_high',
         'Номинал автомата ' + b + ' А заметно выше расчётного тока ' +
         round1(iCalc) + ' А: защита от перегрузки ослаблена. ' +
@@ -823,12 +1001,14 @@
       var u = line.three_phase ? 400 : 230;
       var drop = (line.three_phase ? 1.73 : 2) * 0.0175 * line.length_m *
                  iCalc / line.cable_mm2 / u * 100;
-      if (drop > 5) {
+      var dropError = threshold('voltage_drop_error_pct', 5);
+      var dropWarn = threshold('voltage_drop_warn_pct', 3);
+      if (drop > dropError) {
         push(issues, 'error', 'voltage_drop',
           'Падение напряжения на линии «' + (line.name || '?') + '» около ' +
           round1(drop) + '% (>5%). Увеличьте сечение или сократите длину.',
           null);
-      } else if (drop > 3) {
+      } else if (drop > dropWarn) {
         push(issues, 'warning', 'voltage_drop',
           'Падение напряжения на линии «' + (line.name || '?') + '» около ' +
           round1(drop) + '% — близко к пределу 5%. Проверьте сечение.',
@@ -846,7 +1026,7 @@
     if (!dev) return -1;
     var i = CHAIN_ORDER.indexOf(dev.category);
     if (dev.category === CATEGORY.RCD && dev.diff_current &&
-        dev.diff_current <= 100 && !dev.rules.fire_rcd) {
+        dev.diff_current <= 100 && !(dev.rules || {}).fire_rcd) {
       i = CHAIN_ORDER.indexOf(CATEGORY.RCBO); // обычное УЗО — не противопожарное
     }
     return i;
@@ -864,6 +1044,33 @@
           'напряжения -> противопожарное УЗО -> групповые аппараты.', curr.id);
       }
     }
+  }
+
+  // --- Проверка защиты УЗО от сверхтока со стороны ввода ---
+  // Номинал УЗО по дифференциальному току (мА) не заменяет его
+  // номинальный ток контактов (А). Если вводной автомат выше In УЗО,
+  // наличие подходящей защиты от перегрузки не подтверждено.
+  function validateRcdOvercurrentProtection(devices, issues) {
+    var mains = (devices || []).filter(function (d) {
+      return d.category === CATEGORY.MAIN_BREAKER &&
+        Number.isFinite(Number(d.rated_current)) && Number(d.rated_current) > 0;
+    });
+    if (!mains.length) return;
+    var upstream = mains[mains.length - 1];
+    (devices || []).forEach(function (d) {
+      if (d.category !== CATEGORY.RCD ||
+          !Number.isFinite(Number(d.rated_current)) ||
+          Number(d.rated_current) <= 0) return;
+      if (Number(upstream.rated_current) > Number(d.rated_current)) {
+        push(issues, 'warning', 'rcd_upstream_overcurrent',
+          'Номинал вводного автомата (' + upstream.rated_current +
+          ' А) выше номинального тока УЗО «' + (d.name || d.id) +
+          '» (' + d.rated_current + ' А). По этим данным не подтверждена ' +
+          'защита УЗО от перегрузки. Проверьте допустимую защиту и координацию ' +
+          'по документации производителя; может потребоваться отдельная ' +
+          'защита или другой номинал УЗО.', d.id);
+      }
+    });
   }
 
   // --- Правило 6: шины N и PE (ПУЭ гл. 1.7, ГОСТ 32395-2020) ---
@@ -899,6 +1106,60 @@
           'Аппарат: ' + (d.name || d.id), d.id);
       }
     });
+  }
+
+  // Проверка баланса нагрузок: трёхфазная мощность распределяется
+  // равномерно, однофазные линии учитываются только при явном назначении.
+  // Неизвестную фазу не приписываем автоматически к L1.
+  function validatePhaseBalance(panel, issues) {
+    if (panel.phases !== 3 || !panel.lines || !panel.lines.length) return;
+    var totals = [0, 0, 0], missing = [];
+    panel.lines.forEach(function (line) {
+      var power = Number(line.power_w) || 0;
+      if (line.three_phase === true) {
+        var perPhase = power / 3;
+        totals[0] += perPhase;
+        totals[1] += perPhase;
+        totals[2] += perPhase;
+        return;
+      }
+
+      var phase = line.phase === null || line.phase === undefined ||
+        line.phase === '' ? NaN : Number(line.phase);
+      if (phase !== 0 && phase !== 1 && phase !== 2) {
+        missing.push(line);
+        return;
+      }
+      totals[phase] += power;
+    });
+
+    missing.forEach(function (line) {
+      push(issues, 'warning', 'phase_assignment_missing',
+        'Для однофазной линии «' + (line.name || line.id || '?') +
+        '» не назначена корректная фаза L1/L2/L3. Назначьте фазу, чтобы ' +
+        'проверка распределения нагрузки по фазам была достоверной.',
+        line.id || null);
+    });
+    if (missing.length) return;
+
+    var total = totals[0] + totals[1] + totals[2];
+    if (!total) return;
+    var average = total / 3;
+    var imbalance = (Math.max.apply(Math, totals) -
+      Math.min.apply(Math, totals)) / average * 100;
+    var warn = threshold('phase_imbalance_warn_pct', 15);
+    var error = threshold('phase_imbalance_error_pct', 25);
+    if (imbalance > error) {
+      push(issues, 'error', 'phase_imbalance',
+        'Перекос фаз около ' + round1(imbalance) +
+        '% превышает допустимый порог ' + error +
+        '%. Перераспределите однофазные нагрузки.', null);
+    } else if (imbalance > warn) {
+      push(issues, 'warning', 'phase_imbalance',
+        'Перекос фаз около ' + round1(imbalance) +
+        '% превышает рекомендуемый порог ' + warn +
+        '%. По возможности перераспределите нагрузки.', null);
+    }
   }
 
   // --- Правило 8: УЗИП требует аппарат перед ним ---
@@ -984,13 +1245,13 @@
       if (s.type === SOURCE_TYPES.GENERATOR) {
         var total = 0;
         (panel.lines || []).forEach(function (l) {
-          total += (l.power_w || 0) * (l.critical ? 1 : 0.4);
+          total += (l.power_w || 0) * (l.critical ? 1 : threshold('generator_coverage_factor', 0.4));
         });
         if (s.power_w && total > s.power_w * 0.8) {
           push(issues, 'warning', 'generator_power',
             'Мощность генератора ' + round1(s.power_w / 1000) + ' кВт мала для ' +
             'расчётной нагрузки ' + round1(total / 1000) + ' кВт (критические ' +
-            'линии считаются полностью, остальные с коэффициентом 0.4). ' +
+            'линии считаются полностью, остальные с коэффициентом ' + threshold('generator_coverage_factor', 0.4) + '). ' +
             'Оставьте критические линии или возьмите генератор мощнее.', null);
         }
       }
@@ -1048,7 +1309,7 @@
             'RDC-DD (ГОСТ IEC 61851-1).', null);
         } else {
           evLines.forEach(function (l) {
-            var needB = e.rules.min_breaker_a || 32;
+            var needB = Math.max(e.rules.min_breaker_a || 32, threshold('ev_min_breaker_a', 20));
             var needS = e.rules.min_cable_mm2 || 6;
             if (l.breaker_current && l.breaker_current < needB) {
               push(issues, 'error', 'ev_cable',
@@ -1098,7 +1359,7 @@
         'Занято ' + used + ' модулей при ёмкости щита ' +
         panel.capacity_modules + '. Превышение монтажного и теплового ' +
         'лимита НКУ (ГОСТ IEC 61439-1).', null);
-    } else if (used > 0 && panel.capacity_modules - used < 2) {
+    } else if (used > 0 && panel.capacity_modules - used < threshold('capacity_free_modules_min', 2)) {
       push(issues, 'warning', 'panel_capacity',
         'Осталось меньше 2 свободных модулей: запаса под расширение нет.', null);
     }
@@ -1135,8 +1396,10 @@
     // Щитовые аппараты.
     validateSelectivity(panel.devices, issues);
     validateChain(panel.devices, issues);
+    validateRcdOvercurrentProtection(panel.devices, issues);
     validateBuses(panel, issues);
     validatePhases(panel, issues);
+    validatePhaseBalance(panel, issues);
     validateSpd(panel.devices, issues);
     validateCapacity(panel, issues);
 

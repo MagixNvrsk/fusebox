@@ -1,0 +1,21 @@
+name: ShieldBuilder CI
+
+on:
+  push:
+    branches: [main, work/shieldbuilder-improvements]
+  pull_request:
+    branches: [main]
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Run regression tests
+        run: npm test
+      - name: Build standalone application
+        run: npm run build
+      - name: Verify generated HTML is up to date
+        run: git diff --exit-code -- fusebox-shield-builder.html index.html
