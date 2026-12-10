@@ -1414,3 +1414,16 @@ test('некорректное значение фазы не игнорируе
   assert.ok(issue);
   assert.equal(issue.device_id, 'bad');
 });
+
+test('резервный источник с током выше 100 А не получает молча допустимый номинал', () => {
+  const ctx = context();
+  vm.runInContext(read('src/03_data.js'), ctx);
+  vm.runInContext(read('src/04_calc.js'), ctx);
+  const result = vm.runInContext(
+    'P={phases:1,kW:15,rowW:24,rows:2,inPoles:"2",kmSize:0,rn:0,spd:false,pp:false,' +
+    'sources:[{id:"s1",name:"Генератор",scope:"all",kW:30,sw:"manual"}],rooms:[],lines:[]};' +
+    'var built=assemble(); [built.devs.find(d=>d.kind==="rin").inA,built.errs.some(x=>x.includes("превышает максимальный номинал"))]',
+    ctx
+  );
+  assert.deepEqual(Array.from(result), [100, true]);
+});
