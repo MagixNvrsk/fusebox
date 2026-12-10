@@ -41,7 +41,8 @@ function assemble(){
  for(const src of (P.sources||[])){
   const all=src.scope==='all'||P.phases==1;
   const iS=P.phases==1||!all? src.kW*1000/230 : src.kW*1000/(Math.sqrt(3)*400);
-  const srcA=pickBreaker(iS)||63;
+  const srcA=pickBreaker(iS)||100;
+  if(iS>100) errs.push(`Источник «${src.name}»: расчётный ток ${iS.toFixed(1)} А превышает максимальный номинал ряда автоматов 100 А — требуется отдельный расчёт и аппарат соответствующего номинала.`);
   const pole=all?(P.phases==1?2:parseInt(P.inPoles)):2;
   const ph=all?null:(clampPhase(src.scope));
   add({kind:'rin',pole,inA:srcA,ph,label:'Автомат резерва: '+src.name,intro:1});
