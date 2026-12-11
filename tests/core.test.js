@@ -1440,3 +1440,17 @@ test('противопожарное УЗО не ограничивается 63
   );
   assert.deepEqual(Array.from(result), [80, 80]);
 });
+
+test('рекомендации автомата не превышают более строгое ограничение основного расчёта кабеля', () => {
+  const ctx = context();
+  vm.runInContext(read('src/03_data.js'), ctx);
+  vm.runInContext(read('src/equipment-catalog.js'), ctx);
+  vm.runInContext(read('src/04_calc.js'), ctx);
+  vm.runInContext(read('src/07_app.js'), ctx);
+  const result = vm.runInContext(
+    'P={phases:1}; var r=breakerRecommendationsForLine({w:2300,c:"2.5"},1);' +
+    '[r.allowed,r.models.every(m=>Number(m.rated_current)<=16)]',
+    ctx
+  );
+  assert.deepEqual(Array.from(result), [16, true]);
+});
