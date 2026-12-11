@@ -1427,3 +1427,16 @@ test('резервный источник с током выше 100 А не п�
   );
   assert.deepEqual(Array.from(result), [100, true]);
 });
+
+test('противопожарное УЗО не ограничивается 63 А при вводе 80 А', () => {
+  const ctx = context();
+  vm.runInContext(read('src/03_data.js'), ctx);
+  vm.runInContext(read('src/04_calc.js'), ctx);
+  const result = vm.runInContext(
+    'P={phases:1,kW:15,rowW:24,rows:2,inPoles:"2",kmSize:0,rn:0,spd:false,pp:true,' +
+    'sources:[],rooms:[],lines:[]};' +
+    'var built=assemble(); [built.devs.find(d=>d.kind==="in").inA,built.devs.find(d=>d.kind==="pp").inA]',
+    ctx
+  );
+  assert.deepEqual(Array.from(result), [80, 80]);
+});
