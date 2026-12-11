@@ -3105,8 +3105,12 @@ function breakerRecommendationsForLine(line, pole){
  if(!Number.isFinite(current)||current<=0)return {models:[],reason:'Не удалось рассчитать ток нагрузки'};
  const section=Number(line.c);
  if(!Number.isFinite(section)||section<=0)return {models:[],reason:'Не задано сечение кабеля'};
- const allowed=SB.tables.allowedCurrent[String(section)];
- if(!Number.isFinite(Number(allowed)))return {models:[],reason:'Для этого сечения нет токового ограничения в таблице каталога'};
+ const catalogAllowed=Number(SB.tables.allowedCurrent[String(section)]);
+ if(!Number.isFinite(catalogAllowed))return {models:[],reason:'Для этого сечения нет токового ограничения в таблице каталога'};
+ // Recommendations must not contradict the conservative limits used by the
+ // primary auto-builder. Use the stricter of the two tables until they are unified.
+ const legacyAllowed=typeof CABLE_AMP!=='undefined'?Number(CABLE_AMP[String(section)]):NaN;
+ const allowed=Number.isFinite(legacyAllowed)?Math.min(catalogAllowed,legacyAllowed):catalogAllowed;
  const minimum=current*1.15;
  const candidates=catalogModelsFor({kind:'mcb',pole:Number(pole)});
  const verified=candidates.filter(m=>{
