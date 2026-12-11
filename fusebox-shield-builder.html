@@ -2227,7 +2227,7 @@ function assemble(){
   else if(P.rn==1) add({kind:'rn',pole:4,intro:1});
   else [0,1,2].forEach(ph=>add({kind:'rn',pole:2,intro:1,ph})); }
  if(P.spd) add({kind:'spd',pole:P.phases==1?2:4,intro:1});
- if(P.pp){ const ppA=pickBreaker(iIn)||63; add({kind:'pp',pole:P.phases==1?2:4,inA:Math.min(ppA,63),ma:300,label:'Противопожарное УЗО 300 мА (S)',intro:1}); }
+ if(P.pp){ const ppA=pickBreaker(iIn)||100; add({kind:'pp',pole:P.phases==1?2:4,inA:ppA,ma:300,label:'Противопожарное УЗО 300 мА (S)',intro:1}); }
  if(P.kmSize>0) add({kind:'cross',intro:1});
  /* --- расчёт линий --- */
  const calcLines=P.lines.map(l=>{
