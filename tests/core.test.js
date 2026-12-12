@@ -1454,3 +1454,15 @@ test('рекомендации автомата не превышают боле
   );
   assert.deepEqual(Array.from(result), [16, true]);
 });
+
+test('crosscheck явно предупреждает, что PE-проводники отходящих линий не моделируются', () => {
+  const ctx = context();
+  vm.runInContext(read('src/03_data.js'), ctx);
+  vm.runInContext(read('src/04_calc.js'), ctx);
+  const result = vm.runInContext(
+    'P={phases:1,lines:[],rooms:[],built:{devices:[],used:0,cap:24}}; crosscheck()',
+    ctx
+  );
+  const warning = Array.from(result).find(x => x[0] === 'w' && x[1].includes('защитные проводники'));
+  assert.ok(warning);
+});
