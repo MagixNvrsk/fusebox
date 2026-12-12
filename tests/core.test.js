@@ -1029,7 +1029,7 @@ test('предварительный подбор автомата фильтр�
  `,ctx);
  assert.equal(result[0],10);
  assert.equal(result[1],11.5);
- assert.equal(result[2],27);
+ assert.equal(result[2],16,'recommendations must respect the stricter primary cable-current table');
  assert.deepEqual(Array.from(result[3]),['iek_va47_c16_1p']);
  assert.equal(result[4],true);
 });
