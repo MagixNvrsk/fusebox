@@ -41,7 +41,8 @@ function assemble(){
  for(const src of (P.sources||[])){
   const all=src.scope==='all'||P.phases==1;
   const iS=P.phases==1||!all? src.kW*1000/230 : src.kW*1000/(Math.sqrt(3)*400);
-  const srcA=pickBreaker(iS)||63;
+  const srcA=pickBreaker(iS)||100;
+  if(iS>100) errs.push(`Источник «${src.name}»: расчётный ток ${iS.toFixed(1)} А превышает максимальный номинал ряда автоматов 100 А — требуется отдельный расчёт и аппарат соответствующего номинала.`);
   const pole=all?(P.phases==1?2:parseInt(P.inPoles)):2;
   const ph=all?null:(clampPhase(src.scope));
   add({kind:'rin',pole,inA:srcA,ph,label:'Автомат резерва: '+src.name,intro:1});
@@ -52,7 +53,7 @@ function assemble(){
   else if(P.rn==1) add({kind:'rn',pole:4,intro:1});
   else [0,1,2].forEach(ph=>add({kind:'rn',pole:2,intro:1,ph})); }
  if(P.spd) add({kind:'spd',pole:P.phases==1?2:4,intro:1});
- if(P.pp){ const ppA=pickBreaker(iIn)||63; add({kind:'pp',pole:P.phases==1?2:4,inA:Math.min(ppA,63),ma:300,label:'Противопожарное УЗО 300 мА (S)',intro:1}); }
+ if(P.pp){ const ppA=pickBreaker(iIn)||100; add({kind:'pp',pole:P.phases==1?2:4,inA:ppA,ma:300,label:'Противопожарное УЗО 300 мА (S)',intro:1}); }
  if(P.kmSize>0) add({kind:'cross',intro:1});
  /* --- расчёт линий --- */
  const calcLines=P.lines.map(l=>{
@@ -136,6 +137,7 @@ function crosscheck(){
  const out=[];
  if(!P.built){ out.push(['i','Щит ещё не собран — задайте линии и нажмите «Собрать щит автоматически».']); return out; }
  const c=P.built;
+ out.push(['w','PE-шина показана только условно: защитные проводники отходящих линий не моделируются и не проверяются. Схема не является монтажной документацией; подключение PE необходимо отдельно спроектировать и проверить.']);
  if(c.used>c.cap) out.push(['e',`Ёмкость щита: занято ${c.used} из ${c.cap} модулей.`]);
  for(const l of P.lines){
   if(l.threePhase===true&&P.phases!==3) out.push(['e',`«${l.name}»: трёхфазную линию нельзя подключить к однофазному щиту.`]);

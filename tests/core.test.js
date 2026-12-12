@@ -1029,7 +1029,7 @@ test('предварительный подбор автомата фильтр�
  `,ctx);
  assert.equal(result[0],10);
  assert.equal(result[1],11.5);
- assert.equal(result[2],27);
+ assert.equal(result[2],16,'recommendations must respect the stricter primary cable-current table');
  assert.deepEqual(Array.from(result[3]),['iek_va47_c16_1p']);
  assert.equal(result[4],true);
 });
@@ -1413,4 +1413,56 @@ test('некорректное значение фазы не игнорируе
   const issue = Array.from(issues).find(x => x.code === 'phase_assignment_missing');
   assert.ok(issue);
   assert.equal(issue.device_id, 'bad');
+});
+
+test('резервный источник с током выше 100 А не получает молча допустимый номинал', () => {
+  const ctx = context();
+  vm.runInContext(read('src/03_data.js'), ctx);
+  vm.runInContext(read('src/04_calc.js'), ctx);
+  const result = vm.runInContext(
+    'P={phases:1,kW:15,rowW:24,rows:2,inPoles:"2",kmSize:0,rn:0,spd:false,pp:false,' +
+    'sources:[{id:"s1",name:"Генератор",scope:"all",kW:30,sw:"manual"}],rooms:[],lines:[]};' +
+    'var built=assemble(); [built.devs.find(d=>d.kind==="rin").inA,built.errs.some(x=>x.includes("превышает максимальный номинал"))]',
+    ctx
+  );
+  assert.deepEqual(Array.from(result), [100, true]);
+});
+
+test('противопожарное УЗО не ограничивается 63 А при вводе 80 А', () => {
+  const ctx = context();
+  vm.runInContext(read('src/03_data.js'), ctx);
+  vm.runInContext(read('src/04_calc.js'), ctx);
+  const result = vm.runInContext(
+    'P={phases:1,kW:15,rowW:24,rows:2,inPoles:"2",kmSize:0,rn:0,spd:false,pp:true,' +
+    'sources:[],rooms:[],lines:[]};' +
+    'var built=assemble(); [built.devs.find(d=>d.kind==="in").inA,built.devs.find(d=>d.kind==="pp").inA]',
+    ctx
+  );
+  assert.deepEqual(Array.from(result), [80, 80]);
+});
+
+test('рекомендации автомата не превышают более строгое ограничение основного расчёта кабеля', () => {
+  const ctx = context();
+  vm.runInContext(read('src/03_data.js'), ctx);
+  vm.runInContext(read('src/equipment-catalog.js'), ctx);
+  vm.runInContext(read('src/04_calc.js'), ctx);
+  vm.runInContext(read('src/07_app.js'), ctx);
+  const result = vm.runInContext(
+    'P={phases:1}; var r=breakerRecommendationsForLine({w:2300,c:"2.5"},1);' +
+    '[r.allowed,r.models.every(m=>Number(m.rated_current)<=16)]',
+    ctx
+  );
+  assert.deepEqual(Array.from(result), [16, true]);
+});
+
+test('crosscheck явно предупреждает, что PE-проводники отходящих линий не моделируются', () => {
+  const ctx = context();
+  vm.runInContext(read('src/03_data.js'), ctx);
+  vm.runInContext(read('src/04_calc.js'), ctx);
+  const result = vm.runInContext(
+    'P={phases:1,lines:[],rooms:[],built:{devices:[],used:0,cap:24}}; crosscheck()',
+    ctx
+  );
+  const warning = Array.from(result).find(x => x[0] === 'w' && x[1].includes('защитные проводники'));
+  assert.ok(warning);
 });
