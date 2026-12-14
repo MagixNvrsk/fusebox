@@ -363,6 +363,11 @@ function buildWires(rows,items,itemTop){
  /* Выходная нейтраль каждой группы УЗО остаётся изолированной от входной N-шины
     и от выходов других УЗО. Горизонтальный участок — условное обозначение N-шины группы. */
  const nLabels=[];
+ const addNeutralEndpoint=(lineId,x,y,keys)=>{
+  if(!lineId) return;
+  wires.push({pts:[[x,y],[x,y+8]],color:WIREN,
+    keys:keys.concat(['LINE:N:'+lineId]),bus:false,endpoint:true});
+ };
  for(const d of devs){
   if(d.kind==='rcd'){
    const r=byId[d.id];
@@ -392,12 +397,36 @@ function buildWires(rows,items,itemTop){
     seg(path,WIREN,[d.id+':bot:'+nIdx,busKey],true);
     nLabels.push({x:(Math.min(vx,...xs)+targetX)/2,y:targetY-5});
    }
+   // Нейтральная сторона нагрузки: для 1P автомата N идёт с шины прямо
+   // в отходящий кабель; для 2P/4P проходит через N-полюс автомата.
+   kids.forEach(k=>{
+    const child=k.dev;
+    if(!child.lineId) return;
+    const childN=poleIdx(child,'N');
+    if(childN>=0){
+     const xN=termX(k,childN,termPoles(child).length);
+     const top=itemTop(k.ri), bottom=top+MH, vx=gutterX(k);
+     seg([[vx,chN0(k.ri)],[vx,top-8],[xN,top-8],[xN,top]],
+       WIREN,[busKey,child.id+':top:'+childN],true);
+     addNeutralEndpoint(child.lineId,xN,bottom,[child.id+':bot:'+childN]);
+    }else{
+     const line=(P.lines||[]).find(l=>l.id===child.lineId);
+     if(!line||line.threePhase===true) return;
+     const x=PAD+(k.x+k.w/2)*MW;
+     addNeutralEndpoint(child.lineId,x,chN0(k.ri),[busKey]);
+    }
+   });
   }else if(d.kind==='rcbo'){
    const it=byId[d.id], nIdx=poleIdx(d,'N');
    if(!it||nIdx<0) continue;
    const x=termX(it,nIdx,termPoles(d).length), y=chN0(it.ri);
-   seg([[x,itemTop(it.ri)+MH],[x,y],[x+Math.max(12,it.w*MW/2),y]],WIREN,[d.id+':bot:'+nIdx,'B:BUS:N:OUT:'+d.id],true);
+   const busKey='B:BUS:N:OUT:'+d.id;
+   seg([[x,itemTop(it.ri)+MH],[x,y],[x+Math.max(12,it.w*MW/2),y]],WIREN,[d.id+':bot:'+nIdx,busKey],true);
    nLabels.push({x:x+Math.max(12,it.w*MW/4),y:y-5});
+   if(d.lineId){
+    const markerX=PAD+(it.x+it.w/2)*MW;
+    addNeutralEndpoint(d.lineId,markerX,y,[busKey]);
+   }
   }
  }
  for(const p of nLabels) wires.push({pts:[],color:WIREN,keys:[],label:'N',x:p.x,y:p.y});
