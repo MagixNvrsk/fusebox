@@ -565,6 +565,46 @@ test('на схеме нейтрали выходы разных УЗО изол
   assert.doesNotMatch(result,/B:BUS:N(?:['"|])/);
 });
 
+test('N-ветви группы УЗО сохраняют привязку к шине при переносе детей в следующий ряд', () => {
+ const ctx=context();
+ vm.runInContext(read('src/05_render.js'),ctx);
+ const wires=vm.runInContext(`
+  P={phases:3,rowW:8,lines:[
+   {id:'l1',threePhase:false},{id:'l2',threePhase:false}
+  ],built:{devices:[
+   {id:'in',kind:'in',pole:4,intro:1},
+   {id:'r1',kind:'rcd',pole:4,inA:40,ma:30},
+   {id:'a1',kind:'mcb',pole:1,ph:0,parent:'r1',lineId:'l1'},
+   {id:'a2',kind:'mcb',pole:2,ph:1,parent:'r1',lineId:'l2'}
+  ]}};
+  const rows=[
+   {items:[
+    {dev:P.built.devices[0],x:0,w:4,ri:0},
+    {dev:P.built.devices[1],x:4,w:4,ri:0}
+   ]},
+   {items:[
+    {dev:P.built.devices[2],x:0,w:1,ri:1},
+    {dev:P.built.devices[3],x:1,w:2,ri:1}
+   ]}
+  ];
+  const items={};rows.forEach(row=>row.items.forEach(x=>items[x.dev.id]=x));
+  buildWires(rows,items,ri=>PAD+ri*RAILH+34).wires
+ `,ctx);
+ const r1Bus='B:BUS:N:OUT:r1';
+ for(const id of ['l1','l2']){
+  const endpoint=Array.from(wires).find(w=>w.keys.includes('LINE:N:'+id));
+  assert.ok(endpoint,'line '+id+' must have a neutral endpoint');
+  const owners=endpoint.keys.filter(k=>k.indexOf('B:BUS:N:OUT:')===0);
+  assert.deepEqual(owners,[r1Bus],'line '+id+' must belong to exactly one output N bus');
+ }
+ const topTap=Array.from(wires).find(w=>w.keys.includes(r1Bus)&&w.keys.includes('a2:top:1'));
+ assert.ok(topTap,'the 2P breaker N input must be tapped from the RCD bus in the second row');
+ const outTap=Array.from(wires).find(w=>w.keys.includes('LINE:N:l2'));
+ assert.ok(outTap.keys.includes('a2:bot:1'),'the 2P breaker N output must feed its line marker');
+ assert.ok(outTap.keys.includes(r1Bus),'the outgoing neutral must retain the RCD group identity');
+ assert.ok(outTap.pts[0][1]>outTap.pts[1][1]-100,'the output path must be present in the child row');
+});
+
 test('нейтраль каждой линии подключается к выходу своего УЗО или дифавтомата', () => {
  const ctx=context();
  vm.runInContext(read('src/05_render.js'),ctx);
