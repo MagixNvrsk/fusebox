@@ -216,6 +216,49 @@ test('структурная проверка запрещает привязк�
   assert.equal(issues.filter(x => x.code === 'rcd_parent_invalid').length, 1);
 });
 
+test('трёхфазная линия не может использовать двухполюсный групповой автомат', () => {
+  const ctx = context();
+  vm.runInContext(read('src/equipment-catalog.js'), ctx);
+  const issues = vm.runInContext(`
+    SB.validateLayout({phases:3,devices:[],lines:[
+      {id:'l3',name:'Трёхфазная нагрузка',three_phase:true,breaker_poles:2}
+    ]})
+  `, ctx);
+  assert.equal(issues.filter(x => x.code === 'line_breaker_poles' && x.severity === 'error').length, 1);
+});
+
+test('однофазная линия не может использовать трёх- или четырёхполюсный автомат', () => {
+  const ctx = context();
+  vm.runInContext(read('src/equipment-catalog.js'), ctx);
+  const issues = vm.runInContext(`
+    SB.validateLayout({phases:3,devices:[],lines:[
+      {id:'l1',name:'Однофазная линия',three_phase:false,breaker_poles:4}
+    ]})
+  `, ctx);
+  assert.equal(issues.filter(x => x.code === 'line_breaker_poles' && x.severity === 'error').length, 1);
+});
+
+test('адаптер передаёт фактическое число полюсов автомата линии', () => {
+  const ctx = context();
+  vm.runInContext(read('src/03_data.js'), ctx);
+  vm.runInContext(read('src/equipment-catalog.js'), ctx);
+  vm.runInContext(read('src/global-rules-loader.js'), ctx);
+  vm.runInContext(read('src/04_calc.js'), ctx);
+  vm.runInContext(read('src/09_catalog-validation.js'), ctx);
+  const result = vm.runInContext(`
+    P={phases:3,rooms:[],lines:[
+      {id:'l3',name:'Трёхфазная нагрузка',cat:'power',w:9000,c:'6',len:10,rcd:30,threePhase:true}
+    ],built:{cap:24,devices:[
+      {id:'main',kind:'in',inA:40,pole:4},
+      {id:'b3',kind:'mcb',inA:25,pole:2,lineId:'l3'}
+    ]}};
+    var input=buildCatalogValidationInput(P);
+    ({poles:input.lines[0].breaker_poles,issues:SB.validateLayout(input).filter(x=>x.code==='line_breaker_poles').length})
+  `,ctx);
+  assert.equal(result.poles, 2);
+  assert.equal(result.issues, 1);
+});
+
 test('валидатор учитывает перекос фаз и пороги профиля', () => {
   const ctx = context();
   vm.runInContext(read('src/equipment-catalog.js'), ctx);
