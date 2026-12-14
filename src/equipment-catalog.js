@@ -1033,6 +1033,27 @@
     }
   }
 
+  // --- Согласование числа полюсов группового автомата с линией ---
+  // Проверяем только явно известное число полюсов; тип аппарата и схема
+  // подключения должны подтверждаться отдельной проверкой клемм.
+  function validateLinePoles(line, issues) {
+    if (!line) return;
+    var poles = Number(line.breaker_poles);
+    if (!Number.isInteger(poles) || poles < 1) return;
+    if (line.three_phase === true && poles < 3) {
+      push(issues, 'error', 'line_breaker_poles',
+        'Трёхфазная линия «' + (line.name || line.id || '?') +
+        '» связана с автоматом ' + poles +
+        'P. Для трёхфазной линии нужен аппарат не менее чем с тремя силовыми полюсами; ' +
+        'проверьте выбранную модель и схему.', line.id || null);
+    } else if (line.three_phase !== true && poles > 2) {
+      push(issues, 'error', 'line_breaker_poles',
+        'Однофазная линия «' + (line.name || line.id || '?') +
+        '» связана с автоматом ' + poles +
+        'P. Проверьте соответствие числа полюсов фазности линии.', line.id || null);
+    }
+  }
+
   // --- Правило 5: последовательность в цепи (ввод -> щит) ---
   var CHAIN_ORDER = [
     CATEGORY.MAIN_BREAKER, CATEGORY.SPD, CATEGORY.VOLTAGE_RELAY,
@@ -1448,6 +1469,7 @@
                 rated_current: line.breaker_current, name: 'Автомат линии' };
       }
       validateCable(dev, line, issues);
+      validateLinePoles(line, issues);
       validateLoad(line, issues);
       validateRcdForLine(line, issues);
     });
@@ -1487,6 +1509,7 @@
     rcd_parent_missing: 'Структурная проверка групп УЗО',
     rcd_parent_invalid: 'Структурная проверка групп УЗО',
     phase_poles: 'ГОСТ IEC 60898-1',
+    line_breaker_poles: 'ГОСТ IEC 60898-1; проверка соответствия полюсности линии',
     spd_no_upstream: 'ГОСТ IEC 61643-11',
     panel_capacity: 'ГОСТ IEC 61439-1/-2',
     reserve_switch_required: 'ГОСТ IEC 60947-6-1 (переключатели резерва)',
