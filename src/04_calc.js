@@ -43,18 +43,25 @@ function supplyIssues(){
    а не складывает его трижды в общий ток УЗО. */
 function groupPhaseCurrents(lines,phases){
  const currents=[0,0,0];
+ let unknownPhaseCurrent=0;
  for(const x of lines){
   const rated=Number(x.b??x.inA??0)||0;
   if(x.l?x.l.threePhase===true:x.pole>=3){
    currents[0]+=rated;
    currents[1]+=rated;
    currents[2]+=rated;
+  }else if(phases===1){
+   currents[0]+=rated;
   }else{
-   const ph=phases===1?0:clampPhase(x.phase??x.ph??x.l?.phase??0);
-   currents[ph]+=rated;
+   const rawPhase=x.phase??x.ph??x.l?.phase;
+   const phase=rawPhase==null||rawPhase===''||rawPhase==='auto'?NaN:Number(rawPhase);
+   if(Number.isInteger(phase)&&phase>=0&&phase<=2) currents[phase]+=rated;
+   else unknownPhaseCurrent+=rated;
   }
  }
- return phases===1?currents[0]:Math.max(...currents);
+ // Неизвестную фазу нельзя молча приписывать L1. Для расчёта предела
+ // группового УЗО учитываем её консервативно поверх наиболее нагруженной.
+ return phases===1?currents[0]:Math.max(...currents)+unknownPhaseCurrent;
 }
 
 function assemble(){
@@ -99,7 +106,16 @@ function assemble(){
   const load=[0,0,0];
   calcLines.filter(x=>x.l.threePhase).forEach(x=>{load[0]+=wl(x)/3;load[1]+=wl(x)/3;load[2]+=wl(x)/3;});
   for(const x of auto){ const f=load.indexOf(Math.min(...load)); x.phase=f; load[f]+=wl(x); }
-  calcLines.forEach(x=>{ if(x.l.threePhase)x.phase=null; else if(x.l.phase!=='auto'&&x.l.phase!=null) x.phase=clampPhase(x.l.phase); });
+  calcLines.forEach(x=>{
+  if(x.l.threePhase){x.phase=null;return;}
+  if(x.l.phase==='auto'||x.l.phase==null)return;
+  const phase=Number(x.l.phase);
+  if(Number.isInteger(phase)&&phase>=0&&phase<=2)x.phase=phase;
+  else{
+   x.phase=null;
+   errs.push(`«${x.l.name}»: указана неизвестная фаза «${x.l.phase}». Допустимы только L1, L2 или L3 (значения 0, 1, 2).`);
+  }
+ });
  }
  /* --- группировка линий под УЗО --- */
  const groups=[]; const used=new Set();
