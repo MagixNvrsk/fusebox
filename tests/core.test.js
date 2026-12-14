@@ -179,6 +179,20 @@ test('некорректная ручная фаза не превращаетс
   assert.equal(result.hasError, true);
 });
 
+test('пустая ручная фаза также считается неназначенной', () => {
+  const ctx = context();
+  vm.runInContext(read('src/03_data.js'), ctx);
+  vm.runInContext(read('src/04_calc.js'), ctx);
+  const result = vm.runInContext(`
+    P={phases:3,kW:15,rowW:24,rows:2,inPoles:4,spd:false,rn:0,pp:false,kmSize:0,
+      sources:[],rooms:[],lines:[{id:'l1',name:'Линия',w:1000,c:'2.5',len:10,rcd:30,phase:''}]};
+    var built=assemble();
+    ({phase:built.devs.find(d=>d.lineId==='l1').ph,hasError:built.errs.some(x=>x.includes('неизвестная фаза'))})
+  `, ctx);
+  assert.equal(result.phase, null);
+  assert.equal(result.hasError, true);
+});
+
 test('валидатор учитывает перекос фаз и пороги профиля', () => {
   const ctx = context();
   vm.runInContext(read('src/equipment-catalog.js'), ctx);
