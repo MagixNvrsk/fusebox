@@ -565,6 +565,53 @@ test('на схеме нейтрали выходы разных УЗО изол
   assert.doesNotMatch(result,/B:BUS:N(?:['"|])/);
 });
 
+test('нейтраль каждой линии подключается к выходу своего УЗО или дифавтомата', () => {
+ const ctx=context();
+ vm.runInContext(read('src/05_render.js'),ctx);
+ const wires=vm.runInContext(`
+  P={phases:3,rowW:24,lines:[
+   {id:'l1',threePhase:false},{id:'l2',threePhase:false},
+   {id:'l3',threePhase:false},{id:'l4',threePhase:true}
+  ],built:{devices:[
+   {id:'in',kind:'in',pole:4,intro:1},
+   {id:'r1',kind:'rcd',pole:4,inA:40,ma:30},
+   {id:'a1',kind:'mcb',pole:1,ph:0,parent:'r1',lineId:'l1'},
+   {id:'a2',kind:'mcb',pole:2,ph:1,parent:'r1',lineId:'l2'},
+   {id:'rcbo',kind:'rcbo',pole:2,ph:2,lineId:'l3'},
+   {id:'r2',kind:'rcd',pole:4,inA:40,ma:30},
+   {id:'a3',kind:'mcb',pole:3,parent:'r2',lineId:'l4'}
+  ]}};
+  const row={items:[
+   {dev:P.built.devices[0],x:0,w:4,ri:0},
+   {dev:P.built.devices[1],x:4,w:4,ri:0},
+   {dev:P.built.devices[2],x:8,w:1,ri:0},
+   {dev:P.built.devices[3],x:9,w:2,ri:0},
+   {dev:P.built.devices[4],x:11,w:2,ri:0},
+   {dev:P.built.devices[5],x:13,w:4,ri:0},
+   {dev:P.built.devices[6],x:17,w:3,ri:0}
+  ]};
+  const items={};row.items.forEach(x=>items[x.dev.id]=x);
+  buildWires([row],items,()=>PAD+34).wires
+ `,ctx);
+ const find=(key)=>Array.from(wires).filter(w=>w.keys.includes(key));
+ const onePhase=find('LINE:N:l1');
+ assert.equal(onePhase.length,1);
+ assert.ok(onePhase[0].keys.includes('B:BUS:N:OUT:r1'),'1P line N must come from its parent RCD output');
+ const twoPoleInput=Array.from(wires).find(w=>w.keys.includes('B:BUS:N:OUT:r1')&&w.keys.includes('a2:top:1'));
+ assert.ok(twoPoleInput,'2P breaker N input must connect to its parent RCD output bus');
+ const twoPoleOutput=find('LINE:N:l2');
+ assert.equal(twoPoleOutput.length,1);
+ assert.ok(twoPoleOutput[0].keys.includes('a2:bot:1'),'2P line N must leave through the breaker N output pole');
+ const rcboOutput=find('LINE:N:l3');
+ assert.equal(rcboOutput.length,1);
+ assert.ok(rcboOutput[0].keys.includes('B:BUS:N:OUT:rcbo'),'RCBO load-side N must use its own output');
+ assert.equal(find('LINE:N:l4').length,0,'a 3P three-phase line must not get an invented neutral');
+ for(const key of ['LINE:N:l1','LINE:N:l2','LINE:N:l3']){
+  const related=find(key);
+  assert.ok(related.every(w=>!w.keys.some(k=>k==='B:BUS:N:OUT:r2')),'neutral paths must not cross between RCD groups');
+ }
+});
+
 test('номинал 4P УЗО для смешанной группы рассчитывается по наиболее нагруженной фазе', () => {
   const ctx = context();
   vm.runInContext(read('src/03_data.js'), ctx);
