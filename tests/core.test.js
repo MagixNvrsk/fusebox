@@ -1794,7 +1794,7 @@ test('crosscheck явно предупреждает, что PE-проводни
     'P={phases:1,lines:[],rooms:[],built:{devices:[],used:0,cap:24}}; crosscheck()',
     ctx
   );
-  const warning = Array.from(result).find(x => x[0] === 'w' && x[1].includes('защитные проводники'));
+  const warning = Array.from(result).find(x => x[0] === 'w' && x[1].includes('защитных проводников'));
   assert.ok(warning);
 });
 
