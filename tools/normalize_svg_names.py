@@ -81,7 +81,7 @@ def build_rename_plan(root: Path = ROOT) -> tuple[dict[str, str], list[str], int
         destinations[key] = old_rel
         target = root / new_rel
         if target.exists() and new_rel not in plan:
-            errors.append(f"Target already exists and is not part of this migration: {new_rel}")
+            errors.append(f"Name collision: target already exists and is not part of this migration: {new_rel}")
 
     return plan, errors, len(files)
 
