@@ -99,7 +99,7 @@ function renderShield(){
  s+=BW.w;
  rows.forEach((row,ri)=>{
   const top=itemTop(ri);
-  s+=`<text x="${PAD}" y="${top-48}" font-size="11" fill="#66758a">Ряд ${ri+1} — занято ${row.used} из ${P.rowW} модулей (${Math.round(row.used*17.5)} мм)</text>`;
+  s+=`<text x="${PAD}" y="${top-64}" font-size="11" fill="#66758a">Ряд ${ri+1} — занято ${row.used} из ${P.rowW} модулей (${Math.round(row.used*17.5)} мм)</text>`;
   for(const it of row.items) s+=renderMod(it,top,BW.hotKeys);
  });
  s+='</svg>';
@@ -137,7 +137,14 @@ function renderMod(it,top,hotKeys){
  }
  const t1=(d.kind==='mcb'||d.kind==='rcbo'||d.kind==='in'||d.kind==='rin')?'C'+d.inA:(d.kind==='rcd'||d.kind==='pp')?d.inA+'А':'';
  const t2=(d.kind==='rcd'||d.kind==='rcbo'||d.kind==='pp')?d.ma+' мА':(d.kind==='cross')?P.kmSize+' мод.':(d.kind==='rin'||d.kind==='rp'||d.kind==='km')?(d.ph!=null?'L'+(d.ph+1):''):'';
- if(t1&&!svgEntry) s+=`<text x="${x+w/2}" y="${y+(n?24:16)}" font-size="11" font-weight="700" text-anchor="middle" fill="#1d2733">${t1}</text>`;
+ if(t1){
+  if(svgEntry){
+   // Чертёж не должен скрывать фактический номинал аппарата.
+   const bw=Math.max(18,Math.min(w-4,38));
+   s+=`<rect x="${x+w/2-bw/2}" y="${y+MH-27}" width="${bw}" height="12" rx="2" fill="#fff" opacity="0.9"/>`;
+   s+=`<text x="${x+w/2}" y="${y+MH-18}" font-size="7.5" font-weight="700" text-anchor="middle" fill="#1d2733">${t1}</text>`;
+  }else s+=`<text x="${x+w/2}" y="${y+(n?24:16)}" font-size="11" font-weight="700" text-anchor="middle" fill="#1d2733">${t1}</text>`;
+ }
  if(t2&&!svgEntry) s+=`<text x="${x+w/2}" y="${y+(n?34:26)}" font-size="8" text-anchor="middle" fill="#66758a">${t2}</text>`;
  if(d.ph!=null&&d.ph!==''&&d.kind!=='cross'){
   const by=y+(n?40:32);
