@@ -1403,6 +1403,39 @@ test('PE-шина сохраняет общую непрерывную трас�
 });
 
 
+test('PE-шина имеет отдельные ветви к отходящим линиям, не через аппараты', () => {
+ const ctx=context();
+ vm.runInContext(read('src/05_render.js'),ctx);
+ const result=vm.runInContext(`
+  P={phases:3,rowW:16,built:{devices:[
+   {id:'in',kind:'in',pole:4,intro:1},
+   {id:'r1',kind:'rcd',pole:4,inA:40,ma:30},
+   {id:'a1',kind:'mcb',pole:1,ph:0,parent:'r1',lineId:'line1'},
+   {id:'a2',kind:'rcbo',pole:2,ph:1,lineId:'line2'}
+  ]}};
+  const row={items:[
+   {dev:P.built.devices[0],x:0,w:4,ri:0},
+   {dev:P.built.devices[1],x:4,w:4,ri:0},
+   {dev:P.built.devices[2],x:8,w:1,ri:0},
+   {dev:P.built.devices[3],x:9,w:2,ri:0}
+  ]};
+  const items={};row.items.forEach(x=>items[x.dev.id]=x);
+  buildWires([row],items,()=>PAD+34).wires
+ `,ctx);
+ const branches=Array.from(result).filter(w=>w.keys.some(k=>k.indexOf('LINE:PE:')===0));
+ assert.equal(branches.length,2,'each protected outgoing circuit must have one PE branch marker');
+ assert.ok(branches.some(w=>w.keys.includes('LINE:PE:line1')));
+ assert.ok(branches.some(w=>w.keys.includes('LINE:PE:line2')));
+ for(const branch of branches){
+  assert.ok(branch.keys.includes('B:BUS:PE'));
+  assert.equal(branch.color,'#7aa428');
+  assert.equal(branch.pts.length,2);
+  assert.equal(branch.pts[0][0],branch.pts[1][0],'PE branch must be vertical');
+  assert.equal(branch.pts[1][1]-branch.pts[0][1],8,'PE branch must end at a distinct cable marker');
+  assert.ok(!branch.keys.some(k=>/:(top|bot):/.test(k)),'PE must not use a fictitious device terminal');
+ }
+});
+
 test('валидатор предупреждает, если вводной автомат выше номинала контактов УЗО', () => {
   const ctx = context();
   vm.runInContext(read('src/equipment-catalog.js'), ctx);
@@ -1761,7 +1794,7 @@ test('crosscheck явно предупреждает, что PE-проводни
     'P={phases:1,lines:[],rooms:[],built:{devices:[],used:0,cap:24}}; crosscheck()',
     ctx
   );
-  const warning = Array.from(result).find(x => x[0] === 'w' && x[1].includes('защитные проводники'));
+  const warning = Array.from(result).find(x => x[0] === 'w' && x[1].includes('защитных проводников'));
   assert.ok(warning);
 });
 

@@ -2442,7 +2442,7 @@ function crosscheck(){
  const out=[];
  if(!P.built){ out.push(['i','Щит ещё не собран — задайте линии и нажмите «Собрать щит автоматически».']); return out; }
  const c=P.built;
- out.push(['w','PE-шина показана только условно: защитные проводники отходящих линий не моделируются и не проверяются. Схема не является монтажной документацией; подключение PE необходимо отдельно спроектировать и проверить.']);
+ out.push(['w','PE-шина соединена на схеме с условными маркерами отходящих линий, но непрерывность защитных проводников до нагрузок, сечение, качество контактов и параметры заземления не моделируются и не проверяются. Схема не является монтажной документацией; PE необходимо отдельно спроектировать и проверить.']);
  out.push(...supplyIssues().map(e=>['e',e]));
  const kw=Number(P.kW)||0;
  if(kw>0){
@@ -2718,8 +2718,10 @@ function twinKey(k){
  позднего сегмента (радиус HOPR=3.4); если вертикали негде прыгнуть (узкий
  жёлоб — прыжок попал бы в модуль), прыгает горизонтальная линия от ближайшего
  края модулей. Ключи: devId:top|bot:idx — реальная клемма; B:BUS:L1/L2/L3/N/PE
- — псевдоключ всей шины (подсветка шины целиком). Отводов к PE нет: клеммы PE
- в модели отсутствуют, шина рисуется справочно.
+ — псевдоключ всей шины (подсветка шины целиком). PE-клеммы аппаратов
+ не моделируются: отдельные ветви PE идут от общей шины к маркерам отходящих
+ линий и не проходят через автоматы/УЗО. Маркеры не доказывают непрерывность
+ кабеля до нагрузки, сечение или качество защитного соединения.
 */
 function buildWires(rows,items,itemTop){
  const wires=[];
@@ -2916,10 +2918,22 @@ function buildWires(rows,items,itemTop){
   }
  }
  for(const p of nLabels) wires.push({pts:[],color:WIREN,keys:[],label:'N',x:p.x,y:p.y});
- /* 5) PE-шина: линия в каждом ряду + общий стояк, без отводов к аппаратам */
+ /* 5) Общая PE-шина и отдельные отходящие PE-ветви.
+    PE идёт напрямую к кабелю линии, не через рабочие полюса аппарата.
+    Конец ветви — условный маркер отходящего кабеля, а не клемма автомата. */
  const wEnd=Math.max(PEX+20,P.rowW*MW+PAD);
  for(let ri=0;ri<rows.length;ri++) seg([[PEX,chPE(ri)],[wEnd,chPE(ri)]],WIREE,['B:BUS:PE'],true);
  if(rows.length>1) seg([[PEX,chPE(0)],[PEX,chPE(rows.length-1)]],WIREE,['B:BUS:PE'],true);
+ const peLineIds=new Set();
+ for(const d of devs){
+  if((d.kind!=='mcb'&&d.kind!=='rcbo')||!d.lineId||peLineIds.has(d.lineId)) continue;
+  const it=byId[d.id];
+  if(!it) continue;
+  peLineIds.add(d.lineId);
+  const x=PAD+(it.x+it.w)*MW-5, y=chPE(it.ri);
+  wires.push({pts:[[x,y],[x,y+8]],color:WIREE,
+    keys:['B:BUS:PE','LINE:PE:'+d.lineId],bus:false,endpoint:true});
+ }
  wires.push({pts:[],color:WIREE,keys:[],label:'PE',x:P.rowW*MW+PAD*2-30,y:chPE(0)-6});
  /* 6) дуги-прыжки на X-пересечениях: прыгает более поздний сегмент */
  const HOPR=3.4, K=HOPR*4/3;
@@ -3008,6 +3022,10 @@ function buildWires(rows,items,itemTop){
    w+=`<path class="wire${cls}" data-t="${x.keys.join('|')}" ${dAttr} fill="none" stroke="${x.color}" stroke-width="${hot?5.4:3.6}" stroke-linejoin="round" stroke-linecap="round" opacity="${dim?0.12:hot?1:0.97}"/>`;
   }else{
    w+=`<path class="wire${cls}" data-t="${x.keys.join('|')}" ${dAttr} fill="none" stroke="${x.color}" stroke-width="${hot?3.2:1.7}" stroke-linejoin="round" opacity="${hot?0.98:match?0.12:0.92}"/>`;
+  }
+  if(x.endpoint&&x.pts.length){
+   const end=x.pts[x.pts.length-1];
+   w+=`<circle cx="${end[0].toFixed(1)}" cy="${end[1].toFixed(1)}" r="2.7" fill="${x.color}" stroke="#ffffff" stroke-width="1"/>`;
   }
  }
  return {w,hotKeys,wires};
