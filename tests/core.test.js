@@ -881,18 +881,51 @@ test('проверка выявляет неправильные полюса и
     '{id:"l3",name:"Трёхфазная нагрузка",threePhase:true,w:11000,c:"6"},' +
     '{id:"l1",name:"Однофазная линия",w:2300,c:"2.5"}],' +
     'built:{cap:36,used:8,devices:[' +
-    '{id:"r",kind:"rcd",pole:2,inA:40,ma:30},' +
+    '{id:"r",kind:"rcd",pole:4,inA:40,ma:30},' +
     '{id:"a3",kind:"mcb",pole:1,inA:16,lineId:"l3",parent:"r",ph:0},' +
     '{id:"a1",kind:"mcb",pole:1,inA:16,lineId:"l1",parent:"r",ph:null}]}};' +
     'crosscheck().filter(x=>x[0]==="e").map(x=>x[1])',
     ctx
   );
   const messages = Array.from(errors);
-  assert.equal(messages.length, 4);
-  assert.ok(messages.some(x => x.includes('должно быть четырёхполюсным')));
-  assert.ok(messages.some(x => x.includes('трёхфазной линии под групповым УЗО нужен автомат 3P')));
+  assert.equal(messages.length, 3);
+  assert.ok(messages.some(x => x.includes('нужен автомат 3P или 4P')));
   assert.ok(messages.some(x => x.includes('не должен быть закреплён за одной фазой')));
   assert.ok(messages.some(x => x.includes('нужно назначить фазу')));
+});
+
+test('двухполюсное УЗО в трёхфазном щите требует фазу и не принимает трёхфазную линию', () => {
+  const ctx = context();
+  vm.runInContext(read('src/03_data.js'), ctx);
+  vm.runInContext(read('src/04_calc.js'), ctx);
+  const errors = vm.runInContext(
+    'P={phases:3,rooms:[],lines:[' +
+    '{id:"l3",name:"Трёхфазная нагрузка",threePhase:true,w:11000,c:"6"},' +
+    '{id:"l1",name:"Однофазная линия",w:2300,c:"2.5"}],' +
+    'built:{cap:36,used:8,devices:[' +
+    '{id:"r",kind:"rcd",pole:2,inA:40,ma:30,ph:0},' +
+    '{id:"a3",kind:"mcb",pole:3,inA:16,lineId:"l3",parent:"r"},' +
+    '{id:"a1",kind:"mcb",pole:1,inA:16,lineId:"l1",parent:"r",ph:0}]}};' +
+    'crosscheck().filter(x=>x[0]==="e").map(x=>x[1])',
+    ctx
+  );
+  const messages = Array.from(errors);
+  assert.equal(messages.length, 1);
+  assert.ok(messages[0].includes('трёхфазную линию нельзя подключить под двухполюсное УЗО'));
+});
+
+test('двухполюсное УЗО без фазы получает ошибку', () => {
+  const ctx = context();
+  vm.runInContext(read('src/03_data.js'), ctx);
+  vm.runInContext(read('src/04_calc.js'), ctx);
+  const errors = vm.runInContext(
+    'P={phases:3,rooms:[],lines:[{id:"l1",name:"Розетки",w:2300,c:"2.5"}],' +
+    'built:{cap:36,devices:[{id:"r",kind:"rcd",pole:2,inA:40,ma:30},' +
+    '{id:"a1",kind:"mcb",pole:1,inA:16,lineId:"l1",parent:"r",ph:0}]}};' +
+    'crosscheck().filter(x=>x[0]==="e").map(x=>x[1])',
+    ctx
+  );
+  assert.ok(Array.from(errors).some(x => x.includes('двухполюсному УЗО')));
 });
 
 
@@ -1027,10 +1060,10 @@ test('предварительный подбор автомата фильтр�
   [pick.current,pick.minimum,pick.allowed,pick.models.map(x=>x.id),
    pick.models.every(x=>x.data_status==='verified'&&x.poles===1)]
  `,ctx);
- assert.equal(result[0],10);
- assert.equal(result[1],11.5);
- assert.equal(result[2],27);
- assert.deepEqual(Array.from(result[3]),['iek_va47_c16_1p']);
+  assert.equal(result[0],10);
+  assert.equal(result[1],10);
+  assert.equal(result[2],16);
+  assert.deepEqual(Array.from(result[3]),['iek_union_c10_1p','iek_va47_c16_1p']);
  assert.equal(result[4],true);
 });
 
@@ -1413,4 +1446,162 @@ test('некорректное значение фазы не игнорируе
   const issue = Array.from(issues).find(x => x.code === 'phase_assignment_missing');
   assert.ok(issue);
   assert.equal(issue.device_id, 'bad');
+});
+
+test('crosscheck показывает переполнение ввода и резерва, а не теряет диагностику', () => {
+  const ctx = context();
+  vm.runInContext(read('src/03_data.js'), ctx);
+  vm.runInContext(read('src/04_calc.js'), ctx);
+  const result = vm.runInContext(`
+    P={phases:3,kW:100,rowW:24,rows:2,inPoles:4,kmSize:0,rn:0,spd:false,pp:true,
+      sources:[{id:'s',name:'Генератор',kind:'gen',sw:'manual',scope:'all',kW:150}],
+      rooms:[],lines:[{id:'l1',name:'Линия',w:1000,c:'2.5',len:10,rcd:30,phase:'auto'}]};
+    assemble();
+    ({inA:P.built.devices.find(d=>d.kind==='in').inA,
+      pp:P.built.devices.find(d=>d.kind==='pp').inA,
+      errs:crosscheck().filter(x=>x[0]==='e').map(x=>x[1])})
+  `, ctx);
+  assert.equal(result.inA, 100);
+  assert.equal(result.pp, 100);
+  assert.ok(result.errs.some(x => x.includes('Выделенная мощность')));
+  assert.ok(result.errs.some(x => x.includes('Генератор') && x.includes('100 А')));
+});
+
+test('crosscheck ловит заниженный ввод и противопожарное УЗО', () => {
+  const ctx = context();
+  vm.runInContext(read('src/03_data.js'), ctx);
+  vm.runInContext(read('src/04_calc.js'), ctx);
+  const errors = vm.runInContext(`
+    P={phases:3,kW:50,rowW:24,rows:3,lines:[],rooms:[],
+      built:{used:8,cap:72,devices:[
+        {id:'in',kind:'in',pole:4,inA:25,ma:null,ph:null},
+        {id:'pp',kind:'pp',pole:4,inA:16,ma:300,ph:null}]}};
+    crosscheck().filter(x=>x[0]==='e').map(x=>x[1])
+  `, ctx);
+  assert.ok(Array.from(errors).some(x => x.includes('Вводной автомат 25 А меньше расчётного')));
+  assert.ok(Array.from(errors).some(x => x.includes('Противопожарное УЗО 16 А ниже вводного')));
+});
+
+test('crosscheck ловит завышенный ручной автомат по кабелю', () => {
+  const ctx = context();
+  vm.runInContext(read('src/03_data.js'), ctx);
+  vm.runInContext(read('src/04_calc.js'), ctx);
+  const errors = vm.runInContext(`
+    P={phases:1,kW:15,rowW:24,rows:2,kmSize:0,rn:0,spd:false,pp:false,sources:[],rooms:[],
+      lines:[{id:'l1',name:'Розетки',w:2200,c:'2.5',len:10,rcd:30,phase:'auto'}],
+      built:{cap:48,devices:[{id:'a',kind:'mcb',pole:1,inA:32,lineId:'l1'}]}};
+    crosscheck().filter(x=>x[0]==='e').map(x=>x[1])
+  `, ctx);
+  assert.ok(Array.from(errors).some(x => x.includes('автомат 32 А превышает')));
+});
+
+test('нормальный автомат 10 А на 2,2 кВт не считается ошибкой', () => {
+  const ctx = context();
+  vm.runInContext(read('src/equipment-catalog.js'), ctx);
+  vm.runInContext(read('src/global-rules-loader.js'), ctx);
+  const result = vm.runInContext(`
+    var issues=SB.validateLayout({phases:1,devices:[],lines:[
+      {id:'l1',name:'Розетки',kind:'socket',power_w:2200,cable_mm2:2.5,length_m:10,breaker_current:10},
+      {id:'l2',name:'Варочная',kind:'power',power_w:7000,cable_mm2:6,length_m:10,breaker_current:32},
+      {id:'l3',name:'Свет',kind:'light',power_w:300,cable_mm2:1.5,length_m:10,breaker_current:6}
+    ]});
+    ({low:issues.filter(x=>x.code==='load_breaker_low').length,
+      high:issues.filter(x=>x.code==='load_breaker_high').length})
+  `, ctx);
+  assert.equal(result.low, 0);
+  assert.equal(result.high, 0);
+});
+
+test('демо: насос 1000 Вт, варочная 3-фазная, влажный свет 10 мА', () => {
+  const ctx = context();
+  vm.runInContext(read('src/03_data.js'), ctx);
+  const result = vm.runInContext(`
+    P=demoProject();
+    var wet=P.rooms.find(r=>r.wet);
+    ({pump:P.lines.find(l=>l.cat==='pump').w,
+      hob:P.lines.find(l=>l.cat==='hob').threePhase,
+      wetLight:P.lines.find(l=>l.cat==='light'&&l.room===wet.id).rcd})
+  `, ctx);
+  assert.equal(result.pump, 1000);
+  assert.equal(result.hob, true);
+  assert.equal(result.wetLight, 10);
+});
+
+test('демо не даёт ложных ошибок кабеля, порядка и защиты УЗО', () => {
+  const ctx = context();
+  for (const f of ['src/03_data.js', 'src/equipment-catalog.js', 'src/global-rules-loader.js', 'src/04_calc.js', 'src/09_catalog-validation.js']) {
+    vm.runInContext(read(f), ctx);
+  }
+  const result = vm.runInContext(`
+    P=demoProject(); assemble();
+    var issues=validateCatalogProject(P);
+    ({low:issues.filter(x=>x.code==='load_breaker_low').length,
+      high:issues.filter(x=>x.code==='load_breaker_high').length,
+      chain:issues.filter(x=>x.code==='chain_order').length,
+      rcdUp:issues.filter(x=>x.code==='rcd_upstream_overcurrent').length})
+  `, ctx);
+  assert.equal(result.low, 0);
+  assert.equal(result.high, 0);
+  assert.equal(result.chain, 0);
+  assert.equal(result.rcdUp, 0);
+});
+
+test('svgPoleCount понимает P/N/R и не подставляет 1P+N вместо 4P', () => {
+  const ctx = context();
+  vm.runInContext(read('src/07_app.js'), ctx);
+  const result = vm.runInContext(`
+    [svgPoleCount({model:'ВДТ_2Р_AC_RX3'}),
+     svgPoleCount({model:'3P+N'}),
+     svgPoleCount({path:'svg/Автоматы/1P+N_10kA_Chint.svg'}),
+     svgPoleCount({characteristics:'4P'}),
+     svgPoleCount({model:'без полюсов'})]
+  `, ctx);
+  assert.deepEqual(Array.from(result), [2, 4, 2, 4, null]);
+});
+
+test('normalizeProject приводит числа, ID и ссылки', () => {
+  const ctx = context();
+  vm.runInContext(read('src/03_data.js'), ctx);
+  vm.runInContext(read('src/08_main.js'), ctx);
+  const result = vm.runInContext(`
+    var p=normalizeProject({phases:'3',kW:'15',rowW:'24',rows:'2',
+      rooms:[{id:'r 1',name:'Кухня',wet:'1'}],
+      lines:[{id:'l 1',room:'r 1',cat:'sock',w:'2200',c:'2.5',len:'10',rcd:'10',phase:'0'}],
+      sources:[],built:{devices:[{id:'a 1',kind:'mcb',pole:'1',inA:'16',lineId:'l 1',parent:'r 1'}]}});
+    var l=p.lines[0],r=p.rooms[0],d=p.built.devices[0];
+    ({phases:p.phases,w:l.w,roomMatch:l.room===r.id,lineMatch:d.lineId===l.id,
+      parent:d.parent,safe:/^[A-Za-z0-9_-]+$/.test(d.id),wet:r.wet,phase:l.phase})
+  `, ctx);
+  assert.equal(result.phases, 3);
+  assert.equal(result.w, 2200);
+  assert.equal(result.roomMatch, true);
+  assert.equal(result.lineMatch, true);
+  assert.equal(result.parent, null);
+  assert.equal(result.safe, true);
+  assert.equal(result.wet, true);
+  assert.equal(result.phase, 0);
+});
+
+test('новая линия во влажном помещении получает УЗО 10 мА', () => {
+  const ctx = context();
+  vm.runInContext(read('src/03_data.js'), ctx);
+  vm.runInContext(read('src/06_ui.js'), ctx);
+  vm.runInContext('save=function(){}; renderLines=function(){}; refreshReports=function(){}; buildAll=function(){};', ctx);
+  const rcd = vm.runInContext(
+    'P={rooms:[{id:"r1",name:"Санузел",wet:true}],lines:[],autoBuilt:false};' +
+    'addLine("r1","light"); P.lines[0].rcd', ctx);
+  assert.equal(rcd, 10);
+});
+
+test('удаление линии в ручном режиме убирает её аппарат', () => {
+  const ctx = context();
+  vm.runInContext(read('src/03_data.js'), ctx);
+  vm.runInContext(read('src/04_calc.js'), ctx);
+  vm.runInContext('function save(){} function renderLines(){} function renderShield(){} function renderProps(){} function refreshReports(){} function buildAll(){} function refreshAll(){}', ctx);
+  vm.runInContext(read('src/06_ui.js'), ctx);
+  const result = vm.runInContext(
+    'P={rooms:[],lines:[{id:"l1"}],autoBuilt:false,' +
+    'built:{cap:24,devices:[{id:"a",kind:"mcb",lineId:"l1"},{id:"r",kind:"rcd"}]}};' +
+    'delLine("l1"); [P.lines.length,P.built.devices.length]', ctx);
+  assert.deepEqual(Array.from(result), [0, 0]);
 });
