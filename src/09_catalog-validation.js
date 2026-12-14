@@ -76,6 +76,7 @@ function buildCatalogValidationInput(project){
    // характеристики, а не только номинал из упрощённой модели аппарата.
    breaker_id:breakerModel?breakerModel.id:null,
    breaker_current:breakerModel&&breakerModel.rated_current!=null?breakerModel.rated_current:(breaker?breaker.inA:null),
+   breaker_poles:breakerModel&&breakerModel.poles!=null?breakerModel.poles:(breaker?Number(breaker.pole)||null:null),
    rcd_diff_current:rcd?(rcdModel&&rcdModel.diff_current!=null?rcdModel.diff_current:rcd.ma):null,
    rcd_rated_current:rcd?(rcdModel&&rcdModel.rated_current!=null?rcdModel.rated_current:rcd.inA):null,
    rcd_type:rcd?(rcdModel?rcdModel.diff_type:null):null,
