@@ -109,7 +109,7 @@ function assemble(){
   calcLines.forEach(x=>{
   if(x.l.threePhase){x.phase=null;return;}
   if(x.l.phase==='auto'||x.l.phase==null)return;
-  const phase=Number(x.l.phase);
+  const phase=x.l.phase===''?NaN:Number(x.l.phase);
   if(Number.isInteger(phase)&&phase>=0&&phase<=2)x.phase=phase;
   else{
    x.phase=null;
