@@ -602,7 +602,7 @@ test('N-ветви группы УЗО сохраняют привязку к ш
  const outTap=Array.from(wires).find(w=>w.keys.includes('LINE:N:l2'));
  assert.ok(outTap.keys.includes('a2:bot:1'),'the 2P breaker N output must feed its line marker');
  assert.ok(outTap.keys.includes(r1Bus),'the outgoing neutral must retain the RCD group identity');
- assert.ok(outTap.pts[0][1]>outTap.pts[1][1]-100,'the output path must be present in the child row');
+ assert.equal(outTap.pts[1][1]-outTap.pts[0][1],8,'the N output marker must start at the lower N terminal');
 });
 
 test('нейтраль каждой линии подключается к выходу своего УЗО или дифавтомата', () => {
