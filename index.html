@@ -2925,7 +2925,7 @@ function buildWires(rows,items,itemTop){
      const top=itemTop(k.ri), bottom=top+MH, vx=gutterX(k);
      seg([[vx,chN0(k.ri)],[vx,top-8],[xN,top-8],[xN,top]],
        WIREN,[busKey,child.id+':top:'+childN],true);
-     addNeutralEndpoint(child.lineId,xN,bottom,[child.id+':bot:'+childN]);
+     addNeutralEndpoint(child.lineId,xN,bottom,[busKey,child.id+':bot:'+childN]);
     }else{
      const line=(P.lines||[]).find(l=>l.id===child.lineId);
      if(!line||line.threePhase===true) return;
