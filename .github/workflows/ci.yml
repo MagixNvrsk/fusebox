@@ -13,6 +13,13 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Check SVG filename migration and catalogue references
+        run: python tools/normalize_svg_names.py
+      - name: Test SVG migration safety
+        run: python -m unittest discover -s tests -p "test_svg_*.py"
       - name: Run regression tests
         run: npm test
       - name: Build standalone application

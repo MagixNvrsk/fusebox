@@ -96,3 +96,47 @@ function validateCatalogProject(project){
  if(typeof SB==='undefined'||!SB.validateLayout) return [];
  return SB.validateLayout(buildCatalogValidationInput(project));
 }
+
+
+/* Проверка целостности SVG-справочника. Повтор одного пути допустим,
+ * если один чертёж намеренно используется несколькими моделями одного
+ * производителя в одной категории. Конфликтующие алиасы запрещены.
+ */
+function validateSvgCatalogIntegrity(catalog){
+ const entries=Array.isArray(catalog)?catalog:
+  (typeof window!=='undefined'&&Array.isArray(window.SB_SVG_CATALOG)?window.SB_SVG_CATALOG:null);
+ const issues=[];
+ if(!Array.isArray(entries)){
+  return [{code:'svg_catalog_missing',message:'SVG-каталог не загружен'}];
+ }
+ const owners=new Map();
+ entries.forEach((entry,index)=>{
+  if(!entry||typeof entry!=='object'){
+   issues.push({code:'svg_entry_invalid',index,message:'Некорректная запись SVG-каталога'});
+   return;
+  }
+  const path=entry.path;
+  const category=entry.category;
+  const manufacturer=entry.manufacturer;
+  const parts=typeof path==='string'?path.split('/'):[];
+  if(typeof path!=='string'||parts.length!==3||parts[0]!=='svg'||!parts[1]||
+   !parts[2].toLowerCase().endsWith('.svg')||path.includes('\\')||parts.includes('..')){
+   issues.push({code:'svg_path_invalid',index,path,message:'Некорректный или небезопасный путь SVG'});
+   return;
+  }
+  if(typeof category!=='string'||!category.trim()||parts[1]!==category){
+   issues.push({code:'svg_category_mismatch',index,path,message:'Категория SVG не совпадает с папкой файла'});
+  }
+  if(typeof manufacturer!=='string'||!manufacturer.trim()){
+   issues.push({code:'svg_manufacturer_missing',index,path,message:'У SVG не указан производитель'});
+  }
+  const owner=String(category||'')+'|'+String(manufacturer||'');
+  const previous=owners.get(path);
+  if(previous&&previous!==owner){
+   issues.push({code:'svg_path_conflict',index,path,message:'Один SVG-путь назначен разным категориям или производителям'});
+  }else if(!previous){
+   owners.set(path,owner);
+  }
+ });
+ return issues;
+}
