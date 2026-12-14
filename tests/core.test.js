@@ -146,6 +146,76 @@ test('глобальный порог минимального тока авто
   assert.equal(result, true);
 });
 
+test('трёхфазный валидатор сообщает о неизвестной фазе через адаптер', () => {
+  const ctx = context();
+  for (const f of ['src/03_data.js', 'src/equipment-catalog.js', 'src/global-rules-loader.js', 'src/04_calc.js', 'src/09_catalog-validation.js']) {
+    vm.runInContext(read(f), ctx);
+  }
+  const result = vm.runInContext(`
+    P={phases:3,rooms:[],lines:[
+      {id:'l1',name:'Розетки без фазы',cat:'sock',w:2300,c:'2.5',len:10,rcd:30,phase:'auto'}
+    ],built:{cap:24,devices:[
+      {id:'main',kind:'in',inA:40,pole:4},
+      {id:'b1',kind:'rcbo',inA:16,pole:2,ma:30,lineId:'l1'}
+    ]}};
+    var input=buildCatalogValidationInput(P);
+    ({phase:input.lines[0].phase,issues:SB.validateLayout(input).filter(x=>x.code==='phase_assignment_missing').length})
+  `, ctx);
+  assert.equal(result.phase, null);
+  assert.equal(result.issues, 1);
+});
+
+test('некорректная ручная фаза не превращается в L1 при автосборке', () => {
+  const ctx = context();
+  vm.runInContext(read('src/03_data.js'), ctx);
+  vm.runInContext(read('src/04_calc.js'), ctx);
+  const result = vm.runInContext(`
+    P={phases:3,kW:15,rowW:24,rows:2,inPoles:4,spd:false,rn:0,pp:false,kmSize:0,
+      sources:[],rooms:[],lines:[{id:'l1',name:'Линия',w:1000,c:'2.5',len:10,rcd:30,phase:'bad'}]};
+    var built=assemble();
+    ({phase:built.devs.find(d=>d.lineId==='l1').ph,hasError:built.errs.some(x=>x.includes('неизвестная фаза'))})
+  `, ctx);
+  assert.equal(result.phase, null);
+  assert.equal(result.hasError, true);
+});
+
+test('пустая ручная фаза также считается неназначенной', () => {
+  const ctx = context();
+  vm.runInContext(read('src/03_data.js'), ctx);
+  vm.runInContext(read('src/04_calc.js'), ctx);
+  const result = vm.runInContext(`
+    P={phases:3,kW:15,rowW:24,rows:2,inPoles:4,spd:false,rn:0,pp:false,kmSize:0,
+      sources:[],rooms:[],lines:[{id:'l1',name:'Линия',w:1000,c:'2.5',len:10,rcd:30,phase:''}]};
+    var built=assemble();
+    ({phase:built.devs.find(d=>d.lineId==='l1').ph,hasError:built.errs.some(x=>x.includes('неизвестная фаза'))})
+  `, ctx);
+  assert.equal(result.phase, null);
+  assert.equal(result.hasError, true);
+});
+
+test('структурная проверка обнаруживает отсутствующее родительское УЗО', () => {
+  const ctx = context();
+  vm.runInContext(read('src/equipment-catalog.js'), ctx);
+  const issues = vm.runInContext(`
+    SB.validateLayout({phases:1,devices:[
+      {id:'m1',category:SB.categories.GROUP_BREAKER,name:'Автомат кухни',parent_id:'deleted-rcd'}
+    ],lines:[]})
+  `, ctx);
+  assert.equal(issues.filter(x => x.code === 'rcd_parent_missing').length, 1);
+});
+
+test('структурная проверка запрещает привязку группового автомата к не-УЗО', () => {
+  const ctx = context();
+  vm.runInContext(read('src/equipment-catalog.js'), ctx);
+  const issues = vm.runInContext(`
+    SB.validateLayout({phases:1,devices:[
+      {id:'main',category:SB.categories.MAIN_BREAKER,name:'Ввод'},
+      {id:'m1',category:SB.categories.GROUP_BREAKER,name:'Автомат кухни',parent_id:'main'}
+    ],lines:[]})
+  `, ctx);
+  assert.equal(issues.filter(x => x.code === 'rcd_parent_invalid').length, 1);
+});
+
 test('валидатор учитывает перекос фаз и пороги профиля', () => {
   const ctx = context();
   vm.runInContext(read('src/equipment-catalog.js'), ctx);

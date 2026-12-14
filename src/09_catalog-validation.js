@@ -79,8 +79,11 @@ function buildCatalogValidationInput(project){
    rcd_diff_current:rcd?(rcdModel&&rcdModel.diff_current!=null?rcdModel.diff_current:rcd.ma):null,
    rcd_rated_current:rcd?(rcdModel&&rcdModel.rated_current!=null?rcdModel.rated_current:rcd.inA):null,
    rcd_type:rcd?(rcdModel?rcdModel.diff_type:null):null,
+   // Фаза автомата — источник для ручной схемы; при отсутствии автомата
+   // сохраняем только явно заданную фазу линии. "auto" означает, что фаза
+   // ещё не назначена и должна быть диагностирована, а не превращена в L1.
    phase:breaker&&breaker.ph!=null?breaker.ph:
-    (l.phase==='auto'||l.phase==null?null:Number(l.phase))
+    (l.phase==='auto'||l.phase==null||l.phase===''?null:Number(l.phase))
   };
  });
  return {
