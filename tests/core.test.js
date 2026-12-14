@@ -1629,3 +1629,27 @@ test('crosscheck явно предупреждает, что PE-проводни
   const warning = Array.from(result).find(x => x[0] === 'w' && x[1].includes('защитные проводники'));
   assert.ok(warning);
 });
+
+
+test('SVG-каталог имеет корректные пути и согласованные метаданные', () => {
+  const ctx = context();
+  vm.runInContext(read('src/svg-catalog.js'), ctx);
+  vm.runInContext(read('src/09_catalog-validation.js'), ctx);
+  const issues = vm.runInContext('validateSvgCatalogIntegrity()', ctx);
+  assert.deepEqual(Array.from(issues), []);
+});
+
+test('SVG-валидатор допускает алиасы одного чертежа, но ловит конфликтующие ссылки', () => {
+  const ctx = context();
+  vm.runInContext(read('src/09_catalog-validation.js'), ctx);
+  const result = vm.runInContext("validateSvgCatalogIntegrity([
+    {path:'svg/УЗО/ABB_F202_A.svg',category:'УЗО',manufacturer:'ABB',model:'F202_A'},
+    {path:'svg/УЗО/ABB_F202_A.svg',category:'УЗО',manufacturer:'ABB',model:'F202A'},
+    {path:'svg/УЗО/shared.svg',category:'УЗО',manufacturer:'ABB',model:'A'},
+    {path:'svg/УЗО/shared.svg',category:'УЗО',manufacturer:'Другой',model:'B'},
+    {path:'../unsafe.svg',category:'УЗО',manufacturer:'ABB',model:'C'}
+  ])", ctx);
+  assert.equal(Array.from(result).filter(x => x.code === 'svg_path_conflict').length, 1);
+  assert.equal(Array.from(result).filter(x => x.code === 'svg_path_invalid').length, 1);
+  assert.equal(Array.from(result).filter(x => x.code === 'svg_category_mismatch').length, 0);
+});
