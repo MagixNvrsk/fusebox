@@ -193,6 +193,29 @@ test('пустая ручная фаза также считается нена�
   assert.equal(result.hasError, true);
 });
 
+test('структурная проверка обнаруживает отсутствующее родительское УЗО', () => {
+  const ctx = context();
+  vm.runInContext(read('src/equipment-catalog.js'), ctx);
+  const issues = vm.runInContext(`
+    SB.validateLayout({phases:1,devices:[
+      {id:'m1',category:SB.categories.GROUP_BREAKER,name:'Автомат кухни',parent_id:'deleted-rcd'}
+    ],lines:[]})
+  `, ctx);
+  assert.equal(issues.filter(x => x.code === 'rcd_parent_missing').length, 1);
+});
+
+test('структурная проверка запрещает привязку группового автомата к не-УЗО', () => {
+  const ctx = context();
+  vm.runInContext(read('src/equipment-catalog.js'), ctx);
+  const issues = vm.runInContext(`
+    SB.validateLayout({phases:1,devices:[
+      {id:'main',category:SB.categories.MAIN_BREAKER,name:'Ввод'},
+      {id:'m1',category:SB.categories.GROUP_BREAKER,name:'Автомат кухни',parent_id:'main'}
+    ],lines:[]})
+  `, ctx);
+  assert.equal(issues.filter(x => x.code === 'rcd_parent_invalid').length, 1);
+});
+
 test('валидатор учитывает перекос фаз и пороги профиля', () => {
   const ctx = context();
   vm.runInContext(read('src/equipment-catalog.js'), ctx);
