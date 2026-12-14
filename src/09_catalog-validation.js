@@ -118,17 +118,19 @@ function validateSvgCatalogIntegrity(catalog){
   const path=entry.path;
   const category=entry.category;
   const manufacturer=entry.manufacturer;
-  if(typeof path!=='string'||!/^svg\\/[^/]+\\/[^/]+\\.svg$/.test(path)||path.includes('\\\\')||path.split('/').includes('..')){
+  const parts=typeof path==='string'?path.split('/'):[];
+  if(typeof path!=='string'||parts.length!==3||parts[0]!=='svg'||!parts[1]||
+   !parts[2].toLowerCase().endsWith('.svg')||path.includes('\\')||parts.includes('..')){
    issues.push({code:'svg_path_invalid',index,path,message:'Некорректный или небезопасный путь SVG'});
    return;
   }
-  if(typeof category!=='string'||!category.trim()||path.split('/')[1]!==category){
+  if(typeof category!=='string'||!category.trim()||parts[1]!==category){
    issues.push({code:'svg_category_mismatch',index,path,message:'Категория SVG не совпадает с папкой файла'});
   }
   if(typeof manufacturer!=='string'||!manufacturer.trim()){
    issues.push({code:'svg_manufacturer_missing',index,path,message:'У SVG не указан производитель'});
   }
-  const owner=String(category||'')+'\\u0000'+String(manufacturer||'');
+  const owner=String(category||'')+'|'+String(manufacturer||'');
   const previous=owners.get(path);
   if(previous&&previous!==owner){
    issues.push({code:'svg_path_conflict',index,path,message:'Один SVG-путь назначен разным категориям или производителям'});
