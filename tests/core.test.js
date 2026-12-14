@@ -1642,13 +1642,16 @@ test('SVG-каталог имеет корректные пути и согла�
 test('SVG-валидатор допускает алиасы одного чертежа, но ловит конфликтующие ссылки', () => {
   const ctx = context();
   vm.runInContext(read('src/09_catalog-validation.js'), ctx);
-  const result = vm.runInContext("validateSvgCatalogIntegrity([
-    {path:'svg/УЗО/ABB_F202_A.svg',category:'УЗО',manufacturer:'ABB',model:'F202_A'},
-    {path:'svg/УЗО/ABB_F202_A.svg',category:'УЗО',manufacturer:'ABB',model:'F202A'},
-    {path:'svg/УЗО/shared.svg',category:'УЗО',manufacturer:'ABB',model:'A'},
-    {path:'svg/УЗО/shared.svg',category:'УЗО',manufacturer:'Другой',model:'B'},
-    {path:'../unsafe.svg',category:'УЗО',manufacturer:'ABB',model:'C'}
-  ])", ctx);
+  const code = [
+    "validateSvgCatalogIntegrity([",
+    "{path:'svg/УЗО/ABB_F202_A.svg',category:'УЗО',manufacturer:'ABB',model:'F202_A'},",
+    "{path:'svg/УЗО/ABB_F202_A.svg',category:'УЗО',manufacturer:'ABB',model:'F202A'},",
+    "{path:'svg/УЗО/shared.svg',category:'УЗО',manufacturer:'ABB',model:'A'},",
+    "{path:'svg/УЗО/shared.svg',category:'УЗО',manufacturer:'Другой',model:'B'},",
+    "{path:'../unsafe.svg',category:'УЗО',manufacturer:'ABB',model:'C'}",
+    "])"
+  ].join('');
+  const result = vm.runInContext(code, ctx);
   assert.equal(Array.from(result).filter(x => x.code === 'svg_path_conflict').length, 1);
   assert.equal(Array.from(result).filter(x => x.code === 'svg_path_invalid').length, 1);
   assert.equal(Array.from(result).filter(x => x.code === 'svg_category_mismatch').length, 0);
