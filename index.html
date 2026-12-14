@@ -3112,7 +3112,9 @@ function renderRooms(){
    <span class="chip ${r.wet?'wet':'dry'}">${r.wet?'влажное':'сухое'}</span>
   </div>`).join('')||'<div class="empty" style="grid-column:1/-1">Добавьте первое помещение</div>';
 }
-window.updRoom=(id,k,v)=>{const r=roomById(id);if(!r)return;r[k]=v;save();renderRooms();renderLines();
+window.updRoom=(id,k,v)=>{const r=roomById(id);if(!r)return;r[k]=v;
+ if(k==='wet'&&v===true)P.lines.filter(l=>l.room===id&&Number(l.rcd)===30).forEach(l=>{l.rcd=10;});
+ save();renderRooms();renderLines();
  if(k==='wet'&&P.autoBuilt)buildAll(true);else refreshReports();};
 window.delRoom=id=>{if(!confirm('Удалить помещение и его линии?'))return;
  const lineIds=P.lines.filter(l=>l.room===id).map(l=>l.id);

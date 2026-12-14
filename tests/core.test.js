@@ -1593,6 +1593,17 @@ test('новая линия во влажном помещении получа�
   assert.equal(rcd, 10);
 });
 
+test('отметка влажного помещения переводит существующие линии 30 мА на 10 мА', () => {
+  const ctx = context();
+  vm.runInContext(read('src/03_data.js'), ctx);
+  vm.runInContext(read('src/06_ui.js'), ctx);
+  vm.runInContext('save=function(){}; renderRooms=function(){}; renderLines=function(){}; refreshReports=function(){}; buildAll=function(){};', ctx);
+  const rcd = vm.runInContext(
+    'P={rooms:[{id:"r1",name:"Санузел",wet:false}],lines:[{id:"l1",room:"r1",rcd:30}],autoBuilt:false};' +
+    'updRoom("r1","wet",true); P.lines[0].rcd', ctx);
+  assert.equal(rcd, 10);
+});
+
 test('удаление линии в ручном режиме убирает её аппарат', () => {
   const ctx = context();
   vm.runInContext(read('src/03_data.js'), ctx);
