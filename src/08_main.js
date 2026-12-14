@@ -51,7 +51,8 @@ function normalizeProject(p){
 
  p.name=nameOr(p.name,'Мой дом');
  p.phases=Number(p.phases)===3?3:1;
- p.kW=clampNum(numOr(p.kW,15),1,100);
+ const rawKw=numOr(p.kW,15);
+ p.kW=rawKw>0?clampNum(rawKw,1,1000):0;
  p.rowW=[12,16,18,24].includes(Number(p.rowW))?Number(p.rowW):24;
  p.rows=clampNum(Math.round(numOr(p.rows,2)),1,20);
  p.inPoles=Number(p.inPoles)===3?3:4;
