@@ -2442,6 +2442,7 @@ function crosscheck(){
  const out=[];
  if(!P.built){ out.push(['i','Щит ещё не собран — задайте линии и нажмите «Собрать щит автоматически».']); return out; }
  const c=P.built;
+ if(typeof validateWireTopology==='function') out.push(...validateWireTopology().map(e=>['e',e]));
  out.push(['w','PE-шина соединена на схеме с условными маркерами отходящих линий, но непрерывность защитных проводников до нагрузок, сечение, качество контактов и параметры заземления не моделируются и не проверяются. Схема не является монтажной документацией; PE необходимо отдельно спроектировать и проверить.']);
  out.push(...supplyIssues().map(e=>['e',e]));
  const kw=Number(P.kW)||0;
@@ -3059,6 +3060,69 @@ function buildWires(rows,items,itemTop){
  }
  return {w,hotKeys,wires};
 }
+
+/* Структурная проверка построенного графа проводов. Ключи клемм и шин —
+   идентификаторы электрических связей; одно лишь пересечение координат
+   сегментов контактом не считается. */
+function validateWireTopology(rowsOverride,wiresOverride){
+ if(!P.built||!Array.isArray(P.built.devices)) return [];
+ const devs=P.built.devices, errors=[];
+ let rows=rowsOverride;
+ if(!rows){ rows=railLayout(); rows.forEach((row,ri)=>row.items.forEach(it=>{it.ri=ri;})); }
+ const items={};
+ rows.forEach((row,ri)=>row.items.forEach(it=>{it.ri=ri;items[it.dev.id]=it;}));
+ const wires=wiresOverride||buildWires(rows,items,ri=>PAD+ri*RAILH+34).wires;
+ const lineByIdLocal=new Map((Array.isArray(P.lines)?P.lines:[]).map(line=>[line.id,line]));
+ const busPrefix='B:BUS:N:OUT:';
+ const nBusKeys=wire=>(wire.keys||[]).filter(key=>key.indexOf(busPrefix)===0);
+ const terminalKeys=wire=>(wire.keys||[]).filter(key=>/:(top|bot):\d+$/.test(key));
+ const lineDevices=devs.filter(d=>(d.kind==='mcb'||d.kind==='rcbo')&&d.lineId);
+ const lineIds=[...new Set(lineDevices.map(d=>d.lineId))];
+ if(wires.some(w=>nBusKeys(w).length>1))
+  errors.push('На схеме обнаружено соединение, одновременно принадлежащее нескольким выходным N-шинам УЗО/дифавтоматов.');
+ for(const lineId of lineIds){
+  const devices=lineDevices.filter(d=>d.lineId===lineId);
+  const line=lineByIdLocal.get(lineId);
+  const threePhase=!!(line&&line.threePhase===true)||devices.every(d=>Number(d.pole)>=3);
+  const nEndpoints=wires.filter(w=>w.endpoint&&(w.keys||[]).includes('LINE:N:'+lineId));
+  const peEndpoints=wires.filter(w=>w.endpoint&&(w.keys||[]).includes('LINE:PE:'+lineId));
+  if(threePhase){
+   if(nEndpoints.length) errors.push('Линия «'+lineId+'»: для трёхфазной линии без нейтрали построена лишняя N-ветвь.');
+  }else if(nEndpoints.length!==1){
+   errors.push('Линия «'+lineId+'»: ожидалась одна выходная N-ветвь, найдено '+nEndpoints.length+'.');
+  }else{
+   const endpoint=nEndpoints[0], owners=nBusKeys(endpoint);
+   if(owners.length!==1) errors.push('Линия «'+lineId+'»: выходная N-ветвь должна принадлежать ровно одной выходной N-шине.');
+   const device=devices.length===1?devices[0]:null;
+   const expectedBus=device?(device.kind==='rcbo'?busPrefix+device.id:(device.parent?busPrefix+device.parent:null)):null;
+   if(expectedBus&&owners.length===1&&owners[0]!==expectedBus)
+    errors.push('Линия «'+lineId+'»: N-ветвь подключена не к выходной шине своего УЗО/дифавтомата.');
+   if(device&&device.kind==='mcb'&&Number(device.pole)>=2){
+    const nIdx=poleIdx(device,'N'), lower=device.id+':bot:'+nIdx, upper=device.id+':top:'+nIdx;
+    if(nIdx<0||!(endpoint.keys||[]).includes(lower))
+     errors.push('Линия «'+lineId+'»: выход N должен сниматься с нижней N-клеммы группового автомата.');
+    if(expectedBus&&!wires.some(w=>(w.keys||[]).includes(expectedBus)&&(w.keys||[]).includes(upper)))
+     errors.push('Линия «'+lineId+'»: верхняя N-клемма автомата не подключена к выходной шине своего УЗО.');
+   }else if(device&&device.kind==='rcbo'){
+    const nIdx=poleIdx(device,'N'), lower=device.id+':bot:'+nIdx, upper=device.id+':top:'+nIdx;
+    if(nIdx<0||!wires.some(w=>(w.keys||[]).includes(expectedBus)&&(w.keys||[]).includes(lower)))
+     errors.push('Линия «'+lineId+'»: выход N дифавтомата не связан с его нижней N-клеммой.');
+    if(nIdx<0||!wires.some(w=>(w.keys||[]).includes('B:BUS:N:IN')&&(w.keys||[]).includes(upper)))
+     errors.push('Линия «'+lineId+'»: вход N дифавтомата не связан с входной N-шиной.');
+   }else if(device&&device.kind==='mcb'&&Number(device.pole)===1&&terminalKeys(endpoint).length){
+    errors.push('Линия «'+lineId+'»: у 1P автомата нейтраль должна идти с выходной N-шины напрямую, без фиктивной N-клеммы аппарата.');
+   }
+  }
+  if(peEndpoints.length!==1) errors.push('Линия «'+lineId+'»: ожидалась одна отдельная PE-ветвь, найдено '+peEndpoints.length+'.');
+  else{
+   const pe=peEndpoints[0];
+   if(!(pe.keys||[]).includes('B:BUS:PE')) errors.push('Линия «'+lineId+'»: PE-ветвь не связана с общей PE-шиной.');
+   if(terminalKeys(pe).length) errors.push('Линия «'+lineId+'»: PE-ветвь ошибочно проведена через клемму рабочего полюса аппарата.');
+  }
+ }
+ return [...new Set(errors)];
+}
+
 /* --- перетаскивание модулей и трассировка клемм (pointer events) --- */
 /* --- перетаскивание модулей и трассировка клемм (pointer events) --- */
 function bindShieldDnD(){

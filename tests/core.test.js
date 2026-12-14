@@ -1911,3 +1911,72 @@ test('SVG-валидатор допускает алиасы одного чер
   assert.equal(Array.from(result).filter(x => x.code === 'svg_path_invalid').length, 1);
   assert.equal(Array.from(result).filter(x => x.code === 'svg_category_mismatch').length, 0);
 });
+
+
+test('проверка топологии подтверждает раздельные N-шины, клеммы и PE-ветвь',()=>{
+ const ctx=context(); vm.runInContext(read('src/05_render.js'),ctx);
+ const issues=vm.runInContext(`
+  P={phases:3,rowW:16,lines:[{id:'l1',threePhase:false}],built:{devices:[
+   {id:'in',kind:'in',pole:4,intro:1},{id:'r1',kind:'rcd',pole:4},
+   {id:'a1',kind:'mcb',pole:2,parent:'r1',lineId:'l1',ph:0}
+  ]}};
+  const row={items:[
+   {dev:P.built.devices[0],x:0,w:4,ri:0},{dev:P.built.devices[1],x:4,w:4,ri:0},
+   {dev:P.built.devices[2],x:8,w:2,ri:0}]};
+  validateWireTopology([row]);
+ `,ctx);
+ assert.deepEqual(Array.from(issues),[]);
+});
+
+test('проверка топологии находит отсутствующий N endpoint и ошибочный N-полюс',()=>{
+ const ctx=context(); vm.runInContext(read('src/05_render.js'),ctx);
+ const result=vm.runInContext(`
+  P={phases:3,rowW:16,lines:[{id:'l1',threePhase:false}],built:{devices:[
+   {id:'in',kind:'in',pole:4,intro:1},{id:'r1',kind:'rcd',pole:4},
+   {id:'a1',kind:'mcb',pole:2,parent:'r1',lineId:'l1',ph:0}
+  ]}};
+  const row={items:[
+   {dev:P.built.devices[0],x:0,w:4,ri:0},{dev:P.built.devices[1],x:4,w:4,ri:0},
+   {dev:P.built.devices[2],x:8,w:2,ri:0}]};
+  const items={in:row.items[0],r1:row.items[1],a1:row.items[2]};
+  const wires=buildWires([row],items,()=>PAD+34).wires;
+  const missing=validateWireTopology([row],wires.filter(w=>!(w.endpoint&&(w.keys||[]).includes('LINE:N:l1'))));
+  const endpoint=wires.find(w=>w.endpoint&&(w.keys||[]).includes('LINE:N:l1'));
+  endpoint.keys=endpoint.keys.filter(k=>k!=='a1:bot:1');
+  const wrong=validateWireTopology([row],wires);
+  [missing.some(x=>x.includes('выходная N-ветвь')),wrong.some(x=>x.includes('нижней N-клеммы'))];
+ `,ctx);
+ assert.deepEqual(Array.from(result),[true,true]);
+});
+
+test('проверка топологии обнаруживает смешение N-шин разных УЗО',()=>{
+ const ctx=context(); vm.runInContext(read('src/05_render.js'),ctx);
+ const result=vm.runInContext(`
+  P={phases:3,rowW:24,lines:[{id:'l1',threePhase:false}],built:{devices:[
+   {id:'in',kind:'in',pole:4,intro:1},{id:'r1',kind:'rcd',pole:4},
+   {id:'a1',kind:'mcb',pole:1,parent:'r1',lineId:'l1',ph:0}
+  ]}};
+  const row={items:[
+   {dev:P.built.devices[0],x:0,w:4,ri:0},{dev:P.built.devices[1],x:4,w:4,ri:0},
+   {dev:P.built.devices[2],x:8,w:1,ri:0}]};
+  const items={in:row.items[0],r1:row.items[1],a1:row.items[2]};
+  const wires=buildWires([row],items,()=>PAD+34).wires;
+  const endpoint=wires.find(w=>w.endpoint&&(w.keys||[]).includes('LINE:N:l1'));
+  endpoint.keys.push('B:BUS:N:OUT:other');
+  validateWireTopology([row],wires).some(x=>x.includes('нескольким выходным N-шинам'));
+ `,ctx);
+ assert.equal(result,true);
+});
+
+test('трёхфазная 3P-линия не получает N endpoint, но PE проверяется отдельно',()=>{
+ const ctx=context(); vm.runInContext(read('src/05_render.js'),ctx);
+ const issues=vm.runInContext(`
+  P={phases:3,rowW:16,lines:[{id:'l3',threePhase:true}],built:{devices:[
+   {id:'in',kind:'in',pole:4,intro:1},{id:'a3',kind:'mcb',pole:3,lineId:'l3'}
+  ]}};
+  const row={items:[
+   {dev:P.built.devices[0],x:0,w:4,ri:0},{dev:P.built.devices[1],x:4,w:3,ri:0}]};
+  validateWireTopology([row]);
+ `,ctx);
+ assert.deepEqual(Array.from(issues),[]);
+});

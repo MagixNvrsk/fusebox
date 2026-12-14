@@ -181,6 +181,7 @@ function crosscheck(){
  const out=[];
  if(!P.built){ out.push(['i','Щит ещё не собран — задайте линии и нажмите «Собрать щит автоматически».']); return out; }
  const c=P.built;
+ if(typeof validateWireTopology==='function') out.push(...validateWireTopology().map(e=>['e',e]));
  out.push(['w','PE-шина соединена на схеме с условными маркерами отходящих линий, но непрерывность защитных проводников до нагрузок, сечение, качество контактов и параметры заземления не моделируются и не проверяются. Схема не является монтажной документацией; PE необходимо отдельно спроектировать и проверить.']);
  out.push(...supplyIssues().map(e=>['e',e]));
  const kw=Number(P.kW)||0;
