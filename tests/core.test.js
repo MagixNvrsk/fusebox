@@ -595,7 +595,7 @@ test('N-ветви группы УЗО сохраняют привязку к ш
   const endpoint=Array.from(wires).find(w=>w.keys.includes('LINE:N:'+id));
   assert.ok(endpoint,'line '+id+' must have a neutral endpoint');
   const owners=endpoint.keys.filter(k=>k.indexOf('B:BUS:N:OUT:')===0);
-  assert.deepEqual(owners,[r1Bus],'line '+id+' must belong to exactly one output N bus');
+  assert.deepEqual(Array.from(owners),[r1Bus],'line '+id+' must belong to exactly one output N bus');
  }
  const topTap=Array.from(wires).find(w=>w.keys.includes(r1Bus)&&w.keys.includes('a2:top:1'));
  assert.ok(topTap,'the 2P breaker N input must be tapped from the RCD bus in the second row');
