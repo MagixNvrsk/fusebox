@@ -67,17 +67,33 @@
   // 2. НОРМАТИВНЫЕ ТАБЛИЦЫ
   // ======================================================================
 
-  // Минимальное сечение медного кабеля (мм2) под номинал АВ.
-  // Основа: ПУЭ гл. 1.3 + СП 256.1325800.2016 (скрытая проводка, ПВХ-изоляция).
-  var MIN_SECTION_BY_CURRENT = {
-    6: 1.5, 10: 1.5, 16: 1.5, 20: 2.5, 25: 2.5,
-    32: 4, 40: 6, 50: 10, 63: 16, 80: 25, 100: 35
+  // Стандартный ряд номиналов АВ (ГОСТ IEC 60898-1).
+  var BREAKER_CURRENTS = [6, 10, 16, 20, 25, 32, 40, 50, 63, 80, 100];
+
+  // Максимальный длительно допустимый ток медного кабеля (А).
+  // ВАЖНО: это та же консервативная таблица, что CABLE_AMP в 03_data.js.
+  // Одна таблица на весь проект, чтобы рекомендации и проверки не спорили.
+  // Условия: медь, бытовая скрытая/открытая прокладка без поправочных
+  // коэффициентов; для других условий требуется отдельный расчёт.
+  var ALLOWED_CURRENT_BY_SECTION = {
+    1.5: 10, 2.5: 16, 4: 25, 6: 32, 10: 50, 16: 63, 25: 100, 35: 125
   };
 
-  // Максимальный длительно допустимый ток медного кабеля (А), скрытая прокладка.
-  var ALLOWED_CURRENT_BY_SECTION = {
-    1.0: 15, 1.5: 19, 2.5: 27, 4: 38, 6: 46, 10: 70, 16: 85, 25: 110, 35: 135
-  };
+  // Минимальное сечение под номинал АВ выводится из той же таблицы,
+  // а не задаётся вторым независимым справочником.
+  var MIN_SECTION_BY_CURRENT = {};
+  BREAKER_CURRENTS.forEach(function (nominal) {
+    var sections = Object.keys(ALLOWED_CURRENT_BY_SECTION).map(Number)
+      .sort(function (a, b) { return a - b; });
+    var found = sections[sections.length - 1];
+    for (var i = 0; i < sections.length; i++) {
+      if (ALLOWED_CURRENT_BY_SECTION[sections[i]] >= nominal) {
+        found = sections[i];
+        break;
+      }
+    }
+    MIN_SECTION_BY_CURRENT[nominal] = found;
+  });
 
   // Характеристики расцепления (ГОСТ IEC 60898-1).
   var TRIP_CHARACTERISTICS = {
@@ -85,9 +101,6 @@
     C: { label: 'C (5-10×In)',  use: ['розетки', 'бытовые нагрузки — базовый выбор'] },
     D: { label: 'D (10-20×In)', use: ['двигатели', 'компрессоры', 'сварка', 'насосы'] }
   };
-
-  // Стандартный ряд номиналов АВ (ГОСТ IEC 60898-1).
-  var BREAKER_CURRENTS = [6, 10, 16, 20, 25, 32, 40, 50, 63, 80, 100];
 
   // Ряд дифференциальных токов УЗО, мА.
   var RCD_CURRENTS = [10, 30, 100, 300];
@@ -984,13 +997,16 @@
         'от перегрузки и короткого замыкания (ПУЭ гл. 3.1).', null);
       return;
     }
-    if (b < iCalc * threshold('load_breaker_min_margin', 1.1)) {
+    if (b < iCalc * threshold('load_breaker_min_margin', 1.0)) {
       push(issues, 'error', 'load_breaker_low',
         'Номинал автомата ' + b + ' А меньше расчётного тока линии ' +
         round1(iCalc) + ' А (мощность ' + line.power_w + ' Вт): автомат ' +
         'будет отключаться в штатном режиме (ПУЭ гл. 3.1). ' +
         'Линия: ' + (line.name || '?'), null);
-    } else if (b > iCalc * threshold('load_breaker_high_factor', 2.5) && line.kind !== 'motor') {
+    } else if (b > iCalc * threshold('load_breaker_high_factor', 2.5) &&
+               line.kind !== 'motor' && iCalc >= 4 && b > 10) {
+      // Минимальный стандартный номинал 6/10 А для освещения и мелких
+      // нагрузок — это не «ослабленная защита», поэтому не шумим.
       push(issues, 'warning', 'load_breaker_high',
         'Номинал автомата ' + b + ' А заметно выше расчётного тока ' +
         round1(iCalc) + ' А: защита от перегрузки ослаблена. ' +
@@ -1034,6 +1050,9 @@
   function validateChain(devices, issues) {
     for (var i = 1; i < devices.length; i++) {
       var prev = devices[i - 1], curr = devices[i];
+      // Ребёнок группового УЗО завершает свою ветвь; следующий аппарат —
+      // начало новой группы, а не нарушение порядка вводной части.
+      if (prev.parent_id) continue;
       var a = chainIndex(prev), b = chainIndex(curr);
       if (a === -1 || b === -1) continue;
       if (b < a) {
@@ -1061,6 +1080,16 @@
       if (d.category !== CATEGORY.RCD ||
           !Number.isFinite(Number(d.rated_current)) ||
           Number(d.rated_current) <= 0) return;
+      // Если нижестоящие автоматы ограничивают ток через УЗО, оно защищено
+      // ими; сравнивать только с вводом в этом случае не нужно.
+      var children = (devices || []).filter(function (x) {
+        return x.parent_id === d.id;
+      });
+      var maxChild = 0;
+      children.forEach(function (x) {
+        maxChild = Math.max(maxChild, Number(x.rated_current) || 0);
+      });
+      if (children.length && maxChild <= Number(d.rated_current)) return;
       if (Number(upstream.rated_current) > Number(d.rated_current)) {
         push(issues, 'warning', 'rcd_upstream_overcurrent',
           'Номинал вводного автомата (' + upstream.rated_current +
@@ -1486,11 +1515,13 @@
     return null;
   }
 
-  // Рекомендованный номинал АВ под мощность (с запасом 15%).
+  // Рекомендованный номинал АВ под мощность: ближайший стандартный номинал
+  // сверху по расчётному току, без отдельного «запаса 15%», чтобы не
+  // расходиться с pickBreaker() основной автосборки.
   function suggestBreakerForLoad(powerW, threePhase) {
     if (!powerW) return null;
     return pickStandard(BREAKER_CURRENTS,
-      Math.ceil(loadCurrent(powerW, !!threePhase) * 1.15));
+      Math.ceil(loadCurrent(powerW, !!threePhase)));
   }
 
   // Минимальное сечение кабеля под ток автомата (ПУЭ гл. 1.3).

@@ -11,13 +11,30 @@ function buildCatalogValidationInput(project){
   rcd:C.RCD, rcbo:C.RCBO, rn:C.VOLTAGE_RELAY, spd:C.SPD,
   pp:C.RCD, km:C.CONTACTOR, rp:C.CHANGE_OVER, cross:C.CROSS_MODULE
  };
+ const lineName=id=>{const l=(p.lines||[]).find(x=>x.id===id);return l?l.name:null;};
+ const nameFor=(d,model)=>{
+  if(model&&model.name)return model.name;
+  if((d.kind==='mcb'||d.kind==='rcbo')&&d.lineId){
+   const n=lineName(d.lineId);if(n)return n;
+  }
+  if(d.kind==='pp')return 'Противопожарное УЗО '+(d.inA||'')+' А / 300 мА';
+  if(d.kind==='rcd')return 'УЗО '+(d.inA||'')+' А / '+(d.ma||'')+' мА';
+  if(d.kind==='in')return 'Вводной автомат';
+  if(d.kind==='rin')return d.label||'Автомат резерва';
+  if(d.kind==='rn')return 'Реле напряжения';
+  if(d.kind==='spd')return 'УЗИП';
+  if(d.kind==='km')return d.label||'Контактор';
+  if(d.kind==='rp')return d.label||'Переключатель';
+  if(d.kind==='cross')return 'Кросс-модуль';
+  return d.label||d.srcName||d.kind;
+ };
  const devices=raw.map(d=>{
   const category=categoryByKind[d.kind];
   if(!category) return null;
   const model=d.catalogId&&SB.getById?SB.getById(d.catalogId):null;
   return {
-   id:d.id, catalog_id:model?model.id:null, category,
-   name:model?model.name:(d.label||d.srcName||d.kind),
+   id:d.id, parent_id:d.parent||null, catalog_id:model?model.id:null, category,
+   name:nameFor(d,model),
    manufacturer:model?model.manufacturer:null,
    rated_current:model&&model.rated_current!=null?model.rated_current:(d.inA||null),
    poles:model&&model.poles!=null?model.poles:(d.pole||1),
@@ -36,16 +53,8 @@ function buildCatalogValidationInput(project){
   {id:'__rendered_n_bus',category:C.BUSBAR,name:'N-шина схемы',width_modules:0,rules:{bus:'N'}},
   {id:'__rendered_pe_bus',category:C.BUSBAR,name:'PE-шина схемы',width_modules:0,rules:{bus:'PE'}}
  );
- const rank=d=>{
-  if(d.category===C.MAIN_BREAKER)return 0;
-  if(d.category===C.SPD)return 1;
-  if(d.category===C.VOLTAGE_RELAY)return 2;
-  if(d.category===C.RCD&&d.rules&&d.rules.fire_rcd)return 3;
-  if(d.category===C.RCD||d.category===C.RCBO)return 4;
-  if(d.category===C.GROUP_BREAKER)return 5;
-  return 6;
- };
- devices.sort((a,b)=>rank(a)-rank(b));
+ // Порядок аппаратов не сортируем: validateChain проверяет фактическую
+ // последовательность ввод -> УЗИП -> реле -> УЗО -> групповые автоматы.
  const lines=(p.lines||[]).map(l=>{
   const breaker=raw.find(d=>d.lineId===l.id&&(d.kind==='mcb'||d.kind==='rcbo'));
   const rcd=breaker?(breaker.kind==='rcbo'?breaker:

@@ -17,13 +17,13 @@ function initUI(){
  const bind=['phases','kW','rowW','rows','inPoles','kmSize','rn','spd','pp'];
  bind.forEach(id=>el(id).addEventListener('change',()=>{readSettings();save();refreshAll();}));
  el('pName').addEventListener('input',e=>{P.name=e.target.value;save();});
- el('btnAddRoom').onclick=()=>{P.rooms.push({id:nid(),name:'Помещение '+(P.rooms.length+1),wet:false});save();renderRooms();};
+ el('btnAddRoom').onclick=()=>{P.rooms.push({id:nid(),name:'Помещение '+(P.rooms.length+1),wet:false});save();renderRooms();renderLines();};
  el('btnAddLine').onclick=()=>{if(!P.rooms.length){toast('Сначала добавьте помещение');return;}addLine(P.rooms[0].id,'sock');};
  el('btnBuild').onclick=buildAll;
  el('btnRebuild').onclick=buildAll;
  el('btnAddDev').onclick=()=>{addDevice(el('addDevSel').value);};
  el('btnAddSource').onclick=()=>{(P.sources=P.sources||[]).push({id:nid(),name:'Резерв '+(P.sources.length+1),kind:'gen',sw:'manual',scope:'all',kW:5});save();renderSources();autoRebuildParams();};
- el('btnDemo').onclick=()=>{if(!confirm('Заменить текущий проект демо-примером?'))return;P=demoProject();refreshAll();save();toast('Загружен демо-проект');};
+ el('btnDemo').onclick=()=>{if(!confirm('Заменить текущий проект демо-примером?'))return;P=demoProject();refreshAll();buildAll(true);save();toast('Загружен демо-проект');};
  el('btnExport').onclick=exportJson;
  el('btnImport').onclick=()=>el('fileImport').click();
  el('fileImport').onchange=e=>{const f=e.target.files[0];if(!f)return;const r=new FileReader();r.onload=()=>{try{const o=parseProjectJson(r.result);P=o;migrate(P);uid=fixUid(P);selDev=null;refreshAll();renderLib();toast('Проект загружен');}catch(err){toast('Не удалось загрузить проект: '+err.message);}finally{e.target.value='';}};r.readAsText(f);};
@@ -77,14 +77,23 @@ function renderRooms(){
    <span class="chip ${r.wet?'wet':'dry'}">${r.wet?'влажное':'сухое'}</span>
   </div>`).join('')||'<div class="empty" style="grid-column:1/-1">Добавьте первое помещение</div>';
 }
-window.updRoom=(id,k,v)=>{const r=roomById(id);if(!r)return;r[k]=v;save();renderRooms();};
-window.delRoom=id=>{if(!confirm('Удалить помещение и его линии?'))return;P.rooms=P.rooms.filter(r=>r.id!==id);P.lines=P.lines.filter(l=>l.room!==id);save();refreshAll();};
+window.updRoom=(id,k,v)=>{const r=roomById(id);if(!r)return;r[k]=v;
+ if(k==='wet'&&v===true)P.lines.filter(l=>l.room===id&&Number(l.rcd)===30).forEach(l=>{l.rcd=10;});
+ save();renderRooms();renderLines();
+ if(k==='wet'&&P.autoBuilt)buildAll(true);else refreshReports();};
+window.delRoom=id=>{if(!confirm('Удалить помещение и его линии?'))return;
+ const lineIds=P.lines.filter(l=>l.room===id).map(l=>l.id);
+ P.rooms=P.rooms.filter(r=>r.id!==id);P.lines=P.lines.filter(l=>l.room!==id);
+ if(P.autoBuilt)buildAll(true);else{removeLineDevices(lineIds);refreshAll();}};
 
 /* --- линии --- */
 function addLine(roomId,cat){
  const c=CATALOG.find(x=>x.id===cat)||CATALOG[0];
- P.lines.push({id:nid(),room:roomId,cat:c.id,name:c.name,c:c.c,w:c.w,len:10,rcd:c.rcd,phase:'auto'});
+ const room=roomById(roomId);
+ const rcd=room&&room.wet?10:c.rcd;
+ P.lines.push({id:nid(),room:roomId,cat:c.id,name:c.name,c:c.c,w:c.w,len:10,rcd,phase:'auto'});
  save();renderLines();
+ if(P.autoBuilt)buildAll(true);else refreshReports();
 }
 function renderLines(){
  el('linesTbl').querySelector('tbody').innerHTML=P.lines.map(l=>`
@@ -101,10 +110,24 @@ function renderLines(){
    <td><button class="ibtn" onclick="delLine('${l.id}')">✕</button></td>
   </tr>`).join('')||'<tr><td colspan="9"><div class="empty">Линий пока нет</div></td></tr>';
 }
-window.updLine=(id,k,v)=>{const l=lineById(id);if(!l)return;l[k]=v;save();if(P.autoBuilt)buildAll(true);else refreshReports();};
+window.updLine=(id,k,v)=>{const l=lineById(id);if(!l)return;l[k]=v;save();
+ if(k==='threePhase')renderLines();
+ if(P.autoBuilt)buildAll(true);else{renderShield();renderProps();refreshReports();}};
 window.applyCat=(id,cat)=>{const l=lineById(id),c=CATALOG.find(x=>x.id===cat);if(!c)return;
  const nameWas=CATALOG.find(x=>x.id===l.cat)?.name;
+ const room=roomById(l.room);
  l.cat=cat; if(!l.name||l.name===nameWas) l.name=c.name;
- l.w=c.w;l.c=c.c;l.rcd=c.rcd;save();renderLines();if(P.autoBuilt)buildAll(true);else refreshReports();};
-window.delLine=id=>{P.lines=P.lines.filter(l=>l.id!==id);save();refreshAll();};
+ l.w=c.w;l.c=c.c;l.rcd=room&&room.wet?10:c.rcd;save();renderLines();
+ if(P.autoBuilt)buildAll(true);else{renderShield();renderProps();refreshReports();}};
+function removeLineDevices(lineIds){
+ if(!P.built||!lineIds.length)return;
+ const gone=new Set(lineIds);
+ const kept=P.built.devices.filter(d=>!gone.has(d.lineId));
+ const ids=new Set(kept.map(d=>d.id));
+ P.built.devices=kept.filter(d=>!(d.kind==='rcd'&&!kept.some(x=>x.parent===d.id)));
+ if(selDev&&!P.built.devices.some(d=>d.id===selDev))selDev=null;
+ P.built.used=P.built.devices.reduce((s,d)=>s+devW(d),0);
+}
+window.delLine=id=>{P.lines=P.lines.filter(l=>l.id!==id);save();
+ if(P.autoBuilt)buildAll(true);else{removeLineDevices([id]);refreshAll();}};
 function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');}

@@ -2,7 +2,7 @@
 /* ===== Справочники и константы ===== */
 const BREAKERS=[6,10,16,20,25,32,40,50,63,80,100];
 const RCD_ROW=[16,25,40,63,80,100];
-const CABLE_AMP={'1.5':10,'2.5':16,'4':25,'6':32,'10':50,'16':63};
+const CABLE_AMP={'1.5':10,'2.5':16,'4':25,'6':32,'10':50,'16':63,'25':100,'35':125};
 const COSF=1;
 const CATALOG=[
  {id:'light',   name:'Освещение',            w:300,  c:'1.5', rcd:30},
@@ -39,8 +39,8 @@ function defaultProject(){
 function demoProject(){
  const R=(name,wet)=>({id:nid(),name,wet});
  const k=R('Кухня',false),b=R('Санузел',true),s=R('Спальни',false),l=R('Гостиная',false),t=R('Технические',false),o=R('Улица/гараж',false);
- const L=(room,cat,w,c,len,rcd,phase)=>{const c0=CATALOG.find(x=>x.id===cat);
-  return {id:nid(),room:room.id,cat,w:w!=null?w:c0.w,name:c0.name+(room.name?' — '+room.name:''),c:c||c0.c,len:len!=null?len:10,rcd:rcd||c0.rcd,phase:phase||'auto'};};
+ const L=(room,cat,w,c,len,rcd,phase,three)=>{const c0=CATALOG.find(x=>x.id===cat);
+  return {id:nid(),room:room.id,cat,w:w!=null?w:c0.w,name:c0.name+(room.name?' — '+room.name:''),c:c||c0.c,len:len!=null?len:10,rcd:rcd||c0.rcd,phase:phase||'auto',...(three?{threePhase:true}:{})};};
  return Object.assign(defaultProject(),{
   name:'Дом в Раевской',phases:3,kW:15,rowW:24,rows:3,inPoles:4,kmSize:3,rn:1,spd:1,pp:1,
   sources:[
@@ -49,11 +49,11 @@ function demoProject(){
   ],
   rooms:[k,b,s,l,t,o],
   lines:[
-   L(k,'sock_k'),L(k,'sock_k'),L(k,'hob'),L(k,'oven'),L(k,'dish'),
-   L(b,'boiler'),L(b,'washer'),L(b,'sock'),L(b,'light'),
+   L(k,'sock_k'),L(k,'sock_k'),L(k,'hob',7000,'6',10,10,'auto',true),L(k,'oven'),L(k,'dish'),
+   L(b,'boiler'),L(b,'washer'),L(b,'sock'),L(b,'light',null,null,null,10),
    L(s,'sock'),L(s,'light'),L(s,'ac'),L(s,'floor'),
    L(l,'sock'),L(l,'light'),
-   L(t,'pump',0,'2.5',6,30),L(t,'boiler'),
+   L(t,'pump',1000,'2.5',6,30),L(t,'boiler'),
    L(o,'garage'),L(o,'street')
   ]});
 }

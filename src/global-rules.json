@@ -16,7 +16,7 @@
   "updated_at": "2026-12-04",
   "active_profile": "default",
   "thresholds": {
-    "load_breaker_min_margin": 1.1,
+    "load_breaker_min_margin": 1.0,
     "load_breaker_high_factor": 2.5,
     "voltage_drop_warn_pct": 3,
     "voltage_drop_error_pct": 5,
@@ -89,7 +89,7 @@
     "strict": {
       "description": "Строгий режим: для профи и типовых щитов под сдачу — всё предупреждение-уровня трактуется строже.",
       "thresholds": {
-        "load_breaker_min_margin": 1.15,
+        "load_breaker_min_margin": 1.0,
         "voltage_drop_warn_pct": 2,
         "phase_imbalance_warn_pct": 10,
         "capacity_free_modules_min": 4

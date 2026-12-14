@@ -7,7 +7,12 @@ function buildAll(silent){
  if(!silent) switchTab('scheme');
 }
 function refreshAll(){ fillSettings(); renderSources(); renderRooms(); renderLines(); renderShield(); renderProps(); refreshReports(); save(); }
-function refreshReports(){ renderPhases(); renderBom(); renderCheck(); el('modCount').textContent=P.built?`— занято ${P.built.used} из ${P.built.cap} модулей`:''; }
+function refreshReports(){
+ renderPhases(); renderBom(); renderCheck();
+ el('modCount').textContent=P.built?`— занято ${P.built.used} из ${P.built.cap} модулей`:'';
+ const capInfo=el('capInfo');
+ if(capInfo){const cap=P.rowW*P.rows;capInfo.textContent=cap+' модулей ('+Math.round(cap*17.5)+' мм)';}
+}
 function switchTab(t){ const b=document.querySelector(`#tabs button[data-t="${t}"]`); if(b) b.click(); }
 
 /* --- ручное добавление аппарата --- */
@@ -35,10 +40,11 @@ function catalogModelsFor(d){
  const poles=d.pole==null?0:Number(d.pole);
  const exact=SB.byCategory(category).filter(x=>Number(x.poles||0)===poles);
  let models=exact;
- if(d.kind==='mcb'&&Number(d.pole||0)===3){
-  const threePole=SB.byCategory(SB.categories.MAIN_BREAKER).filter(x=>Number(x.poles||0)===3);
-  models=[...exact,...threePole];
- }
+  if(d.kind==='mcb'&&Number(d.pole||0)===3){
+   const threePole=SB.byCategory(SB.categories.MAIN_BREAKER).filter(x=>Number(x.poles||0)===3);
+   models=[...exact,...threePole];
+  }
+  if(d.kind==='pp') models=models.filter(x=>Number(x.diff_current)===300);
  // Сначала показываем модели с подтверждёнными данными, затем —
  // по возрастанию номинала. Это помогает сравнить варианты, но не
  // выбирает аппарат автоматически и не заменяет расчёт защиты.
@@ -64,8 +70,8 @@ function breakerRecommendationsForLine(line, pole){
  if(!Number.isFinite(section)||section<=0)return {models:[],reason:'Не задано сечение кабеля'};
  const allowed=SB.tables.allowedCurrent[String(section)];
  if(!Number.isFinite(Number(allowed)))return {models:[],reason:'Для этого сечения нет токового ограничения в таблице каталога'};
- const minimum=current*1.15;
- const candidates=catalogModelsFor({kind:'mcb',pole:Number(pole)});
+  const minimum=current;
+  const candidates=catalogModelsFor({kind:'mcb',pole:Number(pole)});
  const verified=candidates.filter(m=>{
   const nominal=Number(m.rated_current);
   const minSection=SB.tables.minSection[String(nominal)];
@@ -84,7 +90,7 @@ function breakerRecommendationField(device){
  const result=breakerRecommendationsForLine(line,pole);
  let html='<div class="fld"><label>Предварительный подбор автомата для линии</label>';
  if(result.current!=null){
-  html+='<div class="hint">Расчётный ток: <b>'+result.current.toFixed(1)+' А</b>; ориентир с запасом 15%: '+result.minimum.toFixed(1)+' А; ограничение таблицы для кабеля '+result.section+' мм²: '+result.allowed+' А; полюса: '+pole+'P.</div>';
+  html+='<div class="hint">Расчётный ток: <b>'+result.current.toFixed(1)+' А</b>; минимальный номинал по току: '+result.minimum.toFixed(1)+' А; ограничение таблицы для кабеля '+result.section+' мм²: '+result.allowed+' А; полюса: '+pole+'P.</div>';
  }
  if(result.models.length){
   html+='<div class="hint" style="margin-top:6px">Проверенные записи каталога, удовлетворяющие указанному фильтру:</div><ul style="margin:5px 0 0;padding-left:18px">'+
@@ -129,16 +135,32 @@ const DEVICE_SVG_CATEGORIES={
  cross:['Распределительные_блоки'],busbar:['Шины'],accessory:['Аксессуары_щитов'],
  ats:['Контроллеры']
 };
+/* Число полюсов, которое можно уверенно прочитать из имени/описания
+   чертежа. Нужно, чтобы не предлагать 1P+N рисунок для 4P аппарата. */
+function svgPoleCount(x){
+ const s=[x.model,x.description,x.characteristics,x.path].filter(Boolean).join(' ');
+ const plus=s.match(/(?:^|[^0-9])([13])\s*[PР]\s*\+\s*N/i);
+ if(plus)return Number(plus[1])+1;
+ const p=s.match(/(?:^|[^0-9])([1-4])\s*[PР](?![A-Za-zА-Яа-я])/i);
+ if(p)return Number(p[1]);
+ const r=s.match(/(?:^|[^0-9])([1-4])\s*[RР](?![A-Za-zА-Яа-я])/i);
+ if(r)return Number(r[1]);
+ return null;
+}
 function svgCandidatesFor(d){
  const cats=DEVICE_SVG_CATEGORIES[d.kind]||[];
  if(!window.SB_SVG_CATALOG||!cats.length)return [];
  const all=window.SB_SVG_CATALOG.filter(x=>cats.includes(x.category));
+ const pole=Number(d.pole)||0;
+ const exact=all.filter(x=>pole&&svgPoleCount(x)===pole);
+ const unknown=all.filter(x=>svgPoleCount(x)==null);
+ const base=exact.length?[...exact,...unknown]:unknown.length?unknown:all;
  const model=selectedCatalogModel(d);
  if(model&&model.manufacturer){
-  const exact=all.filter(x=>String(x.manufacturer||'').toLowerCase().replace(/_/g,' ')===String(model.manufacturer).toLowerCase());
-  if(exact.length)return exact;
+  const byManufacturer=base.filter(x=>String(x.manufacturer||'').toLowerCase().replace(/_/g,' ')===String(model.manufacturer).toLowerCase());
+  if(byManufacturer.length)return byManufacturer;
  }
- return all;
+ return base;
 }
 function svgOptionLabel(x){
  return (x.manufacturer?x.manufacturer.replace(/_/g,' ')+' · ':'')+
@@ -149,6 +171,11 @@ window.setDeviceSvg=function(path){
  const d=P.built&&P.built.devices.find(x=>x.id===selDev);if(!d)return;
  const allowed=svgCandidatesFor(d);
  if(path&&!allowed.some(x=>x.path===path)){toast('Чертёж не относится к категории этого аппарата');return;}
+ const entry=path&&window.SB_SVG_CATALOG?window.SB_SVG_CATALOG.find(x=>x.path===path):null;
+ const poles=entry?svgPoleCount(entry):null;
+ if(poles!=null&&Number(d.pole)&&poles!==Number(d.pole)){
+  toast('Чертёж на '+poles+'P не подходит для аппарата '+d.pole+'P');return;
+ }
  if(path)d.svgPath=path;else delete d.svgPath;
  P.autoBuilt=false;renderShield();renderProps();save();
 };
@@ -236,7 +263,9 @@ function renderProps(){
   <div class="fld"><label>Уставка утечки</label><select onchange="setProp('ma',+this.value)"><option value="10" ${d.ma===10?'selected':''}>10 мА</option><option value="30" ${d.ma===30?'selected':''}>30 мА</option><option value="300" ${d.ma===300?'selected':''}>300 мА</option></select></div>`;
  }
  if(isRcbo){ html+=`<div class="fld"><label>Уставка утечки</label><select onchange="setProp('ma',+this.value)"><option value="10" ${d.ma===10?'selected':''}>10 мА</option><option value="30" ${d.ma===30?'selected':''}>30 мА</option></select></div>`; }
+ if(d.kind==='pp') html+=`<div class="fld"><label>Противопожарное УЗО</label><div class="hint">${d.inA||'—'} А / 300 мА. Уставка 300 мА не редактируется; номинал задаётся по вводу. Класс селективности S проверьте по карточке выбранной модели.</div></div>`;
  if(P.phases==3&&(isMc||isRcbo)&&Number(d.pole||0)<3) html+=`<div class="fld"><label>Фаза</label><select onchange="setProp('ph',this.value===''?'':+this.value)"><option value="">нет</option><option value="0" ${d.ph===0?'selected':''}>L1</option><option value="1" ${d.ph===1?'selected':''}>L2</option><option value="2" ${d.ph===2?'selected':''}>L3</option></select></div>`;
+ if(isRcd&&P.phases==3&&Number(d.pole||0)===2) html+=`<div class="fld"><label>Фаза двухполюсного УЗО</label><select onchange="setProp('ph',this.value===''?'':+this.value)"><option value="">нет</option><option value="0" ${d.ph===0?'selected':''}>L1</option><option value="1" ${d.ph===1?'selected':''}>L2</option><option value="2" ${d.ph===2?'selected':''}>L3</option></select></div>`;
  html+=`<div class="fld"><label>Перемещение</label><div class="row"><button class="btn" style="padding:4px 12px" onclick="moveDev('${d.id}',-1)">← раньше</button><button class="btn" style="padding:4px 12px" onclick="moveDev('${d.id}',1)">позже →</button></div><span class="hint">Или перетащите модуль мышью прямо на схеме.</span></div>`;
  html+=`<button class="del" onclick="delDevice('${d.id}')">Удалить аппарат</button>`;
  box.innerHTML=html;
@@ -358,16 +387,32 @@ function renderCheck(){
  if(!ck.length&&!advanced.length){
   box.innerHTML='<h2>Проверка проекта</h2><div class="ck i"><b>✔</b>Замечаний нет.</div>';return;
  }
- let html='<h2>Проверка проекта</h2>';
+ const lvName=lv=>lv==='e'?'✕ ошибка':lv==='w'?'⚠ внимание':'i инфо';
+ const advLv=s=>s==='error'?'e':s==='warning'?'w':'i';
+ const count=[0,0,0];
+ ck.forEach(([lv])=>count[lv==='e'?0:lv==='w'?1:2]++);
+ advanced.forEach(x=>count[advLv(x.severity)==='e'?0:advLv(x.severity)==='w'?1:2]++);
+ let html='<h2>Проверка проекта</h2><p class="hint">Ошибок: '+count[0]+', предупреждений: '+count[1]+', информационных: '+count[2]+'.</p>';
  if(ck.length){
-  html+='<h3>Базовые проверки</h3>'+ck.map(([lv,t])=>`<div class="ck ${lv}"><b>${lv==='e'?'✕ ошибка':lv==='w'?'⚠ внимание':'i инфо'}</b><span>${esc(t)}</span></div>`).join('');
+  html+='<h3>Базовые проверки</h3>'+ck.map(([lv,t])=>`<div class="ck ${lv}"><b>${lvName(lv)}</b><span>${esc(t)}</span></div>`).join('');
  }
  if(advanced.length){
-  html+='<h3>Дополнительные проверки оборудования</h3>'+advanced.map(issue=>{
-   const lv=issue.severity==='error'?'e':issue.severity==='warning'?'w':'i';
-   const ref=SB.ruleReference(issue.code);
-   return `<div class="ck ${lv}"><b>${lv==='e'?'✕ ошибка':lv==='w'?'⚠ внимание':'i инфо'}</b><span>${esc(issue.message)}<small class="hint">${esc(ref)}</small></span></div>`;
-  }).join('');
+  const groups=new Map();
+  for(const issue of advanced){
+   const lv=advLv(issue.severity);
+   const key=lv+'|'+issue.code;
+   if(!groups.has(key))groups.set(key,[]);
+   groups.get(key).push(issue);
+  }
+  html+='<h3>Дополнительные проверки оборудования</h3>';
+  for(const items of groups.values()){
+   const first=items[0],lv=advLv(first.severity);
+   const ref=SB.ruleReference(first.code)||'без привязки к нормативу';
+   const more=items.length>1
+    ?`<details><summary class="hint">Ещё ${items.length-1} замечаний этого типа</summary><ul style="margin:6px 0 0;padding-left:18px">${items.slice(1).map(x=>`<li>${esc(x.message)}</li>`).join('')}</ul></details>`
+    :'';
+   html+=`<div class="ck ${lv}"><b>${lvName(lv)}</b><div>${esc(first.message)}${more}<small class="hint" style="display:block;margin-top:4px">${esc(ref)}</small></div></div>`;
+  }
  }
  box.innerHTML=html;
 }
