@@ -494,6 +494,28 @@ test('трёхфазная конечная линия собирается с �
 
 
 
+test('трёхполюсный конечный автомат получает три отдельные фазные линии', () => {
+  const ctx = context();
+  vm.runInContext(read('src/05_render.js'), ctx);
+  const result = vm.runInContext(`
+    P={phases:3,rowW:24,built:{devices:[
+      {id:'main',kind:'in',pole:4,intro:1},
+      {id:'breaker3',kind:'mcb',pole:3,inA:25,ph:null}
+    ]}};
+    const row={items:[
+      {dev:P.built.devices[0],x:0,w:4,ri:0},
+      {dev:P.built.devices[1],x:4,w:3,ri:0}
+    ]};
+    const items={}; row.items.forEach(x=>items[x.dev.id]=x);
+    buildWires([row],items,()=>PAD+34).w;
+  `,ctx);
+  for (let pole=0;pole<3;pole++) {
+    assert.match(result,new RegExp('main:bot:'+pole+'(?:[^0-9]|$)'));
+    assert.match(result,new RegExp('breaker3:top:'+pole+'(?:[^0-9]|$)'));
+  }
+  assert.doesNotMatch(result,/B:BUS:N:OUT:breaker3/);
+});
+
 test('при вводном автомате 3P нейтраль подаётся напрямую на входы УЗО', () => {
   const ctx = context();
   vm.runInContext(read('src/05_render.js'), ctx);
