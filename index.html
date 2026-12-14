@@ -1512,6 +1512,36 @@ const lineById=id=>P.lines.find(l=>l.id===id);
       'точки разделения запрещено (ПУЭ гл. 1.7).');
   }
 
+  // --- Связность групповых аппаратов с УЗО (логическая модель) ---
+  // parent_id задаёт принадлежность группового автомата конкретному УЗО.
+  // Это проверка структуры проекта, а не физической трассировки N-проводника:
+  // геометрические провода SVG не входят в модель validateLayout.
+  function validateRcdGroups(devices, issues) {
+    var all = devices || [];
+    var byId = Object.create(null);
+    all.forEach(function (d) {
+      if (d && d.id) byId[d.id] = d;
+    });
+    all.forEach(function (d) {
+      if (!d || d.category !== CATEGORY.GROUP_BREAKER || !d.parent_id) return;
+      var parent = byId[d.parent_id];
+      if (!parent) {
+        push(issues, 'error', 'rcd_parent_missing',
+          'Для группового автомата «' + (d.name || d.id) +
+          '» указана несуществующая родительская группа «' + d.parent_id +
+          '». Проверьте связь с УЗО или удалите устаревшую привязку.', d.id);
+        return;
+      }
+      if (parent.category !== CATEGORY.RCD) {
+        push(issues, 'error', 'rcd_parent_invalid',
+          'Групповой автомат «' + (d.name || d.id) +
+          '» привязан к «' + (parent.name || parent.id) +
+          '», но родительский аппарат не является УЗО. ' +
+          'Каждая группа должна быть связана с корректным аппаратом защиты.', d.id);
+      }
+    });
+  }
+
   // --- Правило 7: фазность вводного автомата ---
   function validatePhases(panel, issues) {
     var is3f = panel.phases === 3;
@@ -1820,6 +1850,7 @@ const lineById=id=>P.lines.find(l=>l.id===id);
     validateChain(panel.devices, issues);
     validateRcdOvercurrentProtection(panel.devices, issues);
     validateBuses(panel, issues);
+    validateRcdGroups(panel.devices, issues);
     validatePhases(panel, issues);
     validatePhaseBalance(panel, issues);
     validateSpd(panel.devices, issues);
@@ -1846,6 +1877,8 @@ const lineById=id=>P.lines.find(l=>l.id===id);
     chain_order: 'СП 256.1325800.2016; типовые схемы ввода',
     no_n_bus: 'ГОСТ 32395-2020; ПУЭ гл. 1.7',
     no_pe_bus: 'ПУЭ гл. 1.7',
+    rcd_parent_missing: 'Структурная проверка групп УЗО',
+    rcd_parent_invalid: 'Структурная проверка групп УЗО',
     phase_poles: 'ГОСТ IEC 60898-1',
     spd_no_upstream: 'ГОСТ IEC 61643-11',
     panel_capacity: 'ГОСТ IEC 61439-1/-2',
