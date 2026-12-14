@@ -32,7 +32,7 @@ function supplyIssues(){
  const phases=Number(P.phases)||1;
  const iIn=phases===1?kw*1000/230:kw*1000/(Math.sqrt(3)*400);
  if(iIn>100) errs.push('Выделенная мощность превышает возможности модульной аппаратуры — распределите нагрузку.');
- for(const src of (P.sources||[])){
+ for(const src of (Array.isArray(P.sources)?P.sources:[])){
   const {iS}=sourceCalc(src);
   if(iS>100) errs.push(`Источник «${src.name||src.id}»: расчётный ток ${iS.toFixed(1)} А превышает максимальный номинал ряда автоматов 100 А — требуется отдельный расчёт и аппарат соответствующего номинала.`);
  }
@@ -68,7 +68,7 @@ function assemble(){
  const inA=pickBreaker(iIn)||100;
  add({kind:'in',pole:P.phases==1?2:parseInt(P.inPoles),inA,label:'Вводной автомат',intro:1});
  /* --- резервные источники: автомат резерва + переключатель --- */
- for(const src of (P.sources||[])){
+ for(const src of (Array.isArray(P.sources)?P.sources:[])){
   const {iS,pole,ph}=sourceCalc(src);
   const srcA=pickBreaker(iS)||100;
   const srcName=src.name||src.id||'резерв';
