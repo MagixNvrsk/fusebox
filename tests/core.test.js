@@ -2051,3 +2051,23 @@ test('вкладка свободной сборки и новые модули 
  assert.match(build, /svg-archetypes\.js/);
  assert.match(build, /10_canvas\.js/);
 });
+
+test('общая вкладка «Проверка» показывает замечания свободной сборки', () => {
+ const ctx = context();
+ vm.runInContext(read('src/03_data.js'), ctx);
+ vm.runInContext(read('src/svg-archetypes.js'), ctx);
+ vm.runInContext(read('src/10_canvas.js'), ctx);
+ vm.runInContext(read('src/07_app.js'), ctx);
+ const html = vm.runInContext(`
+  P={canvas:{items:[
+   {id:'a',type:'mcb_2p',x:20,y:20,w:128,h:180,label:'A'},
+   {id:'b',type:'mcb_2p',x:220,y:20,w:128,h:180,label:'B'}],
+   wires:[{id:'w1',from:{itemId:'a',term:'bot0'},to:{itemId:'b',term:'top1'}}]}};
+  var box={innerHTML:''};
+  function el(){return box;} function crosscheck(){return [];}
+  function validateCatalogProject(){return [];} function esc(s){return String(s);}
+  renderCheck(); box.innerHTML;
+ `, ctx);
+ assert.match(html, /Свободная сборка щита/);
+ assert.match(html, /фазы и нейтрали/);
+});

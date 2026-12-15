@@ -384,7 +384,9 @@ function renderCheck(){
  const box=el('checkBox');
  const ck=crosscheck();
  const advanced=typeof validateCatalogProject==='function'?validateCatalogProject():[];
- if(!ck.length&&!advanced.length){
+ const hasFreeCanvas=P.canvas&&((Array.isArray(P.canvas.items)&&P.canvas.items.length)||(Array.isArray(P.canvas.wires)&&P.canvas.wires.length));
+ const canvasIssues=hasFreeCanvas&&typeof validateFreeCanvas==='function'?validateFreeCanvas(P.canvas):[];
+ if(!ck.length&&!advanced.length&&!canvasIssues.length){
   box.innerHTML='<h2>Проверка проекта</h2><div class="ck i"><b>✔</b>Замечаний нет.</div>';return;
  }
  const lvName=lv=>lv==='e'?'✕ ошибка':lv==='w'?'⚠ внимание':'i инфо';
@@ -392,6 +394,7 @@ function renderCheck(){
  const count=[0,0,0];
  ck.forEach(([lv])=>count[lv==='e'?0:lv==='w'?1:2]++);
  advanced.forEach(x=>count[advLv(x.severity)==='e'?0:advLv(x.severity)==='w'?1:2]++);
+ canvasIssues.forEach(x=>count[x.level==='e'?0:x.level==='w'?1:2]++);
  let html='<h2>Проверка проекта</h2><p class="hint">Ошибок: '+count[0]+', предупреждений: '+count[1]+', информационных: '+count[2]+'.</p>';
  if(ck.length){
   html+='<h3>Базовые проверки</h3>'+ck.map(([lv,t])=>`<div class="ck ${lv}"><b>${lvName(lv)}</b><span>${esc(t)}</span></div>`).join('');
@@ -413,6 +416,9 @@ function renderCheck(){
     :'';
    html+=`<div class="ck ${lv}"><b>${lvName(lv)}</b><div>${esc(first.message)}${more}<small class="hint" style="display:block;margin-top:4px">${esc(ref)}</small></div></div>`;
   }
+ }
+ if(canvasIssues.length){
+  html+='<h3>Свободная сборка щита</h3>'+canvasIssues.map(x=>`<div class="ck ${x.level}"><b>${lvName(x.level)}</b><span>${esc(x.message)}</span></div>`).join('');
  }
  box.innerHTML=html;
 }
