@@ -16,6 +16,7 @@
       <li><a data-tab="params" class="active">Параметры</a></li>
       <li><a data-tab="lines">Помещения и линии</a></li>
       <li><a data-tab="scheme">Схема щита</a></li>
+      <li><a data-tab="canvas">Свободная сборка</a></li>
       <li><a data-tab="phases">Баланс фаз</a></li>
       <li><a data-tab="bom">Смета</a></li>
       <li><a data-tab="check">Проверка</a></li>
@@ -40,6 +41,7 @@
     <button data-t="params" class="on">Параметры</button>
     <button data-t="lines">Помещения и линии</button>
     <button data-t="scheme">Схема щита</button>
+    <button data-t="canvas">Свободная сборка</button>
     <button data-t="phases">Баланс фаз</button>
     <button data-t="bom">Смета</button>
     <button data-t="check">Проверка</button>
@@ -123,6 +125,22 @@
         <span><i class="lpe"></i>Шина PE</span><span><i class="lb"></i>Шина</span><span><i class="lw"></i>Провод</span>
         <span style="margin-left:auto">1 модуль DIN = 17,5 мм</span>
       </div>
+    </div>
+  </section>
+
+  <section class="panel" data-p="canvas">
+    <div class="card">
+      <h2>Свободная сборка щита <span class="hint" id="canvasStatus"></span></h2>
+      <div class="row noprint" style="margin-bottom:12px">
+        <select id="canvasPalette" style="max-width:220px"></select>
+        <button class="btn" id="btnCanvasAdd">+ Добавить на поле</button>
+        <button class="btn" id="btnCanvasWire">Режим провода</button>
+        <button class="btn" id="btnCanvasDelete">Удалить выбранное</button>
+        <button class="btn" id="btnCanvasClear">Очистить</button>
+      </div>
+      <p class="hint" style="margin-bottom:10px">Перетаскивайте аппараты мышью. Нажмите «Режим провода», затем выберите две клеммы — провод соединит их. Клик по проводу или аппарату выбирает объект; его можно удалить кнопкой. Сборка хранится в проекте.</p>
+      <div class="canvas-wrap"><svg id="freeCanvas" xmlns="http://www.w3.org/2000/svg"></svg></div>
+      <div id="canvasCheck" style="margin-top:12px"></div>
     </div>
   </section>
 

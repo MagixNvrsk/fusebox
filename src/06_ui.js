@@ -4,6 +4,7 @@ function setActive(t){
  document.querySelectorAll('#tabs button').forEach(x=>x.classList.toggle('on',x.dataset.t===t));
  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('on',p.dataset.p===t));
  document.querySelectorAll('#navi-panel .side-menu a[data-tab]').forEach(a=>a.classList.toggle('active',a.dataset.tab===t));
+ if(t==='canvas'&&typeof renderFreeCanvas==='function') renderFreeCanvas();
  window.scrollTo({top:0,behavior:'smooth'});
 }
 function toast(msg){const t=el('toast');t.textContent=msg;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2600);}

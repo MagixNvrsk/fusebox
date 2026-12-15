@@ -122,8 +122,10 @@ function renderMod(it,top,hotKeys){
  let s=`<g class="mod${d.intro?' intro':''}" data-id="${d.id}" data-x="${it.x}" data-y="${y}" data-w="${it.w}">`;
  s+=`<rect x="${x}" y="${y}" width="${w}" height="${MH}" rx="3" fill="${fill}" stroke="${stroke}" stroke-width="${selDev===d.id?2.4:1.3}"/>`;
  const svgEntry=d.svgPath&&window.SB_SVG_CATALOG&&window.SB_SVG_CATALOG.find(v=>v.path===d.svgPath);
- if(svgEntry){
-  s+=`<image href="${escSvg(svgEntry.path)}" x="${x+2}" y="${y+7}" width="${Math.max(1,w-4)}" height="${MH-14}" preserveAspectRatio="xMidYMid meet"/>`;
+ const archPath=!svgEntry&&typeof svgArchetypeFor==='function'?svgArchetypeFor(d):'';
+ const svgHref=svgEntry?svgEntry.path:archPath;
+ if(svgHref){
+  s+=`<image href="${escSvg(svgHref)}" x="${x+2}" y="${y+7}" width="${Math.max(1,w-4)}" height="${MH-14}" preserveAspectRatio="xMidYMid meet"/>`;
  }
  for(let k=0;k<n;k++){
   const cx=termX(it,k,n), key=d.id+':top:'+k, hot=hotKeys&&hotKeys.has(key);
@@ -138,21 +140,21 @@ function renderMod(it,top,hotKeys){
  const t1=(d.kind==='mcb'||d.kind==='rcbo'||d.kind==='in'||d.kind==='rin')?'C'+d.inA:(d.kind==='rcd'||d.kind==='pp')?d.inA+'А':'';
  const t2=(d.kind==='rcd'||d.kind==='rcbo'||d.kind==='pp')?d.ma+' мА':(d.kind==='cross')?P.kmSize+' мод.':(d.kind==='rin'||d.kind==='rp'||d.kind==='km')?(d.ph!=null?'L'+(d.ph+1):''):'';
  if(t1){
-  if(svgEntry){
+  if(svgHref){
    // Чертёж не должен скрывать фактический номинал аппарата.
    const bw=Math.max(18,Math.min(w-4,38));
    s+=`<rect x="${x+w/2-bw/2}" y="${y+MH-27}" width="${bw}" height="12" rx="2" fill="#fff" opacity="0.9"/>`;
    s+=`<text x="${x+w/2}" y="${y+MH-18}" font-size="7.5" font-weight="700" text-anchor="middle" fill="#1d2733">${t1}</text>`;
   }else s+=`<text x="${x+w/2}" y="${y+(n?24:16)}" font-size="11" font-weight="700" text-anchor="middle" fill="#1d2733">${t1}</text>`;
  }
- if(t2&&!svgEntry) s+=`<text x="${x+w/2}" y="${y+(n?34:26)}" font-size="8" text-anchor="middle" fill="#66758a">${t2}</text>`;
+ if(t2&&!svgHref) s+=`<text x="${x+w/2}" y="${y+(n?34:26)}" font-size="8" text-anchor="middle" fill="#66758a">${t2}</text>`;
  if(d.ph!=null&&d.ph!==''&&d.kind!=='cross'){
   const by=y+(n?40:32);
   s+=`<rect x="${x+w-11}" y="${by}" width="8" height="8" rx="2" fill="${PH_BADGE[d.ph]}"/>`;
   s+=`<text x="${x+w-7}" y="${by+6.4}" font-size="6.5" font-weight="700" text-anchor="middle" fill="#fff">${d.ph===0?'L1':d.ph===1?'L2':'L3'}</text>`;
  }
  const lbl=modLabel(d);
- if(lbl&&!svgEntry){
+ if(lbl&&!svgHref){
   const t=lbl.length>22?lbl.slice(0,21)+'…':lbl;
   s+=`<text transform="translate(${x+w/2+4},${y+MH-16}) rotate(-90)" font-size="8" fill="#43506b">${escSvg(t)}</text>`;
  }
@@ -530,10 +532,13 @@ function buildWires(rows,items,itemTop){
   const dAttr=`d="${x._pieces.map(pc=>piecePath(pc,hopMap.get(pc)||[])).join(' ')}"`;
   if(x.bus){
    const dim=match&&!hot;
-   w+=`<path class="wire${dim?' w-dim':''}" ${dAttr} fill="none" stroke="#ffffff" stroke-width="6.4" stroke-linejoin="round" stroke-linecap="round" opacity="${dim?0.1:0.5}"/>`;
-   w+=`<path class="wire${cls}" data-t="${x.keys.join('|')}" ${dAttr} fill="none" stroke="${x.color}" stroke-width="${hot?5.4:3.6}" stroke-linejoin="round" stroke-linecap="round" opacity="${dim?0.12:hot?1:0.97}"/>`;
+   w+=`<path class="wire wire-halo${dim?' w-dim':''}" ${dAttr} fill="none" stroke="#ffffff" stroke-width="8" stroke-linejoin="round" stroke-linecap="round" opacity="${dim?0.08:0.8}"/>`;
+   w+=`<path class="wire wire-bus-core${cls}" data-t="${x.keys.join('|')}" ${dAttr} fill="none" stroke="${x.color}" stroke-width="${hot?5.8:4.2}" stroke-linejoin="round" stroke-linecap="round" opacity="${dim?0.12:hot?1:0.97}"/>`;
+   if(!dim) w+=`<path class="wire wire-shine" ${dAttr} fill="none" stroke="#ffffff" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round" opacity="0.34"/>`;
   }else{
-   w+=`<path class="wire${cls}" data-t="${x.keys.join('|')}" ${dAttr} fill="none" stroke="${x.color}" stroke-width="${hot?3.2:1.7}" stroke-linejoin="round" opacity="${hot?0.98:match?0.12:0.92}"/>`;
+   const dim=match&&!hot;
+   w+=`<path class="wire wire-halo${dim?' w-dim':''}" ${dAttr} fill="none" stroke="#ffffff" stroke-width="3.8" stroke-linejoin="round" stroke-linecap="round" opacity="${dim?0.04:0.78}"/>`;
+   w+=`<path class="wire${cls}" data-t="${x.keys.join('|')}" ${dAttr} fill="none" stroke="${x.color}" stroke-width="${hot?3.1:2}" stroke-linejoin="round" stroke-linecap="round" opacity="${dim?0.1:hot?1:0.96}"/>`;
   }
   if(x.endpoint&&x.pts.length){
    const end=x.pts[x.pts.length-1];
