@@ -1980,3 +1980,94 @@ test('трёхфазная 3P-линия не получает N endpoint, но 
  `,ctx);
  assert.deepEqual(Array.from(issues),[]);
 });
+
+test('SVG-архетипы покрывают основные аппараты, а файлы существуют и компактны', () => {
+ const ctx = context();
+ vm.runInContext(read('src/svg-archetypes.js'), ctx);
+ const result = vm.runInContext(
+  '[Object.keys(window.SB_SVG_ARCHETYPES).length,' +
+  'svgArchetypeFor({kind:"mcb",pole:1}),' +
+  'svgArchetypeFor({kind:"rcd",pole:4}),' +
+  'svgArchetypeFor({kind:"spd",pole:2}),' +
+  'window.SB_SVG_ARCHETYPE_LIST.every(x=>x.path.startsWith("svg/archetypes/"))]', ctx);
+ assert.ok(result[0] >= 12);
+ assert.deepEqual(Array.from(result.slice(1)), [
+  'svg/archetypes/mcb_1p.svg','svg/archetypes/rcd_4p.svg','svg/archetypes/spd.svg',true
+ ]);
+ const files = vm.runInContext('window.SB_SVG_ARCHETYPE_LIST.map(x=>x.path)', ctx);
+ assert.equal(files.length, 13);
+ assert.ok(files.every(p => fs.existsSync(path.join(root, p))));
+ assert.ok(files.every(p => fs.statSync(path.join(root, p)).size < 6000), 'archetype SVGs must stay compact');
+});
+
+test('свободная сборка: корректное соединение одноимённых фаз проходит проверку', () => {
+ const ctx = context();
+ vm.runInContext(read('src/svg-archetypes.js'), ctx);
+ vm.runInContext(read('src/10_canvas.js'), ctx);
+ const issues = vm.runInContext(
+  'validateFreeCanvas({items:[' +
+  '{id:"a",type:"mcb_2p",x:20,y:20,w:128,h:180,label:"A"},' +
+  '{id:"b",type:"mcb_2p",x:220,y:20,w:128,h:180,label:"B"}],' +
+  'wires:[{id:"w1",from:{itemId:"a",term:"bot0"},to:{itemId:"b",term:"top0"}}]})', ctx);
+ assert.equal(issues.length, 1);
+ assert.equal(issues[0].level, 'i');
+});
+
+test('свободная сборка: валидация ловит смешение фазы с N, само-провод и дубль', () => {
+ const ctx = context();
+ vm.runInContext(read('src/svg-archetypes.js'), ctx);
+ vm.runInContext(read('src/10_canvas.js'), ctx);
+ const issues = vm.runInContext(
+  'validateFreeCanvas({items:[' +
+  '{id:"a",type:"mcb_2p",x:20,y:20,w:128,h:180,label:"A"},' +
+  '{id:"b",type:"mcb_2p",x:220,y:20,w:128,h:180,label:"B"}],' +
+  'wires:[' +
+  '{id:"w1",from:{itemId:"a",term:"bot0"},to:{itemId:"b",term:"top1"}},' +
+  '{id:"w2",from:{itemId:"a",term:"top0"},to:{itemId:"a",term:"top0"}},' +
+  '{id:"w3",from:{itemId:"b",term:"top1"},to:{itemId:"a",term:"bot0"}}]})', ctx);
+ const msgs = Array.from(issues).map(x => x.message).join('\n');
+ assert.match(msgs, /фазы и нейтрали/);
+ assert.match(msgs, /саму с собой/);
+ assert.match(msgs, /дублирует/);
+});
+
+test('свободная сборка: предупреждает о неподключённом аппарате и битой ссылке', () => {
+ const ctx = context();
+ vm.runInContext(read('src/svg-archetypes.js'), ctx);
+ vm.runInContext(read('src/10_canvas.js'), ctx);
+ const issues = vm.runInContext(
+  'validateFreeCanvas({items:[{id:"a",type:"rcd_2p",x:20,y:20,w:128,h:180,label:"УЗО"}],' +
+  'wires:[{id:"w1",from:{itemId:"a",term:"bot0"},to:{itemId:"missing",term:"top0"}}]})', ctx);
+ assert.ok(Array.from(issues).some(x => x.level === 'e' && x.message.includes('отсутствующую клемму')));
+ assert.ok(Array.from(issues).some(x => x.level === 'w' && x.message.includes('не подключён')));
+});
+
+test('вкладка свободной сборки и новые модули включены в сборку', () => {
+ const body = read('src/02_body.html');
+ assert.match(body, /data-tab="canvas"/);
+ assert.match(body, /data-t="canvas"/);
+ assert.match(body, /id="freeCanvas"/);
+ const build = read('build.js');
+ assert.match(build, /svg-archetypes\.js/);
+ assert.match(build, /10_canvas\.js/);
+});
+
+test('общая вкладка «Проверка» показывает замечания свободной сборки', () => {
+ const ctx = context();
+ vm.runInContext(read('src/03_data.js'), ctx);
+ vm.runInContext(read('src/svg-archetypes.js'), ctx);
+ vm.runInContext(read('src/10_canvas.js'), ctx);
+ vm.runInContext(read('src/07_app.js'), ctx);
+ const html = vm.runInContext(`
+  P={canvas:{items:[
+   {id:'a',type:'mcb_2p',x:20,y:20,w:128,h:180,label:'A'},
+   {id:'b',type:'mcb_2p',x:220,y:20,w:128,h:180,label:'B'}],
+   wires:[{id:'w1',from:{itemId:'a',term:'bot0'},to:{itemId:'b',term:'top1'}}]}};
+  var box={innerHTML:''};
+  function el(){return box;} function crosscheck(){return [];}
+  function validateCatalogProject(){return [];} function esc(s){return String(s);}
+  renderCheck(); box.innerHTML;
+ `, ctx);
+ assert.match(html, /Свободная сборка щита/);
+ assert.match(html, /фазы и нейтрали/);
+});

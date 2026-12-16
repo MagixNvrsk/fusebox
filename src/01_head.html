@@ -109,6 +109,12 @@ td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 
 /* схема щита */
 .shield-wrap{overflow:auto;max-height:80vh;background:#FBFCFE;border:1px solid var(--line);border-radius:10px;padding:16px;touch-action:pan-x pan-y pinch-zoom;-webkit-overflow-scrolling:touch}
+.canvas-wrap{overflow:auto;max-height:78vh;background:#F8FAFC;border:1px solid var(--line);border-radius:10px;padding:10px;touch-action:none}
+.cv-item{cursor:grab;user-select:none}
+.cv-item.dragging{opacity:.72}
+.cv-term-hit{cursor:crosshair}
+.cv-wire-hit{cursor:pointer}
+.cv-wire{transition:stroke-width .12s,opacity .12s}
 .wire{transition:opacity .15s,stroke-width .15s}
 .wire.w-dim{opacity:.12}
 .wire.w-hot{stroke-width:3.2;opacity:1}

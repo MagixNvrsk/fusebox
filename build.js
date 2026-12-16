@@ -3,7 +3,7 @@
 const fs = require('fs');
 const { execSync } = require('child_process');
 
-const PARTS = ['03_data.js', 'equipment-catalog.js', 'svg-catalog.js', 'global-rules-loader.js', '04_calc.js', '05_render.js', '06_ui.js', '07_app.js', '08_main.js', '09_catalog-validation.js'];
+const PARTS = ['03_data.js', 'equipment-catalog.js', 'svg-catalog.js', 'svg-archetypes.js', 'global-rules-loader.js', '04_calc.js', '05_render.js', '06_ui.js', '07_app.js', '10_canvas.js', '08_main.js', '09_catalog-validation.js'];
 const OUT = 'fusebox-shield-builder.html';
 const PAGES_OUT = 'index.html';
 
